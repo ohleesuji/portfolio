@@ -150,6 +150,16 @@ function caseHTML(c,options={}){
  return `<${tag} class="${cls} ${c.parts?'grouped-project':''} ${c.textOnly?'text-only':''}" id="${esc(options.id||c.id)}">${aliases}<header class="project-header">${contextHTML(options,c)}<${heading} class="case-title">${esc(c.title)}</${heading}></header>${body}${moreEvidenceHTML(c)}${additionalWorkHTML(c)}</${tag}>`;
 }
 const projectsByCompany={kakao:PORTFOLIO.kakaoProjects||[],toss:PORTFOLIO.tossProjects||[]};
+const directProjectLabels={
+ 'case-23':'플랫폼 연동','case-24':'비용·수익 개선','case-25':'운영 도구',
+ 'case-26':'관심사 광고','case-27':'입찰 개선','case-28':'행동 데이터 분석',
+ 'case-29':'광고 오픈마켓'
+};
+const directProjectsByCompany=Object.fromEntries(companies
+ .filter(company=>['NHN DATA','소셜업'].includes(company.name))
+ .map(company=>[company.key,cases.filter(item=>item.company===company.key)
+  .map(item=>({id:item.id,title:directProjectLabels[item.id]||item.title}))]));
+function navigationProjects(key){return projectsByCompany[key]||directProjectsByCompany[key]||[];}
 const coreProjects=Object.values(projectsByCompany).flat();
 function detailId(p,id){return id===p.id?`${id}-detail`:id;}
 function coreProjectHTML(p){
@@ -167,7 +177,7 @@ let locationKey='';
 function updateScrollOffset(){document.documentElement.style.setProperty('--portfolio-scroll-offset',`${document.querySelector('.topbar').offsetHeight+document.querySelector('.project-nav').offsetHeight+20}px`);}
 function selectCompany(key,productId){
  filters.querySelectorAll('[data-company]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.company===key)));
- const groups=projectsByCompany[key]||[],nextKey=`${key}:${productId||''}`;
+ const groups=navigationProjects(key),nextKey=`${key}:${productId||''}`;
  if(nextKey!==locationKey){
   productNav.hidden=!groups.length;
   productNav.innerHTML=groups.map(p=>`<a href="#${esc(p.id)}"${p.id===productId?' aria-current="location"':''}>${esc(p.title)}</a>`).join('');
@@ -188,7 +198,7 @@ function revealHash(options={}){
  let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
  let target=document.getElementById(id);if(!target)return;
  if(target.classList.contains('case-anchor'))target=target.closest('.project-detail,.scenario-case')||target;
- const company=target.closest('.company-group'),product=target.closest('.core-project');
+ const company=target.closest('.company-group'),product=target.closest('.core-project')||target.closest('.project');
  selectCompany(company?.dataset.group||'all',product?.id);focusSection(target.id,options.behavior||'instant');
 }
 filters.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const key=b.dataset.company;selectCompany(key);const id=key==='all'?'projects':`company-${key}`;history.replaceState(null,'',`#${id}`);focusSection(id);});
@@ -198,7 +208,7 @@ function trackLocation(){
  trackingFrame=0;const nav=document.querySelector('.project-nav'),cursor=nav.getBoundingClientRect().bottom+22;
  const company=[...document.querySelectorAll('.company-group')].find(el=>{const r=el.getBoundingClientRect();return r.top<=cursor+80&&r.bottom>cursor;});
  if(!company){selectCompany('all');return;}
- const product=[...company.querySelectorAll('.core-project')].find(el=>{const r=el.getBoundingClientRect();return r.top<=cursor&&r.bottom>cursor;});
+ const product=[...company.querySelectorAll(projectsByCompany[company.dataset.group]?.length?'.core-project':'.project')].find(el=>{const r=el.getBoundingClientRect();return r.top<=cursor&&r.bottom>cursor;});
  selectCompany(company.dataset.group,product?.id);
 }
 window.addEventListener('scroll',()=>{if(!trackingFrame)trackingFrame=requestAnimationFrame(trackLocation);},{passive:true});
