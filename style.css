@@ -387,7 +387,7 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 .planning-result td{white-space:pre-line}
 .project-copy :is(ul,.case-paragraph),.approach-card dd,.approach-card .outcome dd,.planning-table td,.planning-goal p{color:#505967}
 .project-copy li::marker{content:"-  "}
-.project-copy .results ul.outcome-notes{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);color:var(--muted);font-size:.8125rem;line-height:1.55}
+.project-copy .results ul.outcome-notes{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);color:#777777;font-size:11px;font-weight:400;line-height:1.55}
 @media(max-width:600px){.planning-table th,.planning-table td{padding:9px 7px}.planning-table{font-size:12px}}
 
 .card-points{list-style-type:"-  ";padding-left:1.05em;margin:0}
