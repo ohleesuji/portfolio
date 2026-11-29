@@ -151,12 +151,13 @@ function caseHTML(c,options={}){
 }
 const projectsByCompany={kakao:PORTFOLIO.kakaoProjects||[],toss:PORTFOLIO.tossProjects||[]};
 const directProjectLabels={
+ 'case-11':'대출 관리',
  'case-23':'플랫폼 연동','case-24':'비용·수익 개선','case-25':'운영 도구',
  'case-26':'관심사 광고','case-27':'입찰 개선','case-28':'행동 데이터 분석',
  'case-29':'광고 오픈마켓'
 };
 const directProjectsByCompany=Object.fromEntries(companies
- .filter(company=>['NHN DATA','소셜업'].includes(company.name))
+ .filter(company=>['삼성증권','NHN DATA','소셜업'].includes(company.name))
  .map(company=>[company.key,cases.filter(item=>item.company===company.key)
   .map(item=>({id:item.id,title:directProjectLabels[item.id]||item.title}))]));
 function navigationProjects(key){return projectsByCompany[key]||directProjectsByCompany[key]||[];}
