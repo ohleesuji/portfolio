@@ -48,7 +48,7 @@ function totalTenureText(today){
  return m?`${y}년 ${m}개월`:`${y}년`;
 }
 const careerToday=todayInKorea();
-companies.forEach(c=>{const span=tenureOf(c,careerToday);c.periodText=periodText(c);c.tenureText=span?tenureText(span):(c.duration||'');});
+companies.forEach(c=>{const span=tenureOf(c,careerToday);c.periodText=periodText(c);c.tenureText=span?(c.key==='kakao'?`${span.y*12+span.m+Math.round(span.d/30)}개월`:tenureText(span)):(c.duration||'');});
 document.querySelectorAll('[data-career-total]').forEach(node=>{node.textContent=totalTenureText(careerToday);});
 const career=document.querySelector('#career-list');
 career.innerHTML=companies.map(c=>`<a class="career-row" href="#${esc(c.entryId||`case-${c.start}`)}"><span class="date">${esc(c.periodText)}<small>${esc(c.tenureText)}</small></span><strong>${esc(c.name)}</strong><span class="role"><span class="role-heading">${esc(c.role)}${c.rank?`<span class="rank-tag">${esc(c.rank)}</span>`:""}</span><small>${esc(c.intro)}</small></span><span class="arrow">→</span></a>`).join('');
@@ -74,9 +74,15 @@ function growthResultsHTML(c){
  if(!c.growthResults)return '';
  return `<div class="growth-results"><table><thead><tr><th scope="col">개선 내용</th><th scope="col">성과</th></tr></thead><tbody>${c.growthResults.map(row=>`<tr><td>${esc(row.change).replaceAll('\n','<br>')}</td><td><span class="growth-metric">${esc(row.metric)}</span><strong class="growth-result">${esc(row.result)}</strong></td></tr>`).join('')}</tbody></table><p class="growth-summary"><span>${esc(c.growthSummary.title)}</span><strong>${c.growthSummary.items.map(esc).join(' · ')}</strong></p></div>`;
 }
-const resultAccent=new RegExp("((?:\\d[\\d,.]*\\s*(?:%p?|억 원)(?:\\s*미만)?\\s*→\\s*\\d[\\d,.]*\\s*(?:%p?|억 원)(?:\\s*내외)?|(?:최대 |약 |연간? )?\\d[\\d,.]*\\s*(?:%p?|배|개월|일치|일 분량|억 원|만 원|명)(?:\\s*(?:감소|증가|상승|절감|달성|이상))?|(?:약 )?(?:[2-9]|\\d{2,})곳|7종|개인화 메모리 출시|대화분석 에이전트 출시|갈아타기 서비스 출시|혁신금융서비스 지정|온라인 비딩 특례 확보|오픈마켓 출시|타기팅 광고 상품 출시))","g");
 function accentHTML(value,pattern){
  return String(value).split(pattern).map((part,i)=>i%2?`<strong>${esc(part)}</strong>`:esc(part)).join('');
+}
+function resultHTML(value,c){
+ const terms=(c.emphasis||[]).filter(Boolean).sort((a,b)=>b.length-a.length);
+ if(!terms.length)return esc(value);
+ const quoted=terms.map(s=>Array.from(s).map(ch=>'.*+?^${}()|[]'.includes(ch)||ch.charCodeAt(0)===92?String.fromCharCode(92)+ch:ch).join(''));
+ const pattern=new RegExp('((?<![0-9.])(?:'+quoted.join('|')+')(?![0-9]))','g');
+ return accentHTML(value,pattern);
 }
 function planningEvidenceHTML(planning){
  if(!planning)return '';
@@ -121,7 +127,7 @@ function sectionCopyHTML(c,heading){
  return c.sections.map(s=>{
   const entries=s.paragraphs||s.items;
   const isOutcome=s.title==='결과/성과';
-  const render=text=>isOutcome?accentHTML(text,resultAccent):esc(text);
+  const render=text=>isOutcome?resultHTML(text,c):esc(text);
   const content=s.paragraphs?.length===1
    ? `<p class="case-paragraph">${render(entries[0])}</p>`
    : `<ul>${entries.map(t=>`<li>${render(t)}</li>`).join('')}</ul>`;
@@ -236,5 +242,6 @@ const compactObserver=new ResizeObserver(()=>compactProjects.forEach(fitCompactE
 compactProjects.forEach(project=>compactObserver.observe(project.querySelector('.project-copy')));
 document.fonts.ready.then(()=>compactProjects.forEach(fitCompactEvidence));
 window.addEventListener('resize',()=>compactProjects.forEach(fitCompactEvidence));
+
 
 
