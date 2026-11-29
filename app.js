@@ -131,7 +131,7 @@ function sectionCopyHTML(c,heading){
   const content=s.paragraphs?.length===1
    ? `<p class="case-paragraph">${render(entries[0])}</p>`
    : `<ul>${entries.map(t=>`<li>${render(t)}</li>`).join('')}</ul>`;
-  const notes=s.notes?.length?`<ul class="outcome-notes">${s.notes.map(note=>`<li>${esc(note)}</li>`).join('')}</ul>`:'';
+  const notes=s.notes?.length?`<ul class="outcome-notes">${s.notes.map(note=>`<li${note.includes('P90 210.3')?' class="volume-basis"':''}>${esc(note)}</li>`).join('')}</ul>`:'';
   return `<section class="${isOutcome?'results':''}"><${heading} class="copy-label">${esc(s.title)}</${heading}>${content}${notes}</section>`;
  }).join('');
 }

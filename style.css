@@ -349,7 +349,7 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 .approach-card dt{margin-bottom:4px}
 .approach-card .outcome{margin:0;padding-top:13px;font-size:inherit}
 
-.approach-basis{display:block;color:var(--muted);font-size:.88em;font-weight:500;margin-top:2px}
+.approach-basis{display:block;color:#777777;font-size:11px;font-weight:400;line-height:1.55;margin-top:2px}
 @supports (grid-template-rows:subgrid){
   @media(min-width:761px){
     .approach-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}
@@ -417,3 +417,5 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 
 .project-copy .results :is(ul,.case-paragraph),.approach-card .outcome dd{font-weight:400}
 .project-copy .results strong,.approach-card .outcome strong,.planning-table strong,.planning-goal strong{color:#173b63;font-weight:750}
+
+.project-copy ul.outcome-notes li.volume-basis{color:#777777;font-size:11px;font-weight:400;line-height:1.55}
