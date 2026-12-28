@@ -616,7 +616,7 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 .case-evidence-title { margin-bottom: 13px; }
 .case-gallery {
  display: grid;
- gap: 15px;
+ gap: 13px;
  min-width: 0;
 }
 .case-gallery-title {
@@ -639,22 +639,22 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  grid-template-columns: repeat(var(--media-count), minmax(0, 1fr));
 }
 .case-gallery-row--comparison {
- max-width: calc(var(--media-count) * 340px + (var(--media-count) - 1) * 16px);
+ max-width: min(700px, calc(var(--media-count) * 290px + (var(--media-count) - 1) * 16px));
 }
-.case-gallery-row--collection { max-width: 870px; }
+.case-gallery-row--collection { max-width: 740px; }
 .case-media {
- --media-max: 780px;
+ --media-max: 660px;
  width: min(100%, var(--media-native-width), var(--media-max));
  min-width: 0;
  justify-self: center;
 }
-.case-media[data-media-type="screen"] { --media-max: 375px; }
-.case-media[data-media-type="diagram"] { --media-max: 880px; }
-.case-media[data-media-type="desktop"] { --media-max: 820px; }
-.case-media[data-media-type="analysis"] { --media-max: 790px; }
-.case-media[data-media-type="document"] { --media-max: 740px; }
-.case-gallery-row--comparison .case-media { --media-max: 340px; }
-.case-gallery-row--collection .case-media { --media-max: 435px; }
+.case-media[data-media-type="screen"] { --media-max: 300px; }
+.case-media[data-media-type="diagram"] { --media-max: 730px; }
+.case-media[data-media-type="desktop"] { --media-max: 700px; }
+.case-media[data-media-type="analysis"] { --media-max: 690px; }
+.case-media[data-media-type="document"] { --media-max: 650px; }
+.case-gallery-row--comparison .case-media { --media-max: 290px; }
+.case-gallery-row--collection .case-media { --media-max: 370px; }
 .case-image-button {
  display: block;
  width: 100%;
@@ -826,6 +826,9 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  #case-list .case-layout--comparison { grid-template-columns: minmax(0,1fr) minmax(0,1.9fr); }
 }
 @media(max-width:580px) {
- .case-gallery-row--single .case-media[data-media-type="screen"] { --media-max: 280px; }
- .case-gallery-row--comparison .case-media { --media-max: 260px; }
+ .case-gallery-row--single .case-media[data-media-type="screen"] { --media-max: 248px; }
+ .case-gallery-row--comparison .case-media { --media-max: 230px; }
 }
+
+#case-13 .case-media[data-media-type="analysis"] { --media-max: 530px; }
+#case-23 .case-media[data-media-type="document"] { --media-max: 500px; }
