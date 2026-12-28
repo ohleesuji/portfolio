@@ -142,7 +142,8 @@ function mediaHTML(p,c){
  const nativeWidth=p.viewport?`${p.viewport[2]}px`:p.width&&!/\.svg(?:\?|$)/i.test(p.src)?`${p.width}px`:'100%';
  const previewWidth=p.previewWidth?`;--evidence-width:${p.previewWidth}px`:'';
  const crop=p.viewport;
- const frameStyle=crop?` style="${cropProperties(p.width,crop)}"`:'';
+ const aspect=crop?`${crop[2]}/${crop[3]}`:`${p.width||4}/${p.height||3}`;
+ const frameStyle=` style="--preview-aspect:${aspect};${crop?cropProperties(p.width,crop):''}"`;
  const focusAttrs=p.focusRegion?` data-focus-style="${cropProperties(p.width,p.focusRegion)}" data-focus-label="${esc(p.focusLabel)}"`:'';
  return `<div class="case-media" data-media-type="${esc(type)}" style="--media-native-width:${nativeWidth}${previewWidth}">
   ${p.heading?`<p class="case-media-heading">${esc(p.heading)}</p>`:''}
@@ -164,7 +165,7 @@ function imageGalleryHTML(pictures,c){
   const layout=group.pictures.length===1?'single':group.layout;
   return `<div class="case-gallery-group" data-gallery-layout="${esc(layout)}">
    ${group.title?`<p class="case-gallery-title">${esc(group.title)}</p>`:''}
-   <div class="case-gallery-row case-gallery-row--${esc(layout)}" style="--media-count:${group.pictures.length}">${group.pictures.map(p=>mediaHTML(p,c)).join('')}</div>
+   <div class="case-gallery-row case-gallery-row--${esc(layout)}">${group.pictures.map(p=>mediaHTML(p,c)).join('')}</div>
   </div>`;
  }).join('')}</div>`;
 }
@@ -193,9 +194,9 @@ function contextHTML(options,c){
 }
 function caseMetricsHTML(metrics){
  if(!metrics.length)return '';
- return `<dl class="case-metric-grid" style="--metric-count:${metrics.length}">${metrics.map(m=>`<div class="case-metric">
-  <dt>${esc(m.label)}</dt>
-  <dd><strong>${esc(m.value)}</strong>${m.work?`<p class="case-metric-work">${esc(m.work)}</p>`:''}${m.basis?`<small class="case-metric-basis">${esc(m.basis)}</small>`:''}</dd>
+ return `<dl class="case-metric-list${metrics.length>1?' case-metric-list--multiple':''}">${metrics.map(m=>`<div class="case-metric">
+  <dt>${esc(m.label)}</dt><dd class="case-metric-value"><strong>${esc(m.value)}</strong></dd>
+  ${m.work||m.basis?`<dd class="case-metric-context">${m.work?`<span class="case-metric-work">${esc(m.work)}</span>`:''}${m.basis?`<span class="case-metric-basis">${esc(m.basis)}</span>`:''}</dd>`:''}
  </div>`).join('')}</dl>`;
 }
 function isOutcome(section){
@@ -221,12 +222,17 @@ function resultSectionHTML(section,c,heading){
   ${related?`<p class="case-related-link"><a href="${esc(related.href)}">${esc(related.label)} →</a></p>`:''}
  </section>`;
 }
-function sectionCopyHTML(sections,c,heading,meta){
- const [first,...later]=sections;
+function sectionCopyHTML(sections,c,heading,meta,results,inlineEvidence){
+ const followUp=sections.filter(section=>section.title==='출시 후 운영 지표 분석');
+ const workSections=sections.filter(section=>!followUp.includes(section));
+ const [first,...later]=workSections;
  const firstHeading=first?`<${heading} class="detail-label-heading">${esc(first.title)}</${heading}>`:'';
  return `<div class="case-copy">
   <div class="case-context">${first?`<section>${firstHeading}${sectionText(first,c)}</section>`:''}${meta}</div>
   ${later.length?`<div class="case-work">${later.map(s=>`<section><${heading} class="detail-label-heading">${esc(s.title)}</${heading}>${sectionText(s,c)}</section>`).join('')}</div>`:''}
+  ${results}
+  ${followUp.map(s=>`<section><${heading} class="detail-label-heading">${esc(s.title)}</${heading}>${sectionText(s,c)}</section>`).join('')}
+  ${inlineEvidence}
  </div>`;
 }
 function moreEvidenceHTML(c){
@@ -245,15 +251,16 @@ function caseHTML(c,options={}){
  const overview=c.sections[0]?.title==='프로젝트 개요'?c.sections[0]:null;
  const sections=c.sections.filter(s=>s!==overview&&!isOutcome(s));
  const results=c.sections.filter(isOutcome).map(s=>resultSectionHTML(s,c,sectionHeading)).join('');
- const copy=sectionCopyHTML(sections,c,sectionHeading,options.hideMeta?'':metaHTML(c));
  const hasEvidence=!c.textOnly&&!c.parts;
+ const hasImages=hasEvidence&&Boolean(c.originals?.length??c.image);
  const evidence=hasEvidence?caseEvidenceHTML(c):'';
- const layout=hasEvidence?' case-layout--comparison':'';
+ const copy=sectionCopyHTML(sections,c,sectionHeading,options.hideMeta?'':metaHTML(c),results,hasImages?'':evidence);
+ const singleScreen=c.originals?.length===1&&c.originals[0].mediaType==='screen';
+ const layout=hasImages?` case-layout--comparison${singleScreen?' case-layout--single-screen':''}`:'';
  return `<${tag} class="${cls} ${c.parts?'grouped-project':''}" id="${esc(options.id||c.id)}">${aliases}
   <header class="project-header">${contextHTML(options,c)}<${heading} class="case-title">${esc(c.title)}</${heading}>
   ${overview?`<div class="case-intro">${sectionText(overview,c)}</div>`:''}</header>
-  ${results}
-  <div class="case-layout${layout}">${copy}${evidence}</div>
+  <div class="case-layout${layout}">${copy}${hasImages?evidence:''}</div>
   ${c.parts?`<div class="grouped-examples">${c.parts.map(part=>caseHTML(part,{scenario:true,hideMeta:true})).join('')}</div>`:''}
   ${additionalWorkHTML(c)}
  </${tag}>`;
@@ -374,7 +381,14 @@ const viewerBody=dialog.querySelector('.viewer-body');
 const viewerSize=document.querySelector('#viewer-size');
 const viewerFocus=document.querySelector('#viewer-focus');
 const viewerFrame=document.querySelector('#viewer-frame');
+const viewerNavigation=document.querySelector('#viewer-navigation');
+const viewerPrevious=document.querySelector('#viewer-previous');
+const viewerNext=document.querySelector('#viewer-next');
+const viewerPosition=document.querySelector('#viewer-position');
 let lastTrigger;
+let lastScroll={left:0,top:0};
+let viewerImages=[];
+let viewerIndex=0;
 
 function setViewerMode(mode){
  viewerBody.classList.toggle('is-original-size',mode==='original');
@@ -384,10 +398,10 @@ function setViewerMode(mode){
  viewerBody.scrollTop=0;
  viewerBody.scrollLeft=0;
 }
-document.querySelector('#case-list').addEventListener('click',e=>{
- const button=e.target.closest('[data-image]');
+function showViewerImage(index){
+ const button=viewerImages[index];
  if(!button)return;
- lastTrigger=button;
+ viewerIndex=index;
  viewerImg.src=button.dataset.image;
  viewerImg.alt=button.dataset.title;
  document.querySelector('#viewer-title').textContent=button.dataset.title;
@@ -395,10 +409,24 @@ document.querySelector('#case-list').addEventListener('click',e=>{
  viewerFocus.hidden=!button.dataset.focusStyle;
  viewerFocus.textContent=button.dataset.focusLabel||'';
  viewerFrame.style.cssText=button.dataset.focusStyle||'';
+ viewerPrevious.disabled=index===0;
+ viewerNext.disabled=index===viewerImages.length-1;
+ viewerPosition.textContent=`${index+1} / ${viewerImages.length}`;
  setViewerMode('fit');
+}
+portfolioCases.addEventListener('click',e=>{
+ const button=e.target.closest('[data-image]');
+ if(!button)return;
+ lastTrigger=button;
+ lastScroll={left:window.scrollX,top:window.scrollY};
+ viewerImages=[...button.closest('.case-layout').querySelectorAll('[data-image]')];
+ viewerNavigation.hidden=viewerImages.length<2;
+ showViewerImage(viewerImages.indexOf(button));
  dialog.showModal();
  document.body.style.overflow='hidden';
 });
+viewerPrevious.addEventListener('click',()=>showViewerImage(viewerIndex-1));
+viewerNext.addEventListener('click',()=>showViewerImage(viewerIndex+1));
 viewerSize.addEventListener('click',()=>setViewerMode(viewerSize.getAttribute('aria-pressed')==='true'?'fit':'original'));
 viewerFocus.addEventListener('click',()=>setViewerMode(viewerFocus.getAttribute('aria-pressed')==='true'?'fit':'focus'));
 document.querySelector('#close-viewer').addEventListener('click',()=>dialog.close());
@@ -410,4 +438,5 @@ dialog.addEventListener('click',e=>{
 dialog.addEventListener('close',()=>{
  document.body.style.overflow='';
  lastTrigger?.focus({preventScroll:true});
+ window.scrollTo({...lastScroll,behavior:'instant'});
 });
