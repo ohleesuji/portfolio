@@ -924,7 +924,7 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  border-radius: 0;
  background: transparent;
 }
-.hero-metrics a:hover .hero-metric-label > b { color: var(--navy); }
+.hero-metrics a:is(:hover,:focus-visible) { background: var(--white); }
 .hero-metrics a:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
 .hero-metric-label { display: grid; gap: 1px; line-height: 1.42; }
 .hero-metric-label > span { color: var(--muted); font-size: 13px; }
@@ -936,20 +936,35 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  font-size: clamp(20px, 2vw, 23px);
  white-space: nowrap;
 }
-.hero-metrics small { grid-column: 1 / -1; font-size: 12px; }
+.hero-metrics small { grid-column: 1; font-size: 12px; word-break: keep-all; }
+.hero-metrics .hero-metric-action {
+ grid-column: 2;
+ grid-row: 2;
+ align-self: start;
+ justify-self: start;
+ color: var(--navy);
+ font-size: 13px;
+ font-weight: 700;
+ line-height: 1.5;
+ text-decoration: underline;
+ text-decoration-color: var(--muted);
+ text-underline-offset: 3px;
+ white-space: nowrap;
+}
+.hero-metric-action > span { text-decoration: none; display: inline-block; }
 @media (min-width: 1050px) {
  .hero-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
  .hero-metrics li + li { border-top: 0; border-left: 1px solid var(--line); }
  .hero-metrics a {
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: auto auto 1fr auto;
   align-items: start;
   align-content: start;
   height: 100%;
   padding: 13px clamp(8px, 1vw, 14px);
   gap: 7px;
  }
- .hero-metrics strong, .hero-metrics small { grid-area: auto; }
+ .hero-metrics :is(strong, small, .hero-metric-action) { grid-area: auto; }
 }
 
 :where(#approach, #career, #projects).section { padding-block: 27px; }
