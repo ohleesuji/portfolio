@@ -158,7 +158,6 @@ function mediaHTML(p,c){
     <img src="${esc(p.src)}" alt="${esc(p.label)}" ${dimensions} loading="lazy" decoding="async">
     <span class="case-image-status" aria-hidden="true">자료 불러오는 중</span>
    </span>
-   <span class="zoom" aria-hidden="true">자료 확대 <span>↗</span></span>
   </button>
   ${p.caption?`<p class="case-media-caption">${esc(p.caption)}</p>`:''}
  </div>`;
@@ -169,7 +168,7 @@ function imageGalleryHTML(pictures,c){
   const layout=group.pictures.length===1?'single':group.layout;
   return `<div class="case-gallery-group" data-gallery-layout="${esc(layout)}">
    ${group.title?`<p class="case-gallery-title">${esc(group.title)}</p>`:''}
-   <div class="case-gallery-row case-gallery-row--${esc(layout)}">${group.pictures.map(p=>mediaHTML(p,c)).join('')}</div>
+   <div class="case-gallery-row case-gallery-row--${esc(layout)}"${layout!=='single'&&c.evidenceColumns===3&&group.pictures.length===3?' data-desktop-columns="3"':''}>${group.pictures.map(p=>mediaHTML(p,c)).join('')}</div>
   </div>`;
  }).join('')}</div>`;
 }

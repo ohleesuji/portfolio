@@ -426,7 +426,17 @@ const PORTFOLIO = {
       "role": "대화 조회 정책 및 채점 기준 수립, 오류 유형별 프롬프트 개선 및 적용 조합 선정",
       "team": "모델 1명",
       "caption": null,
-      "originals": [],
+      "originals": [
+        {
+          "src": "assets/model-evaluation.png",
+          "label": "비식별 모델·프롬프트 조합별 평가표",
+          "caption": "모델명을 비식별화한 조합별 정확도·응답 시간·실행 오류 비교",
+          "width": 1920,
+          "height": 1575,
+          "mediaType": "analysis",
+          "displayWide": true
+        }
+      ],
       "galleryColumns": 1,
       "teamLabel": "협업 구성",
       "evidenceTitle": "같은 질문으로 비교한 모델·프롬프트 평가 결과",
@@ -461,7 +471,8 @@ const PORTFOLIO = {
         "같은 질문으로 모델·프롬프트 조합 반복 실행",
         "원문과 답변을 대조해 내용 오류와 생성 실패를 구분",
         "점수와 응답 시간을 함께 비교해 적용 조합 선정"
-      ]
+      ],
+      "roomForEvidence": true
     },
     {
       "id": "case-agent-quality",
@@ -928,7 +939,8 @@ const PORTFOLIO = {
         "25.52%",
         "7.5배",
         "14.7%"
-      ]
+      ],
+      "evidenceColumns": 3
     },
     {
       "id": "case-11",
@@ -1160,7 +1172,7 @@ const PORTFOLIO = {
             386
           ],
           "label": "개편 전 화면의 영역별 클릭률",
-          "caption": "광고와 가입 정보를 함께 표시하던 상단 화면. 전체 화면과 영역별 클릭률은 확대에서 확인",
+          "caption": "광고와 가입 정보를 함께 표시하던 첫 화면",
           "wide": false,
           "width": 811,
           "height": 1085,
@@ -1233,7 +1245,8 @@ const PORTFOLIO = {
         "22%",
         "38%",
         "15%"
-      ]
+      ],
+      "evidenceColumns": 3
     },
     {
       "id": "case-14",
@@ -2038,12 +2051,13 @@ const PORTFOLIO = {
             {
               "src": "assets/sep23-image18.png",
               "label": "시중 평균 금리 비교 정보를 추가한 A/B 테스트 화면",
-              "caption": "시중 평균 금리 비교 정보를 추가한 화면 실험. 기존 화면 대비 대출·상담 신청 완료율 22% 증가",
+              "caption": "메인과 조회 결과에서 시중 평균 금리를 표시한 위치",
               "wide": true,
               "width": 1734,
               "height": 1648,
               "mediaType": "analysis",
-              "previewWidth": 535
+              "previewWidth": 535,
+              "displayWide": true
             }
           ],
           "galleryColumns": 1,

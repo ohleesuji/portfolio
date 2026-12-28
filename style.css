@@ -674,16 +674,6 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  white-space: nowrap;
 }
 .case-image-frame[data-state="ready"] .case-image-status { display: none; }
-.case-image-button .zoom {
- display: block;
- margin: 5px 0 0;
- color: #344a67;
- font-size: 13px;
- line-height: 1.4;
- text-decoration: underline;
- text-underline-offset: 3px;
-}
-.case-image-button .zoom span { font-size: 12px; }
 @media (max-width: 580px) {
  .case-gallery-row { gap: 10px; }
 }
@@ -733,7 +723,6 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  :is(.case-copy,.case-paired-item,.case-results) { font-size: 15px; }
  .case-intro { font-size: 15px; }
 }
-@media print { .case-image-button .zoom { display:none; } }
 
 /* Keep front-page and featured metrics readable on small screens as well. */
 @media (max-width: 760px) {
@@ -803,6 +792,7 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 .case-image-frame--crop img {
  position: absolute;
  width: var(--crop-image-width);
+ height: auto;
  max-width: none;
  left: var(--crop-left);
  top: var(--crop-top);
@@ -820,7 +810,6 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 .case-copy > .case-evidence { width: min(100%, 800px); padding-top: 0; border-top: 0; }
 .case-copy .case-results :is(.case-measurement-note, .case-related-link) { margin-top: 8px; }
 .case-copy .case-results .case-measurement ul { margin-top: 6px; }
-.case-image-button .zoom { margin-top: 3px; }
 .case-media-caption { font-size: 13px; }
 @media (min-width: 1024px) {
  .additional-evidence .case-gallery-row--comparison:has(.case-media:nth-child(3)),
@@ -845,4 +834,19 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 .portfolio-material-note { font-size: 13px; }
 @media (min-width: 1100px) {
  #case-list .case-layout--wide-evidence { grid-template-columns: minmax(0,1fr) minmax(0,min(43%,445px)); }
+}
+
+
+/* Let a standalone reference use the available column width without stretching. */
+.case-gallery-row--single .case-media:not([data-media-type="screen"]) {
+ --preview-height: clamp(270px,32vw,430px);
+}
+
+/* Keep the three response examples on one line on desktop. */
+@media (min-width: 980px) {
+ .case-gallery-row[data-desktop-columns="3"] { grid-template-columns: repeat(3,minmax(0,1fr)); }
+ #case-list :is(#case-10,#case-13) .case-layout--comparison { grid-template-columns: minmax(0,1fr) minmax(0,min(47%,470px)); }
+ #case-list .case-gallery-row[data-desktop-columns="3"] :is(.case-media-prompt,.case-media-heading) {
+  min-height: 3.1em;
+ }
 }
