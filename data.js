@@ -152,32 +152,15 @@ const PORTFOLIO = {
       "role": "분석 조건 추천, 전체 채팅방 조회, 대화 이용 동의·원문 삭제·실패 복구 정책 기획 및 출시 후 운영 지표 분석",
       "team": "디자인 1명, 클라이언트 2명, BE 2명, 모델 1명, FE 1명",
       "caption": null,
-      "originals": [
-        {
-          "src": "assets/sep23-scope_screen_a.png",
-          "label": "추천 기간과 바로 확인하기",
-          "caption": "추천 분석 기간과 직접 선택 경로",
-          "wide": false,
-          "width": 681,
-          "height": 1190
-        },
-        {
-          "src": "assets/scope-response-corrected.png",
-          "label": "대화에 근거한 응답",
-          "caption": "카카오톡 대화 원문 기반 답변",
-          "wide": false,
-          "width": 388,
-          "height": 696
-        }
-      ],
-      "galleryColumns": 2,
+      "originals": [],
+      "galleryColumns": 1,
       "teamLabel": "협업 구성",
-      "evidenceTitle": "질문에 맞는 조회 기간과 분석 결과",
+      "evidenceTitle": "분석 조건 선택 및 답변 전달 흐름",
       "evidenceLink": {
         "href": "#case-6",
         "label": "같은 대화를 더 적은 입력량으로 정리하는 방법 보기"
       },
-      "disclaimer": "실제 서비스 화면과 질문 의도별 조회 방식",
+      "disclaimer": "추천·직접 선택 경로를 정리한 공개용 도식",
       "position": "AI Product Manager",
       "additionalEvidence": {
         "title": "초기 대화 선택 화면",
@@ -1054,7 +1037,6 @@ const PORTFOLIO = {
       "page": 14,
       "company": "toss",
       "title": "대출 플랫폼 성장 전략 및 서비스 고도화",
-      "image": "assets/evidence-hd-14.png?v=20260922-results",
       "sections": [
         {
           "title": "프로젝트 개요",
@@ -1100,27 +1082,18 @@ const PORTFOLIO = {
           "wide": false,
           "width": 1265,
           "height": 547
-        },
-        {
-          "src": "assets/claude-s9_orig0.jpg",
-          "label": "A/B 테스트 운영 화면",
-          "caption": "A/B 테스트 운영 화면",
-          "wide": false,
-          "width": 1023,
-          "height": 586
         }
       ],
-      "galleryColumns": 2,
+      "galleryColumns": 1,
       "teamLabel": "협업 구성",
       "evidenceTitle": "이용 흐름 분석과 화면 비교 실험",
-      "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
+      "disclaimer": "대출 서비스의 단계별 이용 흐름 분석",
       "position": "대출 Product Owner",
       "additionalWork": {
         "id": "case-16",
         "page": 16,
         "company": "toss",
         "title": "개발 우선순위·일정·투입 인력 관리",
-        "image": "assets/slide-16.png",
         "sections": [
           {
             "title": "문제 의식 및 목표",
@@ -1148,29 +1121,13 @@ const PORTFOLIO = {
         "role": "제품 총괄·프로젝트 진행 관리",
         "team": "디자인, 개발, 데이터 분석, 사업개발",
         "position": "Product Owner",
-        "originals": [
-          {
-            "src": "assets/restored-toss-priority.png",
-            "label": "개발 과제의 우선순위와 담당 배정",
-            "caption": "개발 과제의 우선순위·일정·담당 배정",
-            "wide": true,
-            "width": 886,
-            "height": 877
-          },
-          {
-            "src": "assets/restored-toss-progress.png",
-            "label": "프로젝트 진행 상황 공유",
-            "caption": "진행·검토·완료 상태와 지연 요인 공유",
-            "wide": true,
-            "width": 1309,
-            "height": 568
-          }
-        ],
+        "originals": [],
         "galleryColumns": 1,
         "evidenceTitle": "우선순위·담당 배정과 진행 현황 관리",
         "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
         "emphasis": [],
-        "teamLabel": "협업 구성"
+        "teamLabel": "협업 구성",
+        "textOnly": true
       },
       "growthResults": [
         {
@@ -1217,7 +1174,6 @@ const PORTFOLIO = {
       "page": 15,
       "company": "toss",
       "title": "금융사 제휴 확대 및 대출 전환 개선",
-      "image": "assets/evidence-hd-15.png?v=20260922-results",
       "sections": [
         {
           "title": "프로젝트 개요",
@@ -1260,27 +1216,11 @@ const PORTFOLIO = {
           "wide": true,
           "width": 2000,
           "height": 980
-        },
-        {
-          "src": "assets/claude-s10_orig0.png",
-          "label": "금융사 연동 정책·개발 일정 협의 자료",
-          "caption": "금융사 연동 정책·개발 일정 협의 자료",
-          "wide": false,
-          "width": 1747,
-          "height": 837
-        },
-        {
-          "src": "assets/claude-s10_orig1.jpg",
-          "label": "금융사별 API 항목 정의 자료",
-          "caption": "금융사별 API 항목 정의 자료",
-          "wide": false,
-          "width": 789,
-          "height": 671
         }
       ],
-      "galleryColumns": 2,
+      "galleryColumns": 1,
       "teamLabel": "협업 구성",
-      "evidenceTitle": "금융사별 상품·신청 절차를 연결하는 표준 API와 운영 구조",
+      "evidenceTitle": "금융사 연동 방식과 주요 기준",
       "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
       "position": "대출 Product Owner",
       "emphasis": [
@@ -1360,7 +1300,6 @@ const PORTFOLIO = {
       "page": 18,
       "company": "toss",
       "title": "주택담보대출 중개 서비스 및 규제 특례 기획",
-      "image": "assets/toss-recruiter-bidding.png",
       "sections": [
         {
           "title": "프로젝트 개요",
@@ -1405,14 +1344,6 @@ const PORTFOLIO = {
           "height": 890
         },
         {
-          "src": "assets/sep23-s13_orig0.png",
-          "label": "혁신금융서비스 특례 신청서 발췌",
-          "caption": "혁신금융서비스 특례 신청서 발췌",
-          "wide": false,
-          "width": 990,
-          "height": 450
-        },
-        {
           "src": "assets/claude-s13_orig1.jpeg",
           "label": "주택담보대출 시장·사업자 분석",
           "caption": "주택담보대출 시장·사업자 분석",
@@ -1429,7 +1360,7 @@ const PORTFOLIO = {
           "height": 465
         }
       ],
-      "galleryColumns": 3,
+      "galleryColumns": 2,
       "teamLabel": "협업 구성",
       "evidenceTitle": "모집인 온라인 견적 제안과 사용자 비교·상담 흐름",
       "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
@@ -1805,7 +1736,6 @@ const PORTFOLIO = {
       "page": 23,
       "company": "nhn",
       "title": "글로벌 광고 플랫폼 제휴 및 사업 확대",
-      "image": "assets/claude-fig_nhn_adx.png",
       "sections": [
         {
           "title": "프로젝트 개요",
@@ -1849,17 +1779,9 @@ const PORTFOLIO = {
           "wide": true,
           "width": 2000,
           "height": 820
-        },
-        {
-          "src": "assets/sep23-s19_orig0.jpg",
-          "label": "매체와 광고주를 연결하는 광고 거래 네트워크",
-          "caption": "매체와 광고주를 연결하는 광고 거래 네트워크",
-          "wide": false,
-          "width": 976,
-          "height": 677
         }
       ],
-      "galleryColumns": 2,
+      "galleryColumns": 1,
       "teamLabel": "협업 구성",
       "evidenceTitle": "매체와 광고주를 연결하는 광고 거래 네트워크",
       "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
@@ -1953,7 +1875,6 @@ const PORTFOLIO = {
       "page": 25,
       "company": "nhn",
       "title": "광고 운영 관리 플랫폼 구축",
-      "image": "assets/evidence-hd-25.png?v=20260922-results",
       "sections": [
         {
           "title": "프로젝트 개요",
@@ -1997,19 +1918,10 @@ const PORTFOLIO = {
           "width": 2257,
           "height": 800,
           "wide": true
-        },
-        {
-          "src": "assets/final-ppt-24-nhn_admin.jpg",
-          "label": "운영 어드민 설계 자료",
-          "caption": "",
-          "width": 933,
-          "height": 703,
-          "wide": false,
-          "heading": "실제 업무 자료"
         }
       ],
       "galleryColumns": 1,
-      "evidenceTitle": "엑셀 수기 관리에서 통합 모니터링 화면으로 전환",
+      "evidenceTitle": "광고 운영 모니터링 구조",
       "teamLabel": "협업 구성",
       "emphasis": []
     },
@@ -2078,7 +1990,6 @@ const PORTFOLIO = {
       "page": 27,
       "company": "nhn",
       "title": "광고 입찰 구조 개선 및 매출 성장",
-      "image": "assets/evidence-hd-27.png?v=20260922-results",
       "sections": [
         {
           "title": "프로젝트 개요",
@@ -2122,20 +2033,11 @@ const PORTFOLIO = {
           "width": 2257,
           "height": 900,
           "wide": true
-        },
-        {
-          "src": "assets/final-ppt-26-exchange_flow.jpeg",
-          "label": "입찰 요청과 응답 흐름 설계 자료",
-          "caption": "",
-          "width": 1014,
-          "height": 510,
-          "wide": false,
-          "heading": "실제 업무 자료"
         }
       ],
       "galleryColumns": 1,
       "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
-      "evidenceTitle": "외부 DSP까지 참여하는 2차 입찰 구조로 전환",
+      "evidenceTitle": "2단계 입찰 구조",
       "teamLabel": "협업 구성",
       "emphasis": [
         "3%미만→10%내외",
@@ -2201,7 +2103,6 @@ const PORTFOLIO = {
       "page": 29,
       "company": "socialup",
       "title": "인플루언서 마케팅 플랫폼 신규 사업 기획",
-      "image": "assets/evidence-hd-29.png?v=20260922-results",
       "sections": [
         {
           "title": "프로젝트 개요",
@@ -2264,14 +2165,6 @@ const PORTFOLIO = {
           "wide": false,
           "width": 1056,
           "height": 1553
-        },
-        {
-          "src": "assets/sep23-image39.png",
-          "label": "성과 리포트 화면",
-          "caption": "성과 리포트 화면",
-          "wide": false,
-          "width": 1314,
-          "height": 1292
         },
         {
           "src": "assets/sep23-image40.png",
