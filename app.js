@@ -115,6 +115,10 @@ function planningEvidenceHTML(planning){
 function mediaGroups(pictures){
  const groups=[];
  for(const picture of pictures){
+  if(picture.displayWide){
+   groups.push({layout:'single',pictures:[picture]});
+   continue;
+  }
   const previous=groups.at(-1);
   const key=picture.galleryGroup||null;
   const rowLimit=key?3:2;
@@ -145,7 +149,7 @@ function mediaHTML(p,c){
  const aspect=crop?`${crop[2]}/${crop[3]}`:`${p.width||4}/${p.height||3}`;
  const frameStyle=` style="--preview-aspect:${aspect};${crop?cropProperties(p.width,crop):''}"`;
  const focusAttrs=p.focusRegion?` data-focus-style="${cropProperties(p.width,p.focusRegion)}" data-focus-label="${esc(p.focusLabel)}"`:'';
- return `<div class="case-media" data-media-type="${esc(type)}" style="--media-native-width:${nativeWidth}${previewWidth}">
+ return `<div class="case-media" data-media-type="${esc(type)}"${p.displayWide?' data-preview="wide"':''} style="--media-native-width:${nativeWidth}${previewWidth}">
   ${p.heading?`<p class="case-media-heading">${esc(p.heading)}</p>`:''}
   ${p.prompt?`<p class="case-media-prompt">${esc(p.prompt)}</p>`:''}
   ${p.ctr?`<p class="response-stats"><span>클릭률 <b>${esc(p.ctr)}</b></span><span>${esc(c.shareLabel||'추정 공유율')} <b>${esc(p.share)}</b></span></p>`:''}
@@ -192,12 +196,11 @@ function contextHTML(options,c){
  const company=companies.find(x=>x.key===c.company);
  return options.product?`<div class="case-kicker"><a class="product-badge" href="#${esc(options.product.id)}">${esc(options.product.title)}</a><span class="detail-label">${esc(options.label||'')}</span></div>`:`<p class="eyebrow">${esc(company.name)}${c.position?`: ${esc(c.position)}`:''}</p>`;
 }
-function caseMetricsHTML(metrics){
- if(!metrics.length)return '';
- return `<dl class="case-metric-list${metrics.length>1?' case-metric-list--multiple':''}">${metrics.map(m=>`<div class="case-metric">
-  <dt>${esc(m.label)}</dt><dd class="case-metric-value"><strong>${esc(m.value)}</strong></dd>
-  ${m.work||m.basis?`<dd class="case-metric-context">${m.work?`<span class="case-metric-work">${esc(m.work)}</span>`:''}${m.basis?`<span class="case-metric-basis">${esc(m.basis)}</span>`:''}</dd>`:''}
- </div>`).join('')}</dl>`;
+function caseMetricsHTML(pairs){
+ return pairs.filter(pair=>pair.metrics?.length).map(pair=>`<div class="case-outcome-group">
+  ${pair.work?`<p class="case-outcome-work">${esc(pair.work)}</p>`:''}
+  <ul class="case-metric-list">${pair.metrics.map(metric=>`<li><span>${esc(metric.label)}</span> <strong>${esc(metric.value)}</strong></li>`).join('')}</ul>
+ </div>`).join('');
 }
 function isOutcome(section){
  return section.title==='핵심 성과'||section.title==='결과/성과';
@@ -211,13 +214,13 @@ function sectionText(section,c,showHighlights=false){
 function resultSectionHTML(section,c,heading){
  const pairs=section.outcomePairs||[];
  const metrics=pairs.flatMap(pair=>pair.metrics||[]);
- const detailNotes=section.notes||[];
+ const metricNotes=metrics.filter(metric=>metric.basis).map(metric=>`${metric.label}: ${metric.basis}`);
+ const detailNotes=[...new Set([...metricNotes,...section.notes||[],...section.observation?[section.observation]:[]])];
  const related=section.relatedLink;
  return `<section class="case-results">
   <${heading} class="detail-label-heading">핵심 성과</${heading}>
-  ${caseMetricsHTML(metrics)}
+  ${caseMetricsHTML(pairs)}
   ${sectionText(section,c,true)}
-  ${section.observation?`<p class="case-measurement-note">${esc(section.observation)}</p>`:''}
   ${detailNotes.length?`<details class="case-measurement"><summary>측정 기준</summary><ul>${detailNotes.map(note=>`<li>${esc(note)}</li>`).join('')}</ul></details>`:''}
   ${related?`<p class="case-related-link"><a href="${esc(related.href)}">${esc(related.label)} →</a></p>`:''}
  </section>`;
@@ -256,7 +259,7 @@ function caseHTML(c,options={}){
  const evidence=hasEvidence?caseEvidenceHTML(c):'';
  const copy=sectionCopyHTML(sections,c,sectionHeading,options.hideMeta?'':metaHTML(c),results,hasImages?'':evidence);
  const singleScreen=c.originals?.length===1&&c.originals[0].mediaType==='screen';
- const layout=hasImages?` case-layout--comparison${singleScreen?' case-layout--single-screen':''}`:'';
+ const layout=hasImages?` case-layout--comparison${singleScreen?' case-layout--single-screen':''}${c.roomForEvidence?' case-layout--wide-evidence':''}`:'';
  return `<${tag} class="${cls} ${c.parts?'grouped-project':''}" id="${esc(options.id||c.id)}">${aliases}
   <header class="project-header">${contextHTML(options,c)}<${heading} class="case-title">${esc(c.title)}</${heading}>
   ${overview?`<div class="case-intro">${sectionText(overview,c)}</div>`:''}</header>

@@ -512,64 +512,38 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 .case-results {
  min-width: 0;
  margin: 0;
- padding: 13px 0 0;
+ padding: 12px 0 0;
  border-top: 1px solid var(--line);
  color: var(--case-copy);
- font-size: 16px;
- line-height: 1.6;
-}
-.case-results:has(.case-metric-list--multiple) {
- padding: 12px 14px 13px;
- background: #f0f4f9;
- border: 0;
- border-radius: 8px;
+ font-size: 15px;
+ line-height: 1.55;
 }
 .case-copy ul {
  display: grid;
- gap: 5px;
+ gap: 4px;
  margin: 0;
  padding-inline-start: 1.18em;
- line-height: 1.65;
+ line-height: 1.55;
 }
 .case-results > ul { gap: 3px; }
-.case-metric-list + ul { margin-top: 9px; }
-.case-results strong { color: var(--navy); }
-.case-metric-list { display: grid; gap: 8px; margin: 0; }
-.case-metric {
- min-width: 0;
- display: grid;
- grid-template-columns: max-content minmax(0,1fr);
- align-items: baseline;
- gap: 2px 9px;
-}
-.case-metric dt {
- grid-column: 2;
- grid-row: 1;
- color: var(--navy);
+.case-outcome-group + .case-outcome-group,
+.case-outcome-group + ul { margin-top: 8px; }
+.case-outcome-work {
+ color: var(--ink);
  font-size: 15px;
- font-weight: 700;
- line-height: 1.35;
+ font-weight: 650;
+ line-height: 1.4;
 }
-.case-metric dd { margin: 0; }
-.case-metric-value { grid-column: 1; grid-row: 1; }
-.case-metric strong {
- font-size: clamp(19px, 1.65vw, 24px);
- font-weight: 760;
- letter-spacing: -.035em;
+.case-copy .case-metric-list { margin-top: 3px; }
+.case-metric-list li { font-size: 15px; }
+.case-results strong {
+ color: var(--navy);
+ font-size: 18px;
+ font-weight: 750;
+ letter-spacing: -.02em;
  font-variant-numeric: tabular-nums;
- line-height: 1.25;
  white-space: nowrap;
 }
-.case-metric-context {
- grid-column: 1/-1;
- display: flex;
- flex-wrap: wrap;
- column-gap: 10px;
- font-size: 13px;
- line-height: 1.45;
- color: var(--case-note);
-}
-.case-metric-work { color: var(--case-copy); font-weight: 650; }
 .case-measurement-note,
 .case-measurement,
 .case-results .case-related-link {
@@ -596,8 +570,8 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  gap: 14px;
  min-width: 0;
  color: var(--case-copy);
- font-size: 16px;
- line-height: 1.65;
+ font-size: 15px;
+ line-height: 1.58;
 }
 .case-context,
 .case-work { display: grid; align-content: start; gap: 17px; min-width: 0; }
@@ -607,8 +581,8 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  border: 0;
  border-top: 1px solid var(--line);
  color: var(--case-copy);
- font-size: 14px;
- line-height: 1.6;
+ font-size: 15px;
+ line-height: 1.55;
 }
 .case-context .project-meta dd { overflow-wrap: anywhere; }
 .case-copy:has(> .case-context:only-child) { grid-template-columns: minmax(0, 1fr); }
@@ -749,7 +723,7 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 
 @media (max-width: 760px) {
  #case-list .case-title { font-size: 24px; }
- .case-copy { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+ .case-copy { grid-template-columns: minmax(0, 1fr); gap: 13px; }
  .case-layout { padding-block: 19px 23px; }
  .case-paired-grid { grid-template-columns: minmax(0,1fr); }
  .case-paired-item + .case-paired-item { padding-top: 15px; border-top: 1px solid var(--line); }
@@ -860,4 +834,15 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 #viewer:has(.viewer-navigation:not([hidden])) .viewer-body { max-height:calc(85vh - 124px); }
 @media (max-width:620px) {
  #viewer:has(.viewer-navigation:not([hidden])) .viewer-body { max-height:calc(85vh - 181px); }
+}
+
+.case-media[data-preview="wide"] {
+ --media-max: 445px;
+ --preview-height: 340px;
+ width: min(100%, var(--media-native-width), var(--media-max));
+}
+#case-10 .case-media[data-media-type="screen"] { --preview-height: 330px; }
+.portfolio-material-note { font-size: 13px; }
+@media (min-width: 1100px) {
+ #case-list .case-layout--wide-evidence { grid-template-columns: minmax(0,1fr) minmax(0,min(43%,445px)); }
 }

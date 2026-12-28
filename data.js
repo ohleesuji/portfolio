@@ -67,7 +67,7 @@ const PORTFOLIO = {
         {
           "title": "프로젝트 개요",
           "paragraphs": [
-            "카카오톡 대화 속 일정·기록을 찾아 답하는 에이전트 기획 및 고도화"
+            "카카오톡 대화에서 일정·기록을 찾아 답하는 기능"
           ]
         },
         {
@@ -89,46 +89,34 @@ const PORTFOLIO = {
         {
           "title": "핵심 성과",
           "items": [
-            "대화에서 약속과 기록을 찾거나 내용을 요약하는 에이전트 출시"
+            "일정·기록 조회와 요약을 제공하는 대화분석 에이전트 출시"
           ],
           "outcomePairs": [
             {
-              "work": "대화분석 이용 과정 개선",
-              "result": "사용자 요청 기반 분석 기간 추천, ‘바로 확인하기’ 경로 설계 및 채팅방·기간 선택 단계 간소화.",
+              "work": "분석 기간 추천 및 채팅방 선택 간소화",
               "metrics": [
                 {
                   "label": "분석 요청 대비 답변 전달률",
-                  "value": "45% → 70%",
-                  "basis": "전체 분석 요청 중 답변이 전달된 비율",
-                  "source": "제품 전환",
-                  "work": "기간 추천 및 채팅방 선택 간소화"
+                  "value": "45% → 70%"
                 },
                 {
                   "label": "분석 준비 완료율",
                   "value": "48% → 71%",
-                  "basis": "전체 분석 요청 중 채팅방·기간 조건이 설정된 비율",
-                  "source": "제품 전환",
-                  "work": "분석 조건 추천 및 설정 개선"
+                  "basis": "전체 분석 요청 중 채팅방·기간 조건이 설정된 비율"
                 }
               ]
             },
             {
               "work": "전체 채팅방 조회 및 대화 범위 확대",
-              "result": "전체 채팅방 조회 및 초기 방 수 제한 해제 정책 기획, 최근 조회 기간·메시지 업로드 기준 설계.",
               "metrics": [
                 {
                   "label": "요청당 평균 업로드 채팅방 수",
-                  "value": "약 4배",
-                  "basis": "요청 한 건에 업로드된 채팅방 수의 평균",
-                  "source": "사용자 이용 범위",
-                  "work": "전체 채팅방 조회 및 선택 제한 해제"
+                  "value": "약 4배"
                 },
                 {
                   "label": "요청당 평균 업로드 메시지 수",
                   "value": "약 2배",
-                  "basis": "동일 이용자 집단의 요청당 업로드 메시지 수 평균",
-                  "source": "사용자 이용 범위",
-                  "work": "조회 범위 및 메시지 업로드 기준 설계"
+                  "basis": "동일 이용자 집단의 요청당 업로드 메시지 수 평균"
                 }
               ]
             }
@@ -138,13 +126,12 @@ const PORTFOLIO = {
             "분석 준비 완료: 추천으로 채팅방·기간 조건이 자동 설정된 요청도 포함 가능",
             "요청당 업로드량: 2026년 8월 대비 12월. 실제 AI 분석 완료 분량과 별도 집계",
             "12월은 관찰 가능한 요청 기준의 부분 집계",
-            "운영 기간별 서비스 지표 비교 기준. 개선 과제별 단독 인과 효과는 별도 검증 필요"
+            "운영 기간별 서비스 지표 비교. 개별 과제의 단독 효과는 미검증"
           ],
           "relatedLink": {
             "href": "#case-8",
             "label": "AI 답변 품질 평가 및 정확성 개선 사례"
-          },
-          "observation": "운영 기간별 서비스 지표 비교. 개별 개선 과제의 독립 효과는 미검증"
+          }
         },
         {
           "title": "출시 후 운영 지표 분석",
@@ -283,7 +270,7 @@ const PORTFOLIO = {
         {
           "title": "프로젝트 개요",
           "paragraphs": [
-            "동일 AI 모델에서 분석 가능한 대화 분량 확대를 위한 입력 데이터 구조 및 장문 대화 처리 방식 설계"
+            "같은 모델로 더 긴 대화를 분석하기 위한 입력 형식 및 처리 구조 설계"
           ]
         },
         {
@@ -309,38 +296,32 @@ const PORTFOLIO = {
             "토큰: 모델의 텍스트 처리 단위. 같은 대화의 형식별 예상 입력량 비교",
             "메시지 8만 개: 클라이언트 업로드 상한. 실제 처리 완료 분량 및 화면의 조회 기간과 별도 산정",
             "12월은 관찰 가능한 요청 기준의 부분 집계",
-            "운영 기간별 서비스 지표 비교 기준. 개선 과제별 단독 인과 효과는 별도 검증 필요",
-            "예상 입력 토큰은 동일 샘플의 형식 비교 결과. 실제 운영 비용은 호출량·출력량·모델 단가를 포함해 별도 집계"
+            "예상 입력 토큰은 동일 샘플의 형식 비교 결과. 실제 운영 비용은 호출량·출력량·모델 단가를 포함해 별도 집계",
+            "운영 기간별 서비스 지표 비교. 개별 과제의 단독 효과는 미검증",
+            "구간 분량 산정 기준: 모델의 전체 입출력 용량. 동시 분석 상한: 최대 3개 구간, 잔여 구간 순차 분석"
           ],
           "outcomePairs": [
             {
-              "work": "입력 구조 최적화",
-              "result": "LLM 입력 형식 비교·선정, 반복 항목 축소 및 채팅방별 분석 용량 배분. 동일 모델에서 활용 가능한 대화 분량 확대 설계",
+              "work": "LLM 입력 형식 최적화",
               "metrics": [
                 {
                   "label": "예상 입력 토큰",
                   "value": "약 60% 절감",
-                  "basis": "동일 대화 샘플 기준 약 17,000 → 6,900토큰",
-                  "source": "기술 실험",
-                  "work": "LLM 입력 형식 비교와 반복 항목 축소"
+                  "basis": "동일 대화 샘플 기준 약 17,000 → 6,900토큰"
                 }
               ]
             },
             {
-              "work": "장문 대화의 처리 구조 설계",
-              "result": "대화 분할 기준 수립, 최대 3개 구간 동시 분석 및 구간별 결과 통합 방식 설계. 출시 후 처리 완료율·실패 유형을 검토해 운영 안정성 점검",
+              "work": "장문 대화 분할·병렬 분석 설계",
               "metrics": [
                 {
                   "label": "분석 시작 후 처리 완료율",
                   "value": "95%대 → 99% 이상",
-                  "basis": "2026년 6월 대비 12월. 실제 분석을 시작한 요청 중 처리를 마친 비율",
-                  "source": "운영 안정성",
-                  "work": "장문 대화 분할·병렬 분석 및 결과 통합 설계"
+                  "basis": "2026년 6월 대비 12월. 실제 분석을 시작한 요청 중 처리를 마친 비율"
                 }
               ]
             }
-          ],
-          "observation": "토큰 절감은 샘플 비교 실험. 처리 완료율은 운영 기간별 관측값"
+          ]
         }
       ],
       "role": "입력 형식 및 용량 배분 기준 선정, 동시 분석 범위와 답변 통합 정책 설계",
@@ -353,8 +334,9 @@ const PORTFOLIO = {
           "width": 1200,
           "height": 408,
           "wide": true,
-          "caption": "가상 대화 기준 입력 형식 비교: 날짜·화자·내용 유지 및 반복 항목 이름 축소",
-          "mediaType": "diagram"
+          "caption": "JSON과 플랫 텍스트 입력 비교",
+          "mediaType": "diagram",
+          "displayWide": true
         },
         {
           "src": "assets/hierarchy-chunk-flow.svg?v=20261124-agent-design",
@@ -362,18 +344,17 @@ const PORTFOLIO = {
           "wide": true,
           "width": 1200,
           "height": 278,
-          "caption": "장문 대화 분할 → 최대 3개 구간 병렬 분석 → 시간순 결과 통합 → 답변",
-          "mediaType": "diagram"
+          "caption": "분할 분석 결과의 시간순 통합",
+          "mediaType": "diagram",
+          "displayWide": true
         }
       ],
       "galleryColumns": 1,
       "teamLabel": "협업 구성",
-      "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
       "position": "AI Product Manager",
       "anchorAliases": [
         "case-token-budget"
       ],
-      "evidenceNote": "구간 분량 산정 기준: 모델의 전체 입출력 용량. 동시 분석 상한: 최대 3개 구간, 잔여 구간 순차 분석",
       "emphasis": [
         "약 60%",
         "8만 개",
@@ -381,7 +362,7 @@ const PORTFOLIO = {
         "6,900"
       ],
       "supportingDetails": {
-        "title": "설계와 검증의 상세 근거",
+        "title": "결과 통합 예시",
         "rows": [
           {
             "label": "통합 예시",
@@ -389,7 +370,8 @@ const PORTFOLIO = {
           }
         ]
       },
-      "evidenceTitle": "같은 대화의 입력 형식과 긴 대화 처리 방식"
+      "evidenceTitle": "입력 형식 비교와 병렬 분석 구조",
+      "roomForEvidence": true
     },
     {
       "id": "case-8",
@@ -421,27 +403,20 @@ const PORTFOLIO = {
         {
           "title": "핵심 성과",
           "items": [
-            "정답 기준이 명확한 일부 정보 추출 문항과 일부 요약 문항에서 통과율 각각 92%",
+            "일부 정보 추출·요약 문항의 통과율 각각 92%",
             "내용 오류와 답변 생성 실패를 구분해 후속 개선 과제 선정"
           ],
           "outcomePairs": [
             {
-              "work": "모델·프롬프트 비교 평가 및 오류 유형별 개선",
-              "result": "대화 원문 기반 평가 기준 수립, 동일 질문 반복 비교 및 서비스 적용 조합 선정",
+              "work": "대화 원문 기반 모델·프롬프트 비교",
               "metrics": [
                 {
                   "label": "사실 확인 평가 점수",
-                  "value": "86% → 96%",
-                  "basis": "평가 문항에서 생성된 답변을 대화 원문과 대조해 채점한 평균",
-                  "source": "품질 평가",
-                  "work": "대화 원문 기반 답변 평가 기준 수립 및 오류 유형별 개선"
+                  "value": "86% → 96%"
                 },
                 {
                   "label": "모델·프롬프트 조합 반복 평가",
-                  "value": "525회",
-                  "basis": "평가 질문 21개 × 조합 5개 × 5회 반복",
-                  "source": "품질 평가",
-                  "work": "모델·프롬프트 조합 비교 및 서비스 적용 조합 선정"
+                  "value": "525회"
                 }
               ]
             }
@@ -524,12 +499,12 @@ const PORTFOLIO = {
           ],
           "outcomePairs": [
             {
+              "work": "저장·수정 정책 및 검증 절차 개선",
               "metrics": [
                 {
                   "label": "메모리 저장·수정 평가 최고 평균",
                   "value": "94.6%",
-                  "basis": "222개 시나리오 반복 평가",
-                  "work": "저장·수정 정책과 프롬프트 검증 절차 개선"
+                  "basis": "222개 시나리오 반복 평가"
                 }
               ]
             }
@@ -647,7 +622,7 @@ const PORTFOLIO = {
         {
           "title": "프로젝트 개요",
           "paragraphs": [
-            "사용자가 이전에 알려준 취향과 계획을 이후 답변에 활용하는 개인화 기능 기획·출시"
+            "취향과 계획을 이후 답변에 활용하는 개인화 기능"
           ]
         },
         {
@@ -670,7 +645,7 @@ const PORTFOLIO = {
         {
           "title": "핵심 성과",
           "items": [
-            "개인화 메모리 출시 및 자동 저장, 저장 정보 확인·수정·삭제 기능 제공"
+            "개인화 메모리 출시, 자동 저장 및 저장 정보 확인·수정·삭제 제공"
           ]
         }
       ],
@@ -739,7 +714,6 @@ const PORTFOLIO = {
       "galleryColumns": 3,
       "teamLabel": "협업 구성",
       "evidenceTitle": "메모리가 생성되어 추천에 반영되는 예시와 관리 화면",
-      "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
       "position": "AI Product Manager",
       "supportingDetails": {
         "title": "저장한 메모리의 답변 활용 예시",
@@ -790,8 +764,7 @@ const PORTFOLIO = {
         {
           "title": "핵심 성과",
           "items": [
-            "여러 에이전트에 공통 메모리를 전달하는 연동 방식 확정",
-            "장소·쇼핑·선톡·사주 이용 예시 및 서비스별 연동 가이드 마련"
+            "공통 메모리 연동 방식 확정 및 장소·쇼핑·선톡·사주별 활용 가이드 마련"
           ]
         }
       ],
@@ -827,7 +800,7 @@ const PORTFOLIO = {
         {
           "title": "프로젝트 개요",
           "paragraphs": [
-            "카카오톡 대화를 분석해 채팅방에 공유할 수 있는 콘텐츠 7종 기획"
+            "카카오톡 대화를 바탕으로 채팅방에서 공유할 콘텐츠 7종 기획"
           ]
         },
         {
@@ -850,6 +823,7 @@ const PORTFOLIO = {
           "items": [],
           "outcomePairs": [
             {
+              "work": "공유 콘텐츠 프롬프트 구현 및 운영",
               "metrics": [
                 {
                   "label": "콘텐츠 7종 중 최고 공유율",
@@ -868,6 +842,9 @@ const PORTFOLIO = {
                 }
               ]
             }
+          ],
+          "notes": [
+            "평균 공유율 비교 대상: 쇼핑·장소·웹검색 등 다른 에이전트"
           ]
         }
       ],
@@ -945,10 +922,8 @@ const PORTFOLIO = {
       "galleryColumns": 3,
       "responseExamples": true,
       "teamLabel": "협업 구성",
-      "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
       "shareLabel": "공유율",
       "position": "AI Product Manager",
-      "evidenceNote": "공유율: 응답 수 대비 공유 수\n비교 기준: 쇼핑·장소·웹검색 등 다른 에이전트 평균 공유율 3.4%\n클릭률: 추천 문구 노출 수 대비 클릭 수",
       "emphasis": [
         "25.52%",
         "7.5배",
@@ -989,6 +964,7 @@ const PORTFOLIO = {
           "items": [],
           "outcomePairs": [
             {
+              "work": "담보 상태 안내와 연장·상환 경로 재설계",
               "metrics": [
                 {
                   "label": "대출 상태 중심 메뉴 개편",
@@ -1036,7 +1012,6 @@ const PORTFOLIO = {
       "galleryColumns": 2,
       "teamLabel": "협업 구성",
       "evidenceTitle": "대출 정보 탐색 화면의 개선 전·후",
-      "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
       "emphasis": [
         "9개",
         "2개"
@@ -1053,7 +1028,7 @@ const PORTFOLIO = {
         {
           "title": "프로젝트 개요",
           "paragraphs": [
-            "보험 상담 유입 경로에서 신청까지 이어지는 과정 개선"
+            "유입부터 상담 신청까지 보험 상담 경로 개선"
           ]
         },
         {
@@ -1076,6 +1051,7 @@ const PORTFOLIO = {
           "items": [],
           "outcomePairs": [
             {
+              "work": "유입·상담 신청 경로 개선",
               "metrics": [
                 {
                   "label": "보험 상담 매출",
@@ -1109,7 +1085,6 @@ const PORTFOLIO = {
       "galleryColumns": 1,
       "teamLabel": "협업 구성",
       "evidenceTitle": "보험 상담 신청 목표 달성 추이",
-      "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
       "position": "보험 Product Owner",
       "emphasis": [
         "121%",
@@ -1152,21 +1127,19 @@ const PORTFOLIO = {
           ],
           "outcomePairs": [
             {
+              "work": "가입 정보 우선 배치 및 이용 경로 개편",
               "metrics": [
                 {
                   "label": "보험 홈 이탈 사용자 수",
-                  "value": "22% 감소",
-                  "basis": "홈 개편 전 대비"
+                  "value": "22% 감소"
                 },
                 {
                   "label": "혜택 이용 전환율",
-                  "value": "38% 증가",
-                  "basis": "홈 개편 전 대비"
+                  "value": "38% 증가"
                 },
                 {
                   "label": "상담 신청 전환율",
-                  "value": "15% 증가",
-                  "basis": "홈 개편 전 대비"
+                  "value": "15% 증가"
                 }
               ]
             }
@@ -1255,7 +1228,6 @@ const PORTFOLIO = {
       "galleryColumns": 2,
       "teamLabel": "협업 구성",
       "evidenceTitle": "보험 홈 이용 분석과 개선 화면",
-      "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
       "position": "보험 Product Owner",
       "emphasis": [
         "22%",
@@ -1296,20 +1268,20 @@ const PORTFOLIO = {
           "title": "핵심 성과",
           "items": [],
           "notes": [
-            "1년은 매출 성장의 비교 기간. 신청 완료율 8배는 서비스 진입을 분모로 한 별도 지표"
+            "대출 서비스 매출: 개선 전 대비 1년간 성장",
+            "대출·상담 신청 완료율: 서비스 진입 기준으로 개선 전 대비 비교. 매출의 1년 비교 기간과 별도"
           ],
           "outcomePairs": [
             {
+              "work": "이탈 단계 개선 및 금융사 제휴 확대",
               "metrics": [
                 {
                   "label": "대출 서비스 매출",
-                  "value": "28배",
-                  "basis": "개선 전 대비 1년간 성장"
+                  "value": "28배"
                 },
                 {
                   "label": "대출·상담 신청 완료율",
-                  "value": "8배",
-                  "basis": "서비스 진입 기준 · 개선 전 대비"
+                  "value": "8배"
                 }
               ]
             }
@@ -1330,7 +1302,8 @@ const PORTFOLIO = {
           "mediaType": "analysis",
           "galleryGroup": "g0",
           "groupTitle": "신청 퍼널과 화면 실험",
-          "groupLayout": "single"
+          "groupLayout": "single",
+          "displayWide": true
         },
         {
           "src": "assets/claude-s9_orig0.jpg",
@@ -1348,7 +1321,6 @@ const PORTFOLIO = {
       "galleryColumns": 2,
       "teamLabel": "협업 구성",
       "evidenceTitle": "이용 흐름 분석과 화면 비교 실험",
-      "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
       "position": "대출 Product Owner",
       "additionalWork": {
         "id": "case-16",
@@ -1396,7 +1368,8 @@ const PORTFOLIO = {
             "groupTitle": "우선순위 결정과 진행 관리",
             "groupLayout": "single",
             "previewWidth": 520,
-            "heading": "개발 우선순위"
+            "heading": "개발 우선순위",
+            "displayWide": true
           },
           {
             "src": "assets/restored-toss-progress.png",
@@ -1410,14 +1383,15 @@ const PORTFOLIO = {
             "groupTitle": "우선순위 결정과 진행 관리",
             "groupLayout": "single",
             "previewWidth": 700,
-            "heading": "프로젝트 진행 현황"
+            "heading": "프로젝트 진행 현황",
+            "displayWide": true
           }
         ],
         "galleryColumns": 1,
         "evidenceTitle": "우선순위·담당 배정과 진행 현황 관리",
-        "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
         "emphasis": [],
-        "teamLabel": "협업 구성"
+        "teamLabel": "협업 구성",
+        "roomForEvidence": true
       },
       "growthResults": [
         {
@@ -1457,7 +1431,8 @@ const PORTFOLIO = {
         "약 1년",
         "8배",
         "28배"
-      ]
+      ],
+      "roomForEvidence": true
     },
     {
       "id": "case-15",
@@ -1469,7 +1444,7 @@ const PORTFOLIO = {
         {
           "title": "프로젝트 개요",
           "paragraphs": [
-            "금융사별 상품과 신청 절차의 연동을 통한 대출 선택지 확대 및 실행 단계 개선"
+            "금융사별 상품과 신청 절차의 표준 연동"
           ]
         },
         {
@@ -1493,11 +1468,11 @@ const PORTFOLIO = {
           "items": [],
           "outcomePairs": [
             {
+              "work": "금융사 상품 연동 및 표준 API 설계",
               "metrics": [
                 {
                   "label": "금융사 상품·신청 연동",
-                  "value": "약 22곳",
-                  "basis": "금융사별 상품과 신청 절차 연동"
+                  "value": "약 22곳"
                 },
                 {
                   "label": "대출 신청 대비 실행률",
@@ -1537,7 +1512,8 @@ const PORTFOLIO = {
           "groupTitle": "실제 연동 정책과 관리 자료",
           "groupLayout": "single",
           "previewWidth": 740,
-          "heading": "정책·일정 협의"
+          "heading": "정책·일정 협의",
+          "displayWide": true
         },
         {
           "src": "assets/claude-s10_orig1.jpg",
@@ -1551,18 +1527,19 @@ const PORTFOLIO = {
           "groupTitle": "실제 연동 정책과 관리 자료",
           "groupLayout": "single",
           "previewWidth": 630,
-          "heading": "API 항목 정의"
+          "heading": "API 항목 정의",
+          "displayWide": true
         }
       ],
       "galleryColumns": 2,
       "teamLabel": "협업 구성",
       "evidenceTitle": "금융사별 상품·신청 절차를 연결하는 표준 API와 운영 구조",
-      "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
       "position": "대출 Product Owner",
       "emphasis": [
         "22곳",
         "6배"
-      ]
+      ],
+      "roomForEvidence": true
     },
     {
       "id": "case-17",
@@ -1574,7 +1551,7 @@ const PORTFOLIO = {
         {
           "title": "프로젝트 개요",
           "paragraphs": [
-            "정부 대환대출 인프라를 활용한 온라인 주택담보대출 갈아타기 서비스 기획·출시"
+            "정부 대환대출 인프라를 활용한 온라인 갈아타기"
           ]
         },
         {
@@ -1595,8 +1572,7 @@ const PORTFOLIO = {
         {
           "title": "핵심 성과",
           "items": [
-            "주택담보대출 갈아타기 서비스 출시",
-            "기존 대출 조회 → 새 조건 비교 → 신청의 3단계 이용 흐름 제공"
+            "온라인 갈아타기 출시: 기존 대출 조회 → 새 조건 비교 → 신청의 3단계 제공"
           ]
         }
       ],
@@ -1636,7 +1612,6 @@ const PORTFOLIO = {
       "galleryColumns": 2,
       "teamLabel": "협업 구성",
       "evidenceTitle": "주택담보대출 갈아타기 서비스 화면",
-      "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
       "position": "대출 Product Owner",
       "emphasis": [
         "3단계"
@@ -1679,6 +1654,7 @@ const PORTFOLIO = {
           ],
           "outcomePairs": [
             {
+              "work": "온라인 중개 모델 기획 및 특례 신청",
               "metrics": [
                 {
                   "label": "혁신금융서비스 지정",
@@ -1746,7 +1722,6 @@ const PORTFOLIO = {
       "galleryColumns": 3,
       "teamLabel": "협업 구성",
       "evidenceTitle": "모집인 온라인 견적 제안과 사용자 비교·상담 흐름",
-      "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
       "position": "대출 Product Owner",
       "evidenceNote": "금융위원회 혁신금융서비스 지정 / 내게 맞는 대출상담사 비교하기 서비스",
       "evidenceLink": {
@@ -1791,12 +1766,18 @@ const PORTFOLIO = {
           "items": [],
           "outcomePairs": [
             {
+              "work": "KB시세 미등록 주택 취급 상품 연동",
               "metrics": [
                 {
                   "label": "주택 검색 단계 전환율",
                   "value": "11%p 상승",
                   "basis": "KB시세 미등록 주택 취급 상품 연동 후"
-                },
+                }
+              ]
+            },
+            {
+              "work": "후순위 대출 상품 확대",
+              "metrics": [
                 {
                   "label": "후순위 제휴사 매출 비중",
                   "value": "최대 28%",
@@ -1814,7 +1795,6 @@ const PORTFOLIO = {
       "galleryColumns": 1,
       "teamLabel": "협업 구성",
       "evidenceTitle": "주택 검색 개선 전후의 단계별 전환",
-      "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
       "position": "대출 Product Owner",
       "parts": [
         {
@@ -1864,7 +1844,6 @@ const PORTFOLIO = {
           "galleryColumns": 1,
           "teamLabel": "협업 구성",
           "evidenceTitle": "주택 검색 개선 전후의 단계별 전환",
-          "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
           "position": "대출 Product Owner",
           "supportingDetails": {
             "title": "검색 이탈 분석 근거",
@@ -1932,7 +1911,6 @@ const PORTFOLIO = {
           "galleryColumns": 1,
           "teamLabel": "협업 구성",
           "evidenceTitle": "상담 분석을 바탕으로 확대한 대출 상품",
-          "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
           "position": "대출 Product Owner",
           "supportingDetails": {
             "title": "상담 원문 분석 근거",
@@ -1989,12 +1967,18 @@ const PORTFOLIO = {
           "items": [],
           "outcomePairs": [
             {
+              "work": "시중 금리 비교 화면 실험",
               "metrics": [
                 {
                   "label": "대출·상담 신청 완료율",
                   "value": "22% 증가",
                   "basis": "시중 평균 금리 비교 화면 A/B 테스트"
-                },
+                }
+              ]
+            },
+            {
+              "work": "1금융권 배지 및 대출 용도 안내",
+              "metrics": [
                 {
                   "label": "상담 신청 비중",
                   "value": "9% 증가",
@@ -2017,7 +2001,6 @@ const PORTFOLIO = {
       "galleryColumns": 1,
       "teamLabel": "협업 구성",
       "evidenceTitle": "금리 비교 정보를 추가한 A/B 테스트 실험안",
-      "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
       "position": "대출 Product Owner",
       "parts": [
         {
@@ -2066,7 +2049,6 @@ const PORTFOLIO = {
           "galleryColumns": 1,
           "teamLabel": "협업 구성",
           "evidenceTitle": "금리 비교 정보를 추가한 A/B 테스트 실험안",
-          "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
           "position": "대출 Product Owner",
           "emphasis": [
             "22%",
@@ -2119,7 +2101,8 @@ const PORTFOLIO = {
               "height": 1416,
               "mediaType": "analysis",
               "previewWidth": 610,
-              "heading": "‘대환’을 ‘생활자금’으로 변경"
+              "heading": "‘대환’을 ‘생활자금’으로 변경",
+              "displayWide": true
             },
             {
               "src": "assets/financial-term-image19.png",
@@ -2148,7 +2131,6 @@ const PORTFOLIO = {
               "groupLayout": "comparison"
             }
           ],
-          "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
           "position": "대출 Product Owner",
           "emphasis": [
             "22%",
@@ -2176,7 +2158,7 @@ const PORTFOLIO = {
         {
           "title": "프로젝트 개요",
           "paragraphs": [
-            "국내외 매체·광고주 플랫폼 연결을 통한 광고 거래 네트워크 확대"
+            "국내외 매체·광고주 플랫폼을 연결하는 거래 네트워크"
           ]
         },
         {
@@ -2200,6 +2182,7 @@ const PORTFOLIO = {
           "items": [],
           "outcomePairs": [
             {
+              "work": "광고 플랫폼 제휴 및 거래·정산 기준 수립",
               "metrics": [
                 {
                   "label": "국내외 광고 플랫폼 연동",
@@ -2222,7 +2205,8 @@ const PORTFOLIO = {
           "wide": true,
           "width": 2000,
           "height": 820,
-          "mediaType": "diagram"
+          "mediaType": "diagram",
+          "displayWide": true
         },
         {
           "src": "assets/sep23-s19_orig0.jpg",
@@ -2237,7 +2221,6 @@ const PORTFOLIO = {
       "galleryColumns": 2,
       "teamLabel": "협업 구성",
       "evidenceTitle": "매체와 광고주를 연결하는 광고 거래 네트워크",
-      "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
       "emphasis": [
         "16곳",
         "15곳"
@@ -2277,12 +2260,18 @@ const PORTFOLIO = {
           "items": [],
           "outcomePairs": [
             {
+              "work": "비정상 트래픽 탐지 및 부정 매체비 환수",
               "metrics": [
                 {
                   "label": "연간 비용 절감",
                   "value": "1.2억 원",
                   "basis": "부정 매체비 환수"
-                },
+                }
+              ]
+            },
+            {
+              "work": "매체별 광고 수익 기준 조정",
+              "metrics": [
                 {
                   "label": "앱 매체 월 매출",
                   "value": "최대 30% 증가",
@@ -2304,7 +2293,8 @@ const PORTFOLIO = {
           "wide": true,
           "width": 2257,
           "height": 846,
-          "mediaType": "diagram"
+          "mediaType": "diagram",
+          "displayWide": true
         },
         {
           "src": "assets/claude-s20_orig0.png",
@@ -2313,13 +2303,13 @@ const PORTFOLIO = {
           "wide": false,
           "width": 1530,
           "height": 849,
-          "mediaType": "analysis"
+          "mediaType": "analysis",
+          "displayWide": true
         }
       ],
       "galleryColumns": 2,
       "teamLabel": "협업 구성",
       "evidenceTitle": "부정 트래픽 대응 및 매체별 수익 기준 조정",
-      "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
       "supportingDetails": {
         "title": "정기 검토에 활용한 탐지 지표",
         "rows": [
@@ -2336,7 +2326,8 @@ const PORTFOLIO = {
       "emphasis": [
         "1.2억 원",
         "30%"
-      ]
+      ],
+      "roomForEvidence": true
     },
     {
       "id": "case-25",
@@ -2348,7 +2339,7 @@ const PORTFOLIO = {
         {
           "title": "프로젝트 개요",
           "paragraphs": [
-            "캠페인 성과와 예산 소진 추이를 한 화면에 제공하는 광고 운영 도구 구축"
+            "캠페인 성과와 예산 소진 현황을 한 화면에서 확인하는 운영 도구"
           ]
         },
         {
@@ -2370,15 +2361,14 @@ const PORTFOLIO = {
         {
           "title": "핵심 성과",
           "items": [
-            "캠페인 성과와 예산 소진 추이 통합 조회 도구 구축",
-            "예산 잔여 가능성을 사전에 확인하는 운영 판단 지표 제공"
+            "캠페인 통합 조회 도구 구축",
+            "예산 잔여 가능성을 미리 확인하는 운영 지표 제공"
           ]
         }
       ],
       "role": "영업·운영 요구사항, 조회 지표와 집계 조건, 운영 화면 설계",
       "team": "BE 2명, FE 1명, 디자인 1명",
       "caption": null,
-      "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
       "originals": [
         {
           "src": "assets/final-ppt-24-fig_nhn_admin.png",
@@ -2392,7 +2382,8 @@ const PORTFOLIO = {
           "groupTitle": "모니터링 구조와 운영 화면",
           "groupLayout": "single",
           "heading": "운영 구조",
-          "previewWidth": 720
+          "previewWidth": 720,
+          "displayWide": true
         },
         {
           "src": "assets/final-ppt-24-nhn_admin.jpg",
@@ -2413,13 +2404,15 @@ const PORTFOLIO = {
           "galleryGroup": "g0",
           "groupTitle": "모니터링 구조와 운영 화면",
           "groupLayout": "single",
-          "previewWidth": 680
+          "previewWidth": 680,
+          "displayWide": true
         }
       ],
       "galleryColumns": 1,
       "evidenceTitle": "엑셀 수기 관리에서 통합 모니터링 화면으로 전환",
       "teamLabel": "협업 구성",
-      "emphasis": []
+      "emphasis": [],
+      "roomForEvidence": true
     },
     {
       "id": "case-26",
@@ -2520,6 +2513,7 @@ const PORTFOLIO = {
           ],
           "outcomePairs": [
             {
+              "work": "외부 DSP의 2차 입찰 참여를 위한 구조 개선",
               "metrics": [
                 {
                   "label": "외부 DSP 매출",
@@ -2552,7 +2546,8 @@ const PORTFOLIO = {
           "groupTitle": "입찰 구조와 실제 요청·응답 흐름",
           "groupLayout": "single",
           "heading": "입찰 구조",
-          "previewWidth": 740
+          "previewWidth": 740,
+          "displayWide": true
         },
         {
           "src": "assets/final-ppt-26-exchange_flow.jpeg",
@@ -2566,17 +2561,18 @@ const PORTFOLIO = {
           "galleryGroup": "g0",
           "groupTitle": "입찰 구조와 실제 요청·응답 흐름",
           "groupLayout": "single",
-          "previewWidth": 675
+          "previewWidth": 675,
+          "displayWide": true
         }
       ],
       "galleryColumns": 1,
-      "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
       "evidenceTitle": "외부 DSP까지 참여하는 2차 입찰 구조로 전환",
       "teamLabel": "협업 구성",
       "emphasis": [
         "3%미만→10%내외",
         "78%"
-      ]
+      ],
+      "roomForEvidence": true
     },
     {
       "id": "case-28",
@@ -2608,15 +2604,14 @@ const PORTFOLIO = {
         {
           "title": "핵심 성과",
           "items": [
-            "데이터 분석을 바탕으로 광고 집행 금액 확대",
-            "맞춤 리포트 제공을 통한 추가 수익 창출"
+            "분석을 바탕으로 광고 집행 금액 확대",
+            "맞춤 리포트 제공으로 추가 수익 창출"
           ]
         }
       ],
       "role": "행동 가설·검증 지표 수립, SQL 분석 및 광고주별 개선안 작성",
       "team": "데이터 분석 1명",
       "caption": null,
-      "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
       "originals": [
         {
           "src": "assets/sep23-extra-image32.jpeg",
@@ -2669,11 +2664,11 @@ const PORTFOLIO = {
           ],
           "outcomePairs": [
             {
+              "work": "시장 검증, 서비스 운영 및 투자 유치",
               "metrics": [
                 {
                   "label": "시드 투자 유치",
-                  "value": "2억 원",
-                  "basis": "SNS 광고 오픈마켓 사업 운영 및 투자 유치"
+                  "value": "2억 원"
                 },
                 {
                   "label": "광고주 수요 검증",
@@ -2695,7 +2690,6 @@ const PORTFOLIO = {
       "caption": null,
       "teamLabel": "협업 구성",
       "evidenceTitle": "광고 거래·관리·리포트 서비스 화면",
-      "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
       "originals": [
         {
           "src": "assets/sep23-image33.png",
