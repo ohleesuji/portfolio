@@ -131,18 +131,22 @@ function imagePreviews(pictures){
   ? p.views.map(view=>({...p,...view,views:undefined,label:view.heading}))
   : [p]);
 }
+function cropProperties(width,[left,top,cropWidth,cropHeight]){
+ return `--crop-width:${cropWidth}px;--crop-aspect:${cropWidth}/${cropHeight};--crop-image-width:${100*width/cropWidth}%;--crop-left:${-100*left/cropWidth}%;--crop-top:${-100*top/cropHeight}%`;
+}
 function mediaHTML(p,c){
  const type=p.mediaType||'document';
  const dimensions=p.width&&p.height?`width="${p.width}" height="${p.height}"`:'';
  const nativeWidth=p.viewport?`${p.viewport[2]}px`:p.width&&!/\.svg(?:\?|$)/i.test(p.src)?`${p.width}px`:'100%';
  const previewWidth=p.previewWidth?`;--evidence-width:${p.previewWidth}px`:'';
  const crop=p.viewport;
- const frameStyle=crop?` style="--crop-aspect:${crop[2]}/${crop[3]};--crop-image-width:${100*p.width/crop[2]}%;--crop-left:${-100*crop[0]/crop[2]}%;--crop-top:${-100*crop[1]/crop[3]}%"`:'';
+ const frameStyle=crop?` style="${cropProperties(p.width,crop)}"`:'';
+ const focusAttrs=p.focusRegion?` data-focus-style="${cropProperties(p.width,p.focusRegion)}" data-focus-label="${esc(p.focusLabel)}"`:'';
  return `<div class="case-media" data-media-type="${esc(type)}" style="--media-native-width:${nativeWidth}${previewWidth}">
   ${p.heading?`<p class="case-media-heading">${esc(p.heading)}</p>`:''}
   ${p.prompt?`<p class="case-media-prompt">${esc(p.prompt)}</p>`:''}
   ${p.ctr?`<p class="response-stats"><span>클릭률 <b>${esc(p.ctr)}</b></span><span>${esc(c.shareLabel||'추정 공유율')} <b>${esc(p.share)}</b></span></p>`:''}
-  <button type="button" class="case-image-button" data-image="${esc(p.src)}" data-title="${esc(p.label)}" aria-label="${esc(p.label)} 자료 확대">
+  <button type="button" class="case-image-button" data-image="${esc(p.src)}" data-title="${esc(p.label)}"${focusAttrs} aria-label="${esc(p.label)} 자료 확대">
    <span class="case-image-frame${crop?' case-image-frame--crop':''}" data-state="loading"${frameStyle}>
     <img src="${esc(p.src)}" alt="${esc(p.label)}" ${dimensions} loading="lazy" decoding="async">
     <span class="case-image-status" aria-hidden="true">자료 불러오는 중</span>
@@ -188,7 +192,7 @@ function caseMetricsHTML(metrics){
  if(!metrics.length)return '';
  return `<dl class="case-metric-grid" style="--metric-count:${metrics.length}">${metrics.map(m=>`<div class="case-metric">
   <dt>${esc(m.label)}</dt>
-  <dd><strong>${esc(m.value)}</strong>${m.work?`<p>${esc(m.work)}</p>`:''}${m.basis?`<small>${esc(m.basis)}</small>`:''}</dd>
+  <dd><strong>${esc(m.value)}</strong>${m.work?`<p class="case-metric-work">${esc(m.work)}</p>`:''}${m.basis?`<small class="case-metric-basis">${esc(m.basis)}</small>`:''}</dd>
  </div>`).join('')}</dl>`;
 }
 function isOutcome(section){
@@ -308,8 +312,8 @@ if('IntersectionObserver' in window){
    entry.target.loading='eager';
    nearbyMedia.unobserve(entry.target);
   }
- },{rootMargin:'420px 0px'});
- portfolioCases.querySelectorAll('.case-gallery-group .case-media:first-child img').forEach(img=>nearbyMedia.observe(img));
+ },{rootMargin:'640px 0px'});
+ portfolioCases.querySelectorAll('.case-image-frame img').forEach(img=>nearbyMedia.observe(img));
 }
 function loadLeadingEvidence(target){
  const images=target.querySelectorAll('.case-image-frame img');
@@ -375,11 +379,15 @@ const dialog=document.querySelector('#viewer');
 const viewerImg=document.querySelector('#viewer-image');
 const viewerBody=dialog.querySelector('.viewer-body');
 const viewerSize=document.querySelector('#viewer-size');
+const viewerFocus=document.querySelector('#viewer-focus');
+const viewerFrame=document.querySelector('#viewer-frame');
 let lastTrigger;
 
-function setViewerSize(isOriginal){
- viewerBody.classList.toggle('is-original-size',isOriginal);
- viewerSize.setAttribute('aria-pressed',String(isOriginal));
+function setViewerMode(mode){
+ viewerBody.classList.toggle('is-original-size',mode==='original');
+ viewerFrame.classList.toggle('is-focus-region',mode==='focus');
+ viewerSize.setAttribute('aria-pressed',String(mode==='original'));
+ viewerFocus.setAttribute('aria-pressed',String(mode==='focus'));
  viewerBody.scrollTop=0;
  viewerBody.scrollLeft=0;
 }
@@ -391,11 +399,15 @@ document.querySelector('#case-list').addEventListener('click',e=>{
  viewerImg.alt=button.dataset.title;
  document.querySelector('#viewer-title').textContent=button.dataset.title;
  document.querySelector('#original-link').href=button.dataset.image;
- setViewerSize(false);
+ viewerFocus.hidden=!button.dataset.focusStyle;
+ viewerFocus.textContent=button.dataset.focusLabel||'';
+ viewerFrame.style.cssText=button.dataset.focusStyle||'';
+ setViewerMode('fit');
  dialog.showModal();
  document.body.style.overflow='hidden';
 });
-viewerSize.addEventListener('click',()=>setViewerSize(viewerSize.getAttribute('aria-pressed')!=='true'));
+viewerSize.addEventListener('click',()=>setViewerMode(viewerSize.getAttribute('aria-pressed')==='true'?'fit':'original'));
+viewerFocus.addEventListener('click',()=>setViewerMode(viewerFocus.getAttribute('aria-pressed')==='true'?'fit':'focus'));
 document.querySelector('#close-viewer').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{
  if(e.target!==dialog)return;
@@ -404,5 +416,5 @@ dialog.addEventListener('click',e=>{
 });
 dialog.addEventListener('close',()=>{
  document.body.style.overflow='';
- lastTrigger?.focus();
+ lastTrigger?.focus({preventScroll:true});
 });

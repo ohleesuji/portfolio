@@ -101,14 +101,14 @@ const PORTFOLIO = {
                   "value": "45% → 70%",
                   "basis": "전체 분석 요청 중 답변이 전달된 비율",
                   "source": "제품 전환",
-                  "work": "분석 기간 추천 및 채팅방 선택 단계 간소화"
+                  "work": "기간 추천 및 채팅방 선택 간소화"
                 },
                 {
                   "label": "분석 준비 완료율",
                   "value": "48% → 71%",
-                  "basis": "전체 분석 요청 중 채팅방·기간 등 조건 설정을 마친 비율",
+                  "basis": "전체 분석 요청 중 채팅방·기간 조건이 설정된 비율",
                   "source": "제품 전환",
-                  "work": "채팅방·기간 추천과 분석 조건 설정 과정 개선"
+                  "work": "분석 조건 추천 및 설정 개선"
                 }
               ]
             },
@@ -126,7 +126,7 @@ const PORTFOLIO = {
                 {
                   "label": "요청당 평균 업로드 메시지 수",
                   "value": "약 2배",
-                  "basis": "동일 이용자 집단의 분석 요청당 업로드 메시지 수 평균",
+                  "basis": "동일 이용자 집단의 요청당 업로드 메시지 수 평균",
                   "source": "사용자 이용 범위",
                   "work": "조회 범위 및 메시지 업로드 기준 설계"
                 }
@@ -135,6 +135,7 @@ const PORTFOLIO = {
           ],
           "notes": [
             "이용·조건 설정 완료율: 2026년 6월 대비 12월. 요청 생성 후 동일한 24시간 관찰 기준",
+            "분석 준비 완료: 추천으로 채팅방·기간 조건이 자동 설정된 요청도 포함 가능",
             "요청당 업로드량: 2026년 8월 대비 12월. 실제 AI 분석 완료 분량과 별도 집계",
             "12월은 관찰 가능한 요청 기준의 부분 집계",
             "운영 기간별 서비스 지표 비교 기준. 개선 과제별 단독 인과 효과는 별도 검증 필요"
@@ -877,6 +878,8 @@ const PORTFOLIO = {
       "originals": [
         {
           "src": "assets/sep23-viral_age.png",
+          "focusLabel": "응답 요약 확대",
+          "focusRegion": [0, 0, 521, 232],
           "label": "실제 카나나 응답: 내 톡 나이 봐줘",
           "caption": "대화에서 찾은 말투 특징과 판단 근거 제시",
           "wide": false,
@@ -892,6 +895,8 @@ const PORTFOLIO = {
         },
         {
           "src": "assets/sep23-viral_tbti.png",
+          "focusLabel": "응답 요약 확대",
+          "focusRegion": [0, 0, 557, 300],
           "label": "실제 카나나 응답: 톡 대화로 내 성향 분석해줘",
           "caption": "대화 습관과 행동 패턴으로 응답 유형 도출",
           "wide": false,
@@ -907,6 +912,8 @@ const PORTFOLIO = {
         },
         {
           "src": "assets/sep23-viral_award.png",
+          "focusLabel": "응답 요약 확대",
+          "focusRegion": [0, 0, 435, 365],
           "label": "실제 카나나 응답: 톡방 시상식 해줘",
           "caption": "채팅방 대화를 근거로 부문별 수상자와 선정 이유 제시",
           "wide": false,
@@ -1158,6 +1165,8 @@ const PORTFOLIO = {
       "originals": [
         {
           "src": "assets/claude-image2.png",
+          "focusLabel": "상단 클릭률 비교",
+          "focusRegion": [4, 3, 802, 386],
           "label": "개편 전 화면의 영역별 클릭률",
           "caption": "광고와 가입 정보를 함께 표시하던 상단 화면. 전체 화면과 영역별 클릭률은 확대에서 확인",
           "wide": false,
@@ -2361,8 +2370,10 @@ const PORTFOLIO = {
         },
         {
           "src": "assets/final-ppt-24-nhn_admin.jpg",
+          "focusLabel": "캠페인 조회 영역",
+          "focusRegion": [242, 247, 691, 456],
           "label": "운영 어드민 설계 자료",
-          "caption": "캠페인 지표와 예산 소진을 확인하는 어드민 설계 자료",
+          "caption": "캠페인별 성과 지표와 예산 소진 현황을 조회하는 화면 설계",
           "width": 933,
           "height": 703,
           "wide": false,
@@ -2428,7 +2439,7 @@ const PORTFOLIO = {
           "label": "한 사용자의 검색 기록으로 관심사 키워드 1개를 선정하는 과정",
           "wide": true,
           "mediaType": "diagram",
-          "previewWidth": 480
+          "previewWidth": 600
         }
       ],
       "galleryColumns": 1,

@@ -431,7 +431,9 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 .hero-metrics strong{grid-column:2;grid-row:1 / span 2;align-self:center;color:var(--navy);font-size:clamp(22px,2.5vw,34px);line-height:1.15;letter-spacing:-.04em}
 .hero-metrics small,.featured-projects small{color:var(--muted);font-size:13px;line-height:1.5}
 .featured-projects{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:18px}
-.featured-projects a{height:100%;align-content:start}
+.featured-projects a{height:100%;display:flex;flex-direction:column}
+.featured-projects a .featured-detail{margin-top:auto;padding-top:8px;color:var(--navy);font-weight:700}
+.featured-projects a:hover .featured-detail{text-decoration:underline;text-underline-offset:3px}
 .featured-projects strong{color:var(--navy);font-size:17px}
 .featured-projects .featured-result{color:var(--navy);font-size:14px;line-height:1.5;margin:2px 0 4px}
 .featured-result b{font-size:16px;white-space:nowrap}
@@ -460,7 +462,10 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 #viewer .viewer-body{display:block;overflow:auto}
 #viewer .viewer-body img{width:auto;height:auto;max-width:100%;max-height:none;margin:0 auto}
 #viewer .viewer-body.is-original-size img{max-width:none;margin:0}
-#viewer-size[aria-pressed="true"]{background:#edf3fc;border-color:#9cb1ce;color:var(--navy)}
+#viewer .viewer-toolbar button[aria-pressed="true"]{background:#edf3fc;border-color:#9cb1ce;color:var(--navy)}
+#viewer .viewer-body{overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom}
+#viewer-frame.is-focus-region{position:relative;overflow:hidden;width:min(100%,var(--crop-width));aspect-ratio:var(--crop-aspect);margin-inline:auto}
+#viewer #viewer-frame.is-focus-region img{position:absolute;left:var(--crop-left);top:var(--crop-top);width:var(--crop-image-width);max-width:none;margin:0}
 @media(max-width:620px){
  #viewer .viewer-toolbar{flex-wrap:wrap;gap:8px}
  #viewer-title{flex:1 0 100%}
@@ -553,16 +558,15 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  line-height: 1.2;
  white-space: nowrap;
 }
-.case-metric p,
-.case-metric small {
+.case-metric-work,
+.case-metric-basis {
  display: block;
  margin: 8px 0 0;
- color: var(--case-copy);
- font-size: 14px;
- line-height: 1.55;
+ line-height: 1.5;
  overflow-wrap: anywhere;
 }
-.case-metric small { color: var(--case-note); }
+.case-metric-work { color: var(--case-copy); font-size: 14px; font-weight: 650; }
+.case-metric-basis { color: var(--case-note); font-size: 13px; }
 .case-measurement-note,
 .case-measurement,
 .case-results .case-related-link {
@@ -863,8 +867,18 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 #case-11 .case-gallery-row--comparison { max-width: 506px; }
 #case-17 .case-gallery-row--comparison { max-width: 536px; }
 
+#case-26 .case-media { max-width: 480px; }
 @media (min-width: 980px) {
  #case-list #case-26 .case-layout--comparison {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
  }
 }
+@media (min-width: 1200px) {
+ #case-26 .case-media { max-width: none; }
+ #case-list #case-26 .case-layout--comparison {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+ }
+}
+/* Keep comparable product browsing screens on one scale and operational screenshots aligned. */
+#case-29 .case-gallery-row--single .case-media { justify-self: center; }
+
