@@ -899,6 +899,15 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  line-height: 1.65;
  word-break: keep-all;
 }
+.hero-project-link {
+ margin-top: 16px;
+ padding: 6px 12px;
+ gap: 9px;
+ border-radius: 7px;
+ color: var(--navy);
+ font-size: 14px;
+}
+.hero-project-link:hover { border-color: var(--navy); }
 .hero-metrics { gap: 0; border-top: 1px solid var(--line); }
 .hero-metrics a {
  display: flex;
@@ -911,16 +920,14 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  border-radius: 0;
  background: transparent;
 }
-.hero-metric-context, .hero-metric-reading {
+.hero-metric-reading {
  display: flex;
  flex-wrap: wrap;
  align-items: baseline;
- column-gap: 10px;
+ gap: 3px 10px;
 }
-.hero-metric-context { row-gap: 1px; }
-.hero-metric-reading { row-gap: 3px; }
 .hero-metric-reading span { color: var(--ink); font-size: 15px; }
-.hero-metrics span b { font-size: 13px; }
+.hero-metrics small { font-size: 13px; }
 .hero-metrics strong {
  align-self: auto;
  font-size: clamp(19px, 1.65vw, 24px);
@@ -985,7 +992,6 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  .hero.wrap { grid-template-columns: minmax(0, 1fr); gap: 18px; }
  .hero-metrics { grid-template-columns: minmax(0, 1fr); }
  .hero-intro { font-size: 15px; }
- .hero-metrics small { font-size: 13px; }
  .topbar nav { display: flex; gap: 12px; margin-left: auto; }
  .topbar nav a { font-size: 13px; white-space: nowrap; }
  .approach-principles { grid-template-columns: minmax(0, 1fr); }
