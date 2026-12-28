@@ -122,14 +122,12 @@ function planningEvidenceHTML(planning){
 function mediaGroups(pictures){
  const groups=[];
  for(const picture of pictures){
-  if(picture.displayWide){
-   groups.push({layout:'single',pictures:[picture]});
-   continue;
-  }
   const previous=groups.at(-1);
   const key=picture.galleryGroup||null;
-  const rowLimit=key?3:2;
-  if(previous?.key===key&&previous.pictures.length<rowLimit)previous.pictures.push(picture);
+  const sharedGroup=key&&previous?.key===key;
+  const matchingLoosePair=!key&&previous?.key===null&&!picture.displayWide&&!previous.pictures[0].displayWide;
+  const rowLimit=sharedGroup&&picture.mediaType==='screen'&&previous.pictures.every(p=>p.mediaType==='screen')?3:2;
+  if((sharedGroup||matchingLoosePair)&&previous.pictures.length<rowLimit)previous.pictures.push(picture);
   else groups.push({
    key,
    title:picture.groupTitle,
@@ -153,13 +151,16 @@ function mediaHTML(p,c){
  const nativeWidth=p.viewport?`${p.viewport[2]}px`:p.width&&!/\.svg(?:\?|$)/i.test(p.src)?`${p.width}px`:'100%';
  const previewWidth=p.previewWidth?`;--evidence-width:${p.previewWidth}px`:'';
  const crop=p.viewport;
- const aspect=crop?`${crop[2]}/${crop[3]}`:`${p.width||4}/${p.height||3}`;
+ const width=crop?.[2]||p.width||4;
+ const height=crop?.[3]||p.height||3;
+ const aspect=`${width}/${height}`;
  const frameStyle=` style="--preview-aspect:${aspect};${crop?cropProperties(p.width,crop):''}"`;
  const focusAttrs=p.focusRegion?` data-focus-style="${cropProperties(p.width,p.focusRegion)}" data-focus-label="${esc(p.focusLabel)}"`:'';
- return `<div class="case-media" data-media-type="${esc(type)}"${p.displayWide?' data-preview="wide"':''} style="--media-native-width:${nativeWidth}${previewWidth}">
-  ${p.heading?`<p class="case-media-heading">${esc(p.heading)}</p>`:''}
+ return `<div class="case-media" data-media-type="${esc(type)}"${p.displayWide?' data-preview="wide"':''} style="--media-native-width:${nativeWidth};--media-ratio:${width/height}${previewWidth}">
+  <div class="case-media-context">${p.heading?`<p class="case-media-heading">${esc(p.heading)}</p>`:''}
   ${p.prompt?`<p class="case-media-prompt">${esc(p.prompt)}</p>`:''}
   ${p.ctr?`<p class="response-stats"><span>클릭률 <b>${esc(p.ctr)}</b></span><span>${esc(c.shareLabel||'추정 공유율')} <b>${esc(p.share)}</b></span></p>`:''}
+  </div>
   <button type="button" class="case-image-button" data-image="${esc(p.src)}" data-title="${esc(p.label)}"${focusAttrs} aria-label="${esc(p.label)} 자료 확대">
    <span class="case-image-frame${crop?' case-image-frame--crop':''}" data-state="loading"${frameStyle}>
     <img src="${esc(p.src)}" alt="${esc(p.label)}" ${dimensions} loading="lazy" decoding="async">
@@ -175,24 +176,46 @@ function imageGalleryHTML(pictures,c){
   const layout=group.pictures.length===1?'single':group.layout;
   return `<div class="case-gallery-group" data-gallery-layout="${esc(layout)}">
    ${group.title?`<p class="case-gallery-title">${esc(group.title)}</p>`:''}
-   <div class="case-gallery-row case-gallery-row--${esc(layout)}"${layout!=='single'&&c.evidenceColumns===3&&group.pictures.length===3?' data-desktop-columns="3"':''}>${group.pictures.map(p=>mediaHTML(p,c)).join('')}</div>
+   <div class="case-gallery-row case-gallery-row--${esc(layout)}" data-gallery-columns="${group.pictures.length}">${group.pictures.map(p=>mediaHTML(p,c)).join('')}</div>
   </div>`;
  }).join('')}</div>`;
 }
-function caseEvidenceHTML(c){
- const pictures=c.originals||(c.image?[{src:c.image,label:c.title}]:[]);
- const reference=c.evidenceLink;
+function casePictures(c){
+ return c.originals||(c.image?[{src:c.image,label:c.title}]:[]);
+}
+function evidenceNotesHTML(c){
+ return `${c.evidenceNote?`<p class="case-evidence-note breakdown">${esc(c.evidenceNote)}</p>`:''}
+ ${c.evidenceLink?`<p class="case-evidence-note case-related-link"><a href="${esc(c.evidenceLink.href)}">${esc(c.evidenceLink.label)} →</a></p>`:''}
+ ${c.disclaimer?`<p class="case-evidence-note">${esc(c.disclaimer)}</p>`:''}`;
+}
+function evidenceTextHTML(c){
  const steps=c.evaluationSteps?.length?`<ol class="evaluation-steps">${c.evaluationSteps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:'';
- return `<figure class="case-evidence">
- ${c.evidenceTitle?`<figcaption class="case-evidence-title">${esc(c.evidenceTitle)}</figcaption>`:''}
- ${imageGalleryHTML(pictures,c)}
- ${moreEvidenceHTML(c)}
- ${planningEvidenceHTML(c.planningEvidence)}${evaluationGuideHTML(c.evaluationGuide)}${steps}${growthResultsHTML(c)}
- ${c.evidenceNote?`<p class="case-evidence-note breakdown">${esc(c.evidenceNote)}</p>`:''}
- ${reference?`<p class="case-evidence-note case-related-link"><a href="${esc(reference.href)}">${esc(reference.label)} →</a></p>`:''}
- ${supportingDetailsHTML(c.supportingDetails)}
- ${c.disclaimer?`<p class="case-evidence-note">${esc(c.disclaimer)}</p>`:''}
- </figure>`;
+ return `${planningEvidenceHTML(c.planningEvidence)}${evaluationGuideHTML(c.evaluationGuide)}${steps}${growthResultsHTML(c)}${supportingDetailsHTML(c.supportingDetails)}`;
+}
+function caseGalleryRailHTML(c){
+ const extra=c.additionalEvidence;
+ const pictures=casePictures(c);
+ const extraPictures=extra?casePictures(extra):[];
+ const previewCount=imagePreviews(pictures).length+imagePreviews(extraPictures).length;
+ return `<div class="case-gallery-rail">
+  <figure class="case-evidence case-image-evidence" data-image-density="${previewCount>=5?'dense':previewCount===1?'single':'standard'}">
+   ${c.evidenceTitle?`<figcaption class="case-evidence-title">${esc(c.evidenceTitle)}</figcaption>`:''}
+   ${imageGalleryHTML(pictures,c)}
+   ${extra?`<div class="case-gallery-extra">
+    <p class="case-gallery-title">${esc(extra.title)}</p>
+    ${imageGalleryHTML(extraPictures,extra)}
+    ${evidenceNotesHTML(extra)}${evidenceTextHTML(extra)}
+   </div>`:''}
+   ${evidenceNotesHTML(c)}
+  </figure>
+ </div>`;
+}
+function caseTextEvidenceHTML(c,hasImages){
+ const content=evidenceTextHTML(c)+(hasImages?'':evidenceNotesHTML(c));
+ return content.trim()?`<div class="case-evidence case-text-evidence">
+  ${!hasImages&&c.evidenceTitle?`<p class="case-evidence-title">${esc(c.evidenceTitle)}</p>`:''}
+  ${content}
+ </div>`:'';
 }
 function metaHTML(c){
  return c.role?`<dl class="project-meta"><dt>담당 역할</dt><dd>${esc(c.role)}</dd>${c.team?`<dt>${esc(c.teamLabel||'협업 구성')}</dt><dd>${esc(c.team)}</dd>`:''}</dl>`:'';
@@ -231,22 +254,15 @@ function resultSectionHTML(section,c,heading){
   ${related?`<p class="case-related-link"><a href="${esc(related.href)}">${esc(related.label)} →</a></p>`:''}
  </section>`;
 }
-function sectionCopyHTML(sections,c,heading,meta,results,inlineEvidence){
+function caseTextBlocks(sections,c,heading,meta,results,evidence){
  const followUp=sections.filter(section=>section.title==='출시 후 운영 지표 분석');
- const workSections=sections.filter(section=>!followUp.includes(section));
- const [first,...later]=workSections;
- const firstHeading=first?`<${heading} class="detail-label-heading">${esc(first.title)}</${heading}>`:'';
- return `<div class="case-copy">
-  <div class="case-context">${first?`<section>${firstHeading}${sectionText(first,c)}</section>`:''}${meta}</div>
-  ${later.length?`<div class="case-work">${later.map(s=>`<section><${heading} class="detail-label-heading">${esc(s.title)}</${heading}>${sectionText(s,c)}</section>`).join('')}</div>`:''}
-  ${results}
-  ${followUp.map(s=>`<section><${heading} class="detail-label-heading">${esc(s.title)}</${heading}>${sectionText(s,c)}</section>`).join('')}
-  ${inlineEvidence}
- </div>`;
-}
-function moreEvidenceHTML(c){
- const extra=c.additionalEvidence;
- return extra?`<details class="additional-evidence" open><summary>${esc(extra.title)}</summary><div class="additional-evidence-body">${caseEvidenceHTML({...extra,evidenceTitle:null})}</div></details>`:'';
+ const [first,...later]=sections.filter(section=>!followUp.includes(section));
+ const sectionHTML=s=>`<section><${heading} class="detail-label-heading">${esc(s.title)}</${heading}>${sectionText(s,c)}</section>`;
+ return {
+  context:`${first?sectionHTML(first):''}${meta}`,
+  body:`${later.length?`<div class="case-work">${later.map(sectionHTML).join('')}</div>`:''}
+   ${results}${followUp.map(sectionHTML).join('')}${evidence}`
+ };
 }
 function additionalWorkHTML(c){
  const extra=c.additionalWork;
@@ -261,16 +277,17 @@ function caseHTML(c,options={}){
  const sections=c.sections.filter(s=>s!==overview&&!isOutcome(s));
  const results=c.sections.filter(isOutcome).map(s=>resultSectionHTML(s,c,sectionHeading)).join('');
  const hasEvidence=!c.textOnly&&!c.parts;
- const hasImages=hasEvidence&&Boolean(c.originals?.length??c.image);
- const evidence=hasEvidence?caseEvidenceHTML(c):'';
- const sideEvidence=hasImages||Boolean(c.planningEvidence);
- const copy=sectionCopyHTML(sections,c,sectionHeading,options.hideMeta?'':metaHTML(c),results,sideEvidence?'':evidence);
- const singleScreen=c.originals?.length===1&&c.originals[0].mediaType==='screen';
- const layout=sideEvidence?` case-layout--comparison${singleScreen?' case-layout--single-screen':''}${c.roomForEvidence?' case-layout--wide-evidence':''}`:'';
+ const hasImages=hasEvidence&&Boolean(casePictures(c).length||c.additionalEvidence?.originals?.length);
+ const textEvidence=hasEvidence?caseTextEvidenceHTML(c,hasImages):'';
+ const tableBesideCopy=!hasImages&&Boolean(c.planningEvidence);
+ const {context,body}=caseTextBlocks(sections,c,sectionHeading,options.hideMeta?'':metaHTML(c),results,tableBesideCopy?'':textEvidence);
+ const layout=hasImages?' case-layout--with-images':tableBesideCopy?' case-layout--comparison':'';
+ const copy=hasImages?`<div class="case-copy case-context">${context}</div>${caseGalleryRailHTML(c)}<div class="case-copy">${body}</div>`
+  :`<div class="case-copy"><div class="case-context">${context}</div>${body}</div>${tableBesideCopy?textEvidence:''}`;
  return `<${tag} class="${cls} ${c.parts?'grouped-project':''}" id="${esc(options.id||c.id)}">${aliases}
   <header class="project-header">${contextHTML(options,c)}<${heading} class="case-title">${esc(c.title)}</${heading}>
   ${overview?`<div class="case-intro">${sectionText(overview,c)}</div>`:''}</header>
-  <div class="case-layout${layout}">${copy}${sideEvidence?evidence:''}</div>
+  <div class="case-layout${layout}">${copy}</div>
   ${c.parts?`<div class="grouped-examples">${c.parts.map(part=>caseHTML(part,{scenario:true,hideMeta:true})).join('')}</div>`:''}
   ${additionalWorkHTML(c)}
  </${tag}>`;
@@ -326,8 +343,9 @@ if('IntersectionObserver' in window){
  portfolioCases.querySelectorAll('.case-image-frame img').forEach(img=>nearbyMedia.observe(img));
 }
 function loadLeadingEvidence(target){
- const images=target.querySelectorAll('.case-image-frame img');
- Array.from(images).slice(0,3).forEach((img,index)=>{
+ const ownGallery=target.querySelector(':scope > .case-layout > .case-gallery-rail');
+ const images=ownGallery?.querySelectorAll('.case-image-frame img')||Array.from(target.querySelectorAll('.case-image-frame img')).slice(0,3);
+ images.forEach((img,index)=>{
   if(!img.complete){
    if(index===0)img.fetchPriority='high';
    img.loading='eager';

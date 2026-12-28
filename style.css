@@ -1036,3 +1036,139 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  .approach-principles { grid-template-columns: minmax(0, 1fr); }
  .featured-projects li { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Keep each case's previews together, with space for its full-size evidence. */
+#case-list .case-layout--with-images {
+ grid-template-areas: "context" "gallery" "copy";
+}
+.case-layout--with-images > .case-context { grid-area: context; }
+.case-layout--with-images > .case-copy:not(.case-context) { grid-area: copy; }
+.case-gallery-rail {
+ grid-area: gallery;
+ min-width: 0;
+}
+#case-list .case-image-evidence {
+ width: min(100%, 460px);
+ margin-inline: auto;
+ padding-top: 0;
+ border: 0;
+}
+#case-list .case-image-evidence .case-evidence-title { margin: 0 0 9px; }
+.case-image-evidence .case-gallery { gap: 10px; }
+.case-gallery-extra {
+ margin-top: 12px;
+ padding-top: 9px;
+ border-top: 1px solid var(--line);
+}
+.case-image-evidence .case-gallery-group { min-width: 0; }
+.case-image-evidence .case-gallery-title { margin-inline: 0; }
+.case-image-evidence .case-gallery-row { gap: 5px 10px; }
+.case-image-evidence .case-gallery-row[data-gallery-columns="2"] {
+ grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.case-image-evidence .case-gallery-row[data-gallery-columns="3"] {
+ grid-template-columns: repeat(3,minmax(0,1fr));
+}
+#case-list .case-image-evidence .case-media {
+ width: 100%;
+ --gallery-preview-height: 195px;
+}
+#case-list .case-image-evidence .case-media[data-media-type="screen"] {
+ --gallery-preview-height: 230px;
+}
+#case-list .case-image-evidence[data-image-density="single"] .case-media {
+ --gallery-preview-height: 285px;
+}
+#case-list .case-image-evidence[data-image-density="dense"] .case-media,
+#case-list .case-image-evidence .case-gallery-row[data-gallery-columns="3"] .case-media {
+ --gallery-preview-height: 174px;
+}
+#case-list .case-image-evidence .case-image-button {
+ width: min(100%, var(--media-native-width), var(--evidence-width, 100%), calc(var(--gallery-preview-height) * var(--media-ratio)));
+ margin-inline: auto;
+}
+#case-list .case-image-evidence .case-image-frame { max-height: none; }
+#case-list .case-image-evidence .case-media-context > :is(.case-media-prompt,.case-media-heading) {
+ min-height: 0;
+ margin-block: 0 2px;
+}
+#case-list .case-image-evidence .case-media-caption { margin-top: 4px; }
+.case-image-evidence .case-media-caption, .case-image-evidence .case-media-prompt,
+.case-image-evidence .case-media-heading, .case-image-evidence .case-evidence-note {
+ line-height: 1.45;
+}
+#case-list .case-copy > .case-text-evidence {
+ width: 100%;
+ border: 0;
+ padding-top: 0;
+}
+
+@supports (grid-template-rows: subgrid) {
+ .case-image-evidence .case-gallery-row { align-items: stretch; }
+ .case-image-evidence .case-media {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-items: start;
+  row-gap: 3px;
+ }
+ .case-image-evidence .case-media-context { grid-row: 1; }
+ .case-image-evidence .case-image-button { grid-row: 2; }
+ .case-image-evidence .case-media-caption { grid-row: 3; }
+}
+@media (min-width: 900px) {
+ #case-list .case-layout--with-images {
+  grid-template-columns: minmax(0,1fr) minmax(0,min(45%,430px));
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "context gallery" "copy gallery";
+  align-items: start;
+  row-gap: 12px;
+ }
+ .case-gallery-rail {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+ }
+ .case-gallery-rail::before, .case-gallery-rail::after {
+  content: "";
+  flex: 1 1 0;
+ }
+ .case-gallery-rail::before { max-height: clamp(25px, 7vh, 64px); }
+}
+@media (max-width: 760px) {
+ #case-list .case-layout--with-images { row-gap: 16px; }
+ .case-image-evidence .case-gallery-row { column-gap: 8px; }
+ #case-list .case-image-evidence .case-media-caption,
+ #case-list .case-image-evidence .case-media-prompt { font-size: 12px; }
+ #case-list .case-image-evidence .case-media[data-media-type="screen"] {
+  --gallery-preview-height: 205px;
+ }
+ #case-list .case-image-evidence[data-image-density="single"] .case-media {
+  --gallery-preview-height: 260px;
+ }
+ #case-list .case-image-evidence[data-image-density="dense"] .case-media,
+ #case-list .case-image-evidence .case-gallery-row[data-gallery-columns="3"] .case-media {
+  --gallery-preview-height: 144px;
+ }
+}
+
+/* The response comparison has just one row, so its screens can use more height. */
+#case-list #case-10 .case-image-evidence .case-gallery-row[data-gallery-columns="3"] .case-media {
+ --gallery-preview-height: 252px;
+}
+
+/* Keep the storefront beside the shopping flow, with operations on the next row. */
+#case-list #case-29 .case-image-evidence .case-gallery {
+ grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+}
+#case-list #case-29 .case-image-evidence .case-gallery-group:last-child {
+ grid-column: 1 / -1;
+}
+@media (max-width: 760px) {
+ #case-list #case-10 .case-image-evidence .case-gallery-row[data-gallery-columns="3"] .case-media {
+  --gallery-preview-height: 189px;
+ }
+ #case-list #case-29 .case-image-evidence .case-gallery {
+  grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr);
+ }
+}
