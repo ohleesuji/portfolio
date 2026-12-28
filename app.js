@@ -256,13 +256,14 @@ function caseHTML(c,options={}){
  const hasEvidence=!c.textOnly&&!c.parts;
  const hasImages=hasEvidence&&Boolean(c.originals?.length??c.image);
  const evidence=hasEvidence?caseEvidenceHTML(c):'';
- const copy=sectionCopyHTML(sections,c,sectionHeading,options.hideMeta?'':metaHTML(c),results,hasImages?'':evidence);
+ const sideEvidence=hasImages||Boolean(c.planningEvidence);
+ const copy=sectionCopyHTML(sections,c,sectionHeading,options.hideMeta?'':metaHTML(c),results,sideEvidence?'':evidence);
  const singleScreen=c.originals?.length===1&&c.originals[0].mediaType==='screen';
- const layout=hasImages?` case-layout--comparison${singleScreen?' case-layout--single-screen':''}${c.roomForEvidence?' case-layout--wide-evidence':''}`:'';
+ const layout=sideEvidence?` case-layout--comparison${singleScreen?' case-layout--single-screen':''}${c.roomForEvidence?' case-layout--wide-evidence':''}`:'';
  return `<${tag} class="${cls} ${c.parts?'grouped-project':''}" id="${esc(options.id||c.id)}">${aliases}
   <header class="project-header">${contextHTML(options,c)}<${heading} class="case-title">${esc(c.title)}</${heading}>
   ${overview?`<div class="case-intro">${sectionText(overview,c)}</div>`:''}</header>
-  <div class="case-layout${layout}">${copy}${hasImages?evidence:''}</div>
+  <div class="case-layout${layout}">${copy}${sideEvidence?evidence:''}</div>
   ${c.parts?`<div class="grouped-examples">${c.parts.map(part=>caseHTML(part,{scenario:true,hideMeta:true})).join('')}</div>`:''}
   ${additionalWorkHTML(c)}
  </${tag}>`;

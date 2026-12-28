@@ -828,7 +828,7 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 .case-media[data-preview="wide"] {
  --media-max: 445px;
  --preview-height: 340px;
- width: min(100%, var(--media-native-width), var(--media-max));
+ width: min(100%, var(--media-native-width), var(--evidence-width, var(--media-max)), var(--media-max));
 }
 #case-10 .case-media[data-media-type="screen"] { --preview-height: 330px; }
 .portfolio-material-note { font-size: 13px; }
@@ -848,5 +848,38 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  #case-list :is(#case-10,#case-13) .case-layout--comparison { grid-template-columns: minmax(0,1fr) minmax(0,min(47%,470px)); }
  #case-list .case-gallery-row[data-desktop-columns="3"] :is(.case-media-prompt,.case-media-heading) {
   min-height: 3.1em;
+ }
+}
+
+/* Keep the overview cards in proportion with the detailed portfolio. */
+#approach:focus { outline: none; }
+#approach .section-heading h2 { font-size: 25px; }
+#approach .approach-card { padding: clamp(17px,1.65vw,22px); }
+#approach .approach-card h3 { font-size: clamp(17px,1.45vw,20px); line-height: 1.35; }
+#approach .approach-card dl { line-height: 1.55; }
+#approach .approach-card dt { font-size: 15px; }
+#approach .approach-card dd { font-size: 15px; }
+
+#case-agent-quality .planning-table {
+ font-size: 13px;
+ line-height: 1.43;
+}
+#case-agent-quality .planning-table :is(th,td) { padding: 6px 7px; }
+#case-agent-quality .planning-distribution :is(th,td):first-child { width: 42px; padding-inline: 4px; white-space: nowrap; }
+#case-agent-quality .planning-distribution th:nth-child(3) { width: 48%; }
+#case-agent-quality .planning-example-heading { margin-top: 13px; }
+#case-agent-quality .planning-goal { margin-top: 10px; }
+@media (min-width: 1050px) {
+ #case-list :is(#case-agent-quality,#case-12) .case-layout--comparison {
+  grid-template-columns: minmax(0,1fr) minmax(0,min(46%,445px));
+ }
+}
+@media (max-width: 940px) {
+ #case-list #case-agent-quality .case-layout--comparison { grid-template-columns: minmax(0,1fr); }
+ #case-list #case-agent-quality .case-layout > .case-evidence { width: min(100%,560px); }
+}
+@media (max-width: 760px) {
+ .case-gallery-row--single .case-media:not([data-media-type="screen"]) {
+  --preview-height: min(380px,80vw);
  }
 }

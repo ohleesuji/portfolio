@@ -1087,11 +1087,12 @@ const PORTFOLIO = {
         {
           "src": "assets/sep23-image1.png",
           "label": "보험 상담 신청 경로 개선 전 대비 매출 121% 증가",
-          "caption": "보험 상담 신청 경로 개선 전 대비 매출 121% 증가",
+          "caption": "보험 상담 신청 목표 대비 달성률 추이",
           "wide": true,
           "width": 2012,
           "height": 882,
-          "mediaType": "analysis"
+          "mediaType": "analysis",
+          "displayWide": true
         }
       ],
       "galleryColumns": 1,
@@ -1101,7 +1102,8 @@ const PORTFOLIO = {
       "emphasis": [
         "121%",
         "152%"
-      ]
+      ],
+      "roomForEvidence": true
     },
     {
       "id": "case-13",
@@ -2056,7 +2058,7 @@ const PORTFOLIO = {
               "width": 1734,
               "height": 1648,
               "mediaType": "analysis",
-              "previewWidth": 535,
+              "previewWidth": 310,
               "displayWide": true
             }
           ],
