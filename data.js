@@ -571,7 +571,7 @@ const PORTFOLIO = {
       },
       "planningEvidence": {
         "distributionTitle": "평가에서 자주 발견한 저장 오류",
-        "distributionNote": "개선 전 저장·수정 평가의 감점 유형별 비중",
+        "distributionNote": "개선 전 저장·수정 평가에서 확인한 주요 오류",
         "distributionHeaders": [
           "번호",
           "오류 유형",
@@ -1269,7 +1269,7 @@ const PORTFOLIO = {
           "mediaType": "analysis",
           "galleryGroup": "g0",
           "groupTitle": "신청 퍼널과 화면 실험",
-          "groupLayout": "collection"
+          "groupLayout": "single"
         },
         {
           "src": "assets/claude-s9_orig0.jpg",
@@ -1281,7 +1281,7 @@ const PORTFOLIO = {
           "mediaType": "document",
           "galleryGroup": "g0",
           "groupTitle": "신청 퍼널과 화면 실험",
-          "groupLayout": "collection"
+          "groupLayout": "single"
         }
       ],
       "galleryColumns": 2,
@@ -1633,7 +1633,7 @@ const PORTFOLIO = {
           "mediaType": "diagram",
           "galleryGroup": "g0",
           "groupTitle": "서비스 구조와 특례 신청",
-          "groupLayout": "collection"
+          "groupLayout": "single"
         },
         {
           "src": "assets/sep23-s13_orig0.png",
@@ -1645,7 +1645,7 @@ const PORTFOLIO = {
           "mediaType": "document",
           "galleryGroup": "g0",
           "groupTitle": "서비스 구조와 특례 신청",
-          "groupLayout": "collection"
+          "groupLayout": "single"
         },
         {
           "src": "assets/claude-s13_orig1.jpeg",
@@ -2299,14 +2299,15 @@ const PORTFOLIO = {
         {
           "src": "assets/final-ppt-24-fig_nhn_admin.png",
           "label": "엑셀 수기 관리에서 통합 모니터링 화면으로 전환",
-          "caption": "",
+          "caption": "광고 운영과 예산 모니터링 흐름",
           "width": 2257,
           "height": 800,
           "wide": true,
           "mediaType": "diagram",
           "galleryGroup": "g0",
           "groupTitle": "모니터링 구조와 운영 화면",
-          "groupLayout": "collection"
+          "groupLayout": "collection",
+          "heading": "운영 구조"
         },
         {
           "src": "assets/final-ppt-24-nhn_admin.jpg",
@@ -2448,14 +2449,15 @@ const PORTFOLIO = {
         {
           "src": "assets/final-ppt-26-fig_nhn_dsp.png",
           "label": "외부 DSP까지 참여하는 2차 입찰 구조로 전환",
-          "caption": "",
+          "caption": "외부 DSP 참여 전후 입찰 구조",
           "width": 2257,
           "height": 900,
           "wide": true,
           "mediaType": "diagram",
           "galleryGroup": "g0",
           "groupTitle": "입찰 구조와 실제 요청·응답 흐름",
-          "groupLayout": "collection"
+          "groupLayout": "collection",
+          "heading": "2차 입찰 구조"
         },
         {
           "src": "assets/final-ppt-26-exchange_flow.jpeg",
