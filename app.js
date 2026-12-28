@@ -135,16 +135,21 @@ function contextHTML(options,c){
  const company=companies.find(x=>x.key===c.company);
  return options.product?`<div class="case-kicker"><a class="product-badge" href="#${esc(options.product.id)}">${esc(options.product.title)}</a><span class="detail-label">${esc(options.label||'')}</span></div>`:`<p class="eyebrow">${esc(company.name)}${c.position?`: ${esc(c.position)}`:''}</p>`;
 }
-function sectionCopyHTML(c,heading){
- return c.sections.map(s=>{
+function sectionCopyHTML(c,heading,meta){
+ const hasOverview=c.sections[0]?.title==='프로젝트 개요';
+ return (hasOverview?'':meta)+c.sections.map(s=>{
   const entries=s.paragraphs||s.items;
-  const isOutcome=s.title==='결과/성과';
+  const isOutcome=s.title==='핵심 성과'||s.title==='결과/성과';
   const render=text=>isOutcome?resultHTML(text,c):esc(text);
   const content=s.paragraphs?.length===1
    ? `<p class="case-paragraph">${render(entries[0])}</p>`
    : `<ul>${entries.map(t=>`<li>${render(t)}</li>`).join('')}</ul>`;
   const notes=s.notes?.length?`<ul class="outcome-notes">${s.notes.map(note=>`<li${note.includes('P90 210.3')?' class="volume-basis"':''}>${esc(note)}</li>`).join('')}</ul>`:'';
-  return `<section class="${isOutcome?'results':''}"><${heading} class="copy-label">${esc(s.title)}</${heading}>${content}${notes}</section>`;
+  const cls=isOutcome?'results':s.title==='프로젝트 개요'?'case-overview':'';
+  const role=hasOverview&&meta&&s.title==='문제 정의 및 목표'
+   ? `<section class="project-responsibility">${meta}</section>`
+   : '';
+  return `<section class="${cls}"><${heading} class="copy-label">${esc(s.title)}</${heading}>${content}${notes}</section>${role}`;
  }).join('');
 }
 function pairedCaseHTML(c,options={}){
@@ -165,7 +170,7 @@ function caseHTML(c,options={}){
  const cls=scenario?'scenario-case':detail?'project-detail':'project';
  const aliases=(c.anchorAliases||[]).map(id=>`<span class="case-anchor" id="${esc(id)}"></span>`).join('');
  const meta=options.hideMeta?'':metaHTML(c);
- const body=c.parts?`<div class="project-overview"><div class="project-copy">${meta}${sectionCopyHTML(c,sectionHeading)}</div></div><div class="grouped-examples">${c.parts.map(part=>caseHTML(part,{scenario:true,hideMeta:true})).join('')}</div>`:`<div class="project-body"><div class="project-copy">${meta}${sectionCopyHTML(c,sectionHeading)}</div>${c.textOnly?'':evidenceHTML(c,false)}</div>`;
+ const body=c.parts?`<div class="project-overview"><div class="project-copy">${sectionCopyHTML(c,sectionHeading,meta)}</div></div><div class="grouped-examples">${c.parts.map(part=>caseHTML(part,{scenario:true,hideMeta:true})).join('')}</div>`:`<div class="project-body"><div class="project-copy">${sectionCopyHTML(c,sectionHeading,meta)}</div>${c.textOnly?'':evidenceHTML(c,false)}</div>`;
  return `<${tag} class="${cls} ${c.parts?'grouped-project':''} ${c.textOnly?'text-only':''}" id="${esc(options.id||c.id)}">${aliases}<header class="project-header">${contextHTML(options,c)}<${heading} class="case-title">${esc(c.title)}</${heading}></header>${body}${moreEvidenceHTML(c)}${additionalWorkHTML(c)}</${tag}>`;
 }
 const projectsByCompany={kakao:PORTFOLIO.kakaoProjects||[],toss:PORTFOLIO.tossProjects||[]};

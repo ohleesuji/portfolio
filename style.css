@@ -444,3 +444,5 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  .hero-metrics span,.hero-metrics small{font-size:clamp(10px,2.7vw,12px)}
 }
 @media(max-width:510px){.featured-projects{grid-template-columns:minmax(0,1fr)}}
+.project-responsibility .project-meta{margin:0;padding:0;border:0}
+.project-overview .case-overview{grid-column:1/-1}
