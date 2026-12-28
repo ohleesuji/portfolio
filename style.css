@@ -885,35 +885,62 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 
 /* Intro, working principles, career and featured cases. */
 .hero.wrap {
- grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
- gap: clamp(22px, 5vw, 76px);
- padding-block: clamp(26px, 4vw, 56px);
+ grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+ gap: clamp(24px, 5vw, 70px);
+ padding-block: clamp(26px, 3vw, 44px);
 }
 .hero h1 { margin-bottom: 9px; }
 .hero-copy { margin-bottom: 0; }
+.hero-intro {
+ max-width: 26em;
+ margin: 12px 0 0;
+ color: var(--ink);
+ font-size: 16px;
+ line-height: 1.65;
+ word-break: keep-all;
+}
 .hero-metrics { gap: 0; border-top: 1px solid var(--line); }
 .hero-metrics a {
- padding: 10px 2px;
- gap: 2px 12px;
+ display: flex;
+ flex-direction: column;
+ align-items: flex-start;
+ padding: 9px 2px;
+ gap: 3px;
  border: 0;
  border-bottom: 1px solid var(--line);
  border-radius: 0;
  background: transparent;
 }
-.hero-metrics span { font-size: 15px; }
+.hero-metric-context, .hero-metric-reading {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: baseline;
+ column-gap: 10px;
+}
+.hero-metric-context { row-gap: 1px; }
+.hero-metric-reading { row-gap: 3px; }
+.hero-metric-reading span { color: var(--ink); font-size: 15px; }
 .hero-metrics span b { font-size: 13px; }
-.hero-metrics strong { font-size: clamp(22px, 2.1vw, 30px); white-space: nowrap; }
+.hero-metrics strong {
+ align-self: auto;
+ font-size: clamp(19px, 1.65vw, 24px);
+ white-space: nowrap;
+}
+.hero-metrics a:hover .hero-metric-reading span {
+ text-decoration: underline;
+ text-underline-offset: 3px;
+}
 
 :where(#approach, #career, #projects).section { padding-block: 27px; }
 :where(#approach, #career, #projects) > .section-heading { margin-bottom: 14px; }
 :where(#approach, #career, #projects) > .section-heading h2 { font-size: 26px; }
 #approach { border-top: 1px solid var(--line); }
 .approach-statement {
- margin: 0 0 20px;
+ margin: 0 0 16px;
  color: var(--navy);
- font-size: clamp(18px, 2.15vw, 23px);
- font-weight: 650;
- line-height: 1.5;
+ font-size: clamp(16px, 1.5vw, 19px);
+ font-weight: 600;
+ line-height: 1.55;
  word-break: keep-all;
 }
 .approach-principles {
@@ -957,8 +984,7 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 @media (max-width: 760px) {
  .hero.wrap { grid-template-columns: minmax(0, 1fr); gap: 18px; }
  .hero-metrics { grid-template-columns: minmax(0, 1fr); }
- .hero-metrics a { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
- .hero-metrics strong { align-self: center; }
+ .hero-intro { font-size: 15px; }
  .hero-metrics small { font-size: 13px; }
  .topbar nav { display: flex; gap: 12px; margin-left: auto; }
  .topbar nav a { font-size: 13px; white-space: nowrap; }
