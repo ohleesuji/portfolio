@@ -457,3 +457,11 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 .case-metric small{margin-top:3px;color:var(--muted);font-size:12px;line-height:1.55}
 .case-related-link{margin:9px 0 0;color:var(--navy);font-size:13px;font-weight:700}
 .case-related-link a{text-decoration:underline;text-underline-offset:3px}
+
+.hero-metrics span b,.featured-projects small b{color:var(--navy);font-weight:700}
+.competency-links{margin:0 0 14px}
+.product-role-list{margin:0;padding-inline-start:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+.core-result-summary{margin-top:12px;color:var(--navy);font-size:13px}
+.core-result-summary .case-metric-grid{margin-bottom:0}
+.core-result-summary .case-metric strong{color:var(--navy);font-weight:750}
+@media(max-width:620px){.product-role-list{grid-template-columns:1fr}}

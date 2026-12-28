@@ -195,7 +195,18 @@ const coreProjects=Object.values(projectsByCompany).flat();
 function detailId(p,id){return id===p.id?`${id}-detail`:id;}
 function coreProjectHTML(p){
  const company=companies.find(c=>c.key===p.company);
- return `<article class="project core-project" id="${esc(p.id)}" data-product-company="${esc(p.company)}"><header class="project-header core-header"><p class="eyebrow">${esc(company.name)}: ${esc(p.position)}</p><h4 class="product-title">${esc(p.title)}</h4><p class="core-intro">${esc(p.intro)}</p><p class="product-status"><strong>${esc(p.outcomes[0].value)}</strong><span>${esc(p.outcomes[0].label)}</span></p><p class="product-role"><b>담당 역할</b>${esc(p.role)}</p><nav class="case-index" aria-label="${esc(p.title)} 하위 사례">${p.detailIds.map((id,i)=>`<a href="#${esc(detailId(p,id))}">${esc(p.labels[i])}</a>`).join('')}</nav></header><div class="core-details">${p.detailIds.map((id,i)=>caseHTML(cases.find(c=>c.id===id),{detail:true,label:p.labels[i],product:p,id:detailId(p,id)})).join('')}</div></article>`;
+ const availableMetrics=cases.filter(c=>p.detailIds.includes(c.id))
+  .flatMap(c=>c.sections)
+  .flatMap(section=>section.outcomePairs||[])
+  .flatMap(pair=>pair.metrics||[]);
+ const summaryMetrics=(p.summaryMetricLabels||[]).map(label=>availableMetrics.find(metric=>metric.label===label)).filter(Boolean);
+ const summary=summaryMetrics.length
+  ? `<div class="core-result-summary"><strong>주요 성과</strong>${caseMetricsHTML(summaryMetrics)}</div>`
+  : `<p class="product-status"><strong>${esc(p.outcomes[0].value)}</strong><span>${esc(p.outcomes[0].label)}</span></p>`;
+ const role=p.roleItems?.length
+  ? `<div class="product-role"><b>담당 역할</b><ul class="product-role-list">${p.roleItems.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></div>`
+  : `<p class="product-role"><b>담당 역할</b>${esc(p.role)}</p>`;
+ return `<article class="project core-project" id="${esc(p.id)}" data-product-company="${esc(p.company)}"><header class="project-header core-header"><p class="eyebrow">${esc(company.name)}: ${esc(p.position)}</p><h4 class="product-title">${esc(p.title)}</h4><p class="core-intro">${esc(p.intro)}</p>${p.roleItems?.length?role+summary:summary+role}<nav class="case-index" aria-label="${esc(p.title)} 하위 사례">${p.detailIds.map((id,i)=>`<a href="#${esc(detailId(p,id))}">${esc(p.labels[i])}</a>`).join('')}</nav></header><div class="core-details">${p.detailIds.map((id,i)=>caseHTML(cases.find(c=>c.id===id),{detail:true,label:p.labels[i],product:p,id:detailId(p,id)})).join('')}</div></article>`;
 }
 function companyProjectsHTML(company){
  const groups=projectsByCompany[company.key]||[];
