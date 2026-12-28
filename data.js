@@ -950,25 +950,25 @@ const PORTFOLIO = {
       "caption": null,
       "originals": [
         {
-          "src": "assets/claude-s9_orig0.jpg",
-          "label": "전환율 분석",
-          "caption": "전환율 분석",
-          "wide": false,
-          "width": 1023,
-          "height": 586
-        },
-        {
           "src": "assets/sep23-s9_orig1.jpeg",
-          "label": "매출 추이",
-          "caption": "매출 추이",
+          "label": "대출 신청 단계별 전환율",
+          "caption": "대출 신청 단계별 전환율",
           "wide": false,
           "width": 1265,
           "height": 547
+        },
+        {
+          "src": "assets/claude-s9_orig0.jpg",
+          "label": "A/B 테스트 운영 화면",
+          "caption": "A/B 테스트 운영 화면",
+          "wide": false,
+          "width": 1023,
+          "height": 586
         }
       ],
       "galleryColumns": 2,
       "teamLabel": "협업 구성",
-      "evidenceTitle": "대출 서비스 주요 개선",
+      "evidenceTitle": "대출 신청 전환 분석과 A/B 테스트",
       "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
       "position": "대출 Product Owner",
       "additionalWork": {
