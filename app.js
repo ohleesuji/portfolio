@@ -135,13 +135,17 @@ function contextHTML(options,c){
  const company=companies.find(x=>x.key===c.company);
  return options.product?`<div class="case-kicker"><a class="product-badge" href="#${esc(options.product.id)}">${esc(options.product.title)}</a><span class="detail-label">${esc(options.label||'')}</span></div>`:`<p class="eyebrow">${esc(company.name)}${c.position?`: ${esc(c.position)}`:''}</p>`;
 }
+function caseMetricsHTML(metrics){
+ if(!metrics?.length)return '';
+ return `<dl class="case-metric-grid">${metrics.map(metric=>`<div class="case-metric"><dt><span>${esc(metric.source)}</span>${esc(metric.label)}</dt><dd><strong>${esc(metric.value)}</strong><small>${esc(metric.basis)}</small></dd></div>`).join('')}</dl>`;
+}
 function sectionCopyHTML(c,heading,meta){
  const hasOverview=c.sections[0]?.title==='프로젝트 개요';
  return (hasOverview?'':meta)+c.sections.map(s=>{
   const entries=s.paragraphs||s.items;
   const isOutcome=s.title==='핵심 성과'||s.title==='결과/성과';
   const render=text=>isOutcome?resultHTML(text,c):esc(text);
-  const pairs=(s.outcomePairs||[]).map(pair=>`<li><strong>${esc(pair.work)}</strong><br>${render(pair.result)}</li>`).join('');
+  const pairs=(s.outcomePairs||[]).map(pair=>`<li><strong>${esc(pair.work)}</strong><br>${render(pair.result)}${caseMetricsHTML(pair.metrics)}</li>`).join('');
   const content=s.paragraphs?.length===1
    ? `<p class="case-paragraph">${render(entries[0])}</p>`
    : `<ul>${pairs}${entries.map(t=>`<li>${render(t)}</li>`).join('')}</ul>`;
@@ -150,7 +154,8 @@ function sectionCopyHTML(c,heading,meta){
   const role=hasOverview&&meta&&s.title==='문제 정의 및 목표'
    ? `<section class="project-responsibility">${meta}</section>`
    : '';
-  return `<section class="${cls}"><${heading} class="copy-label">${esc(s.title)}</${heading}>${content}${notes}</section>${role}`;
+  const related=s.relatedLink?`<p class="case-related-link"><a href="${esc(s.relatedLink.href)}">${esc(s.relatedLink.label)} →</a></p>`:'';
+  return `<section class="${cls}"><${heading} class="copy-label">${esc(s.title)}</${heading}>${content}${notes}${related}</section>${role}`;
  }).join('');
 }
 function pairedCaseHTML(c,options={}){
