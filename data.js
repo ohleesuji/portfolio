@@ -62,7 +62,7 @@ const PORTFOLIO = {
       "id": "case-5",
       "page": 5,
       "company": "kakao",
-      "title": "채팅방을 일일이 고르지 않아도 대화분석을 시작하도록 개선",
+      "title": "채팅방과 기간을 일일이 고르지 않아도 분석 시작",
       "sections": [
         {
           "title": "문제 의식 및 목표",
@@ -174,12 +174,12 @@ const PORTFOLIO = {
         "title": "질문에서 분석 시작까지",
         "rows": [
           {
-            "label": "초기",
-            "text": "질문 → 채팅방 선택 → 기간 선택·동의 → 분석 시작"
+            "label": "출시 초기",
+            "text": "질문 → 채팅방과 기간 직접 선택·동의 → AI 분석 → 답변 전달"
           },
           {
             "label": "개선",
-            "text": "질문 → 추천 범위 확인 또는 필요한 조건 선택 → 동의 후 분석 시작"
+            "text": "질문 → 추천받은 기간과 채팅방 확인·동의 → AI 분석 → 답변 전달"
           }
         ],
         "note": "특정 상대를 찾는 질문에서는 관련 채팅방을 직접 선택"
@@ -209,11 +209,11 @@ const PORTFOLIO = {
         {
           "title": "결과/성과",
           "items": [
-            "같은 대화 샘플의 예상 입력 토큰이 약 17,000에서 6,900으로 감소해 약 60% 절감",
+            "AI 입력 용량 약 60% 절감: 같은 대화 샘플을 보내는 데 필요한 예상 입력량 약 17,000 → 6,900토큰",
             "클라이언트에서 한 번에 올릴 수 있는 메시지 8만 개를 상한으로 분할 분석과 결과 통합 방식 설계"
           ],
           "notes": [
-            "토큰은 모델이 문장을 읽는 단위. 비교 수치는 같은 대화 샘플의 예상 입력량",
+            "토큰은 AI가 글을 읽을 때 쓰는 단위. 같은 대화를 두 가지 형식으로 보냈을 때 필요한 입력량을 추정해 비교",
             "8만 개는 업로드 상한. 실제 처리 완료 분량과 화면에서 선택하는 조회 기간은 별도 기준"
           ]
         }
@@ -228,15 +228,15 @@ const PORTFOLIO = {
           "width": 1200,
           "height": 408,
           "wide": true,
-          "caption": "가상 메시지로 두 입력 형식을 비교. 같은 대화가 차지하는 입력 공간을 절약"
+          "caption": "같은 가상 대화에서 날짜와 화자는 남기고, 메시지마다 되풀이하던 항목 이름을 줄여 입력 공간 확보"
         },
         {
           "src": "assets/hierarchy-chunk-flow.svg?v=20261124-agent-design",
-          "label": "여러 구간을 동시에 읽어 한 답변으로 정리",
+          "label": "긴 대화를 나누고 동시에 읽어 한 답변으로 정리",
           "wide": true,
           "width": 1200,
           "height": 278,
-          "caption": "길게 이어진 대화는 여러 구간을 읽은 뒤 최종 약속처럼 나중에 바뀐 내용을 확인"
+          "caption": "긴 대화 → 나누기 → 최대 3개씩 동시에 분석 → 시간순으로 결과 합치기 → 답변"
         }
       ],
       "galleryColumns": 1,
@@ -268,7 +268,7 @@ const PORTFOLIO = {
       "id": "case-8",
       "page": 8,
       "company": "kakao",
-      "title": "카카오톡 대화를 근거로 답하도록 답변 품질 개선",
+      "title": "실제 대화에서 근거를 찾아 정확히 답하도록 개선",
       "sections": [
         {
           "title": "문제 의식 및 목표",
@@ -289,14 +289,14 @@ const PORTFOLIO = {
         {
           "title": "결과/성과",
           "items": [
-            "대화 원문과 대조한 사실 확인 점수 86% → 96%",
+            "사실 확인 평가 점수 86% → 96%: 실제 대화와 비교해 답변 내용이 맞는지 채점",
             "21개 평가 질문을 5개 모델·답변 지시 조합으로 각 5회 비교해 총 525회 평가",
             "정답 기준이 명확한 일부 정보 추출 문항과 일부 요약 문항에서 통과율 각각 92%",
             "답변 내용이 틀린 경우와 답변이 생성되지 않은 경우를 구분해 후속 개선 과제 선정"
           ]
         }
       ],
-      "role": "조회 기준·평가 질문·채점 기준 설계, 오답 유형별 프롬프트 개선, 525회 비교와 서비스 적용 조합 선정",
+      "role": "어떤 대화를 찾을지와 채점 기준을 정하고, 잘못된 답변 유형별로 AI에 주는 지시 수정. 총 525회 비교 후 서비스에 적용할 조합 선정",
       "team": "모델 1명",
       "caption": null,
       "originals": [],
@@ -317,7 +317,7 @@ const PORTFOLIO = {
           },
           {
             "label": "사실 점수",
-            "text": "생성된 사실 확인 답변을 원문과 대조해 0~1점으로 채점. 평균을 백분율로 바꾸고 소수점 이하는 버림"
+            "text": "답변이 나온 사실 확인 평가 문항에서 날짜, 사람, 약속 등 실제 대화와 맞는 내용을 확인해 0~1점으로 채점. 86%와 96%는 이 점수의 평균을 백분율로 표시한 값"
           },
           {
             "label": "통과율",
@@ -572,7 +572,7 @@ const PORTFOLIO = {
     {
       "id": "case-memory-verticals",
       "company": "kakao",
-      "title": "여러 AI 서비스가 공유하는 메모리 연동·활용 체계 설계",
+      "title": "장소 추천에서 쇼핑으로 바꿔도 취향을 다시 설명하지 않도록 설계",
       "sections": [
         {
           "title": "문제 의식 및 목표",
@@ -704,7 +704,7 @@ const PORTFOLIO = {
       "id": "case-11",
       "page": 11,
       "company": "samsung",
-      "title": "기존 9개 대출 메뉴를 고객 상태·핵심 업무 중심으로 개편",
+      "title": "내 대출과 담보 상태를 먼저 보여주고 연장·상환으로 연결",
       "image": "assets/evidence-hd-11.png?v=20260922-results",
       "sections": [
         {
@@ -1047,7 +1047,7 @@ const PORTFOLIO = {
       "id": "case-15",
       "page": 15,
       "company": "toss",
-      "title": "금융사 22곳 연동, 대출 신청 대비 실행률 6배",
+      "title": "금융사 22곳 연결로 대출 선택지 확대, 신청 대비 실행률 6배",
       "image": "assets/evidence-hd-15.png?v=20260922-results",
       "sections": [
         {
@@ -1117,7 +1117,7 @@ const PORTFOLIO = {
       "id": "case-17",
       "page": 17,
       "company": "toss",
-      "title": "온라인 대환대출 인프라 연계 주택담보대출 갈아타기 출시",
+      "title": "기존 주택담보대출을 온라인에서 갈아타는 기능 출시",
       "image": "assets/evidence-hd-17.png?v=20260922-results",
       "sections": [
         {
@@ -1149,16 +1149,16 @@ const PORTFOLIO = {
       "originals": [
         {
           "src": "assets/claude-image11.png",
-          "label": "온라인 대환대출 인프라 연계 주택담보대출 갈아타기 출시",
-          "caption": "온라인 대환대출 인프라 연계 주택담보대출 갈아타기 출시",
+          "label": "기존 주택담보대출을 온라인에서 갈아타는 기능 출시",
+          "caption": "기존 주택담보대출을 온라인에서 갈아타는 기능 출시",
           "wide": false,
           "width": 1080,
           "height": 2116
         },
         {
           "src": "assets/sep23-image12.png",
-          "label": "온라인 대환대출 인프라 연계 주택담보대출 갈아타기 출시",
-          "caption": "온라인 대환대출 인프라 연계 주택담보대출 갈아타기 출시",
+          "label": "기존 주택담보대출을 온라인에서 갈아타는 기능 출시",
+          "caption": "기존 주택담보대출을 온라인에서 갈아타는 기능 출시",
           "wide": false,
           "width": 888,
           "height": 1664
@@ -1177,7 +1177,7 @@ const PORTFOLIO = {
       "id": "case-18",
       "page": 18,
       "company": "toss",
-      "title": "규제 특례로 대출 모집인의 온라인 견적 제안 허용",
+      "title": "모집인이 온라인으로 대출 조건을 제안하는 규제 특례 확보",
       "image": "assets/toss-recruiter-bidding.png",
       "sections": [
         {
@@ -1259,7 +1259,7 @@ const PORTFOLIO = {
       "id": "case-19",
       "page": 19,
       "company": "toss",
-      "title": "이탈 원인 기반 상품 확대로 검색 전환율 11%p 상승·후순위 제휴 매출 비중 최대 28%",
+      "title": "검색에서 찾지 못하던 주택도 대출을 알아보도록 상품 확대",
       "image": "assets/evidence-hd-19.png?v=20260922-results",
       "sections": [
         {
@@ -1432,7 +1432,7 @@ const PORTFOLIO = {
       "id": "case-21",
       "page": 21,
       "company": "toss",
-      "title": "금리 비교·금융 정보 개선으로 대출·상담 신청 완료율 22% 증가",
+      "title": "제안받은 금리를 시중 금리와 비교, 신청 완료율 22% 증가",
       "image": "assets/evidence-hd-21.png?v=20260922-results",
       "sections": [
         {
@@ -1603,7 +1603,7 @@ const PORTFOLIO = {
       "id": "case-23",
       "page": 23,
       "company": "nhn",
-      "title": "국내외 광고 플랫폼 31곳 연동으로 거래 네트워크 확대",
+      "title": "국내외 광고 플랫폼 31곳을 연결해 거래처 확대",
       "image": "assets/claude-fig_nhn_adx.png",
       "sections": [
         {
@@ -1664,7 +1664,7 @@ const PORTFOLIO = {
       "id": "case-24",
       "page": 24,
       "company": "nhn",
-      "title": "광고비 연 1.2억 원 절감, 앱 매체 월 매출 최대 30% 증가",
+      "title": "부정 광고 매체를 찾아 연간 비용 1.2억 원 절감",
       "image": "assets/evidence-hd-24.png?v=20260922-results",
       "sections": [
         {
@@ -1797,7 +1797,7 @@ const PORTFOLIO = {
       "id": "case-26",
       "page": 26,
       "company": "nhn",
-      "title": "웹 트래픽 5억 건 중 약 2,500만 건 검토, 검색 관심사 기반 광고 상품 출시",
+      "title": "최근 검색에서 관심사를 파악해 관련 광고를 보여주는 상품 출시",
       "image": "assets/evidence-hd-26.png?v=20260922-results",
       "sections": [
         {
@@ -1851,7 +1851,7 @@ const PORTFOLIO = {
       "id": "case-27",
       "page": 27,
       "company": "nhn",
-      "title": "외부 광고 플랫폼 입찰 참여로 외부 DSP 매출 78% 증가",
+      "title": "외부 광고 플랫폼에도 입찰을 열어 해당 매출 78% 증가",
       "image": "assets/evidence-hd-27.png?v=20260922-results",
       "sections": [
         {
@@ -1914,7 +1914,7 @@ const PORTFOLIO = {
       "id": "case-28",
       "page": 28,
       "company": "nhn",
-      "title": "광고주 행동 데이터 분석·컨설팅",
+      "title": "광고 유입 후 고객이 어디서 멈추는지 분석",
       "image": "assets/evidence-hd-28.png?v=20260922-results",
       "sections": [
         {
@@ -1949,8 +1949,8 @@ const PORTFOLIO = {
           "src": "assets/sep23-extra-image32.jpeg",
           "width": 1273,
           "height": 1054,
-          "label": "광고주 행동 데이터 분석·컨설팅",
-          "caption": "광고주 행동 데이터 분석·컨설팅",
+          "label": "광고 유입 후 고객이 어디서 멈추는지 분석",
+          "caption": "광고 유입 후 고객이 어디서 멈추는지 분석",
           "wide": true
         }
       ],
@@ -1962,7 +1962,7 @@ const PORTFOLIO = {
       "id": "case-29",
       "page": 29,
       "company": "socialup",
-      "title": "SNS 광고 오픈마켓 창업과 시드 2억 원 유치",
+      "title": "인플루언서 광고의 견적부터 결제까지 한곳에서, 초기 투자 2억 원",
       "image": "assets/evidence-hd-29.png?v=20260922-results",
       "sections": [
         {
@@ -2050,7 +2050,7 @@ const PORTFOLIO = {
   "kakaoProjects": [
     {
       "id": "case-9",
-      "title": "개인화 메모리",
+      "title": "개인화 메모리: 한 번 알려준 취향을 다음 답변에도 활용",
       "intro": "사용자가 알려준 취향과 계획을 다음 답변에 활용하고, 저장된 내용을 확인하거나 직접 변경할 수 있는 기능 기획·출시",
       "role": "저장 정책과 사용자 관리 기능 설계, 오류 분류와 프롬프트 개선·검증",
       "outcomes": [
@@ -2076,13 +2076,13 @@ const PORTFOLIO = {
     },
     {
       "id": "case-5",
-      "title": "대화분석 에이전트: 이용 흐름부터 분석 방식까지 설계",
-      "intro": "카카오톡 대화에서 예전 일정이나 기록을 찾고 요약하는 에이전트 기획·출시",
+      "title": "대화분석 에이전트: 어느 채팅방인지 몰라도 필요한 대화 찾기",
+      "intro": "“지난주 친구들과 어떤 이야기를 했어?”라고 물으면 관련 기간과 채팅방의 대화를 찾아 답하는 에이전트 기획·출시",
       "role": "대화 선택과 동의부터 분석 시작까지 이용 흐름, 최근 조회 기간과 최대 업로드 기준, 긴 대화 처리와 답변 평가를 설계",
       "outcomes": [
         {
-          "value": "사실 확인 점수 86%→96%",
-          "label": "같은 질문 525회 반복 비교 / 같은 대화 샘플의 예상 입력 토큰 약 60% 감소"
+          "value": "사실 확인 평가 점수 86% → 96%",
+          "label": "실제 대화와 답변을 대조. 모델과 답변 지시를 바꿔 총 525회 평가"
         }
       ],
       "detailIds": [
@@ -2097,8 +2097,8 @@ const PORTFOLIO = {
         "답변 품질",
         "공유 콘텐츠"
       ],
-      "challenge": "어느 채팅방에서 한 말인지 모르면 분석을 시작하기 어렵고, 긴 대화는 모델이 한 번에 읽기 어려움",
-      "approach": "질문에 맞는 기간을 제안해 쉽게 분석을 시작하도록 개선. 긴 대화는 입력 형식을 줄여 나눠 읽고, 답변은 원문을 기준으로 반복 평가",
+      "challenge": "어느 채팅방인지 몰라 분석을 시작하기 어렵고, 대화가 길면 AI가 한 번에 읽기 어려움. 답변이 최종 약속과 다를 때도 있었음",
+      "approach": "질문에 맞는 기간과 채팅방을 먼저 제안. 같은 대화에서 반복되는 항목을 줄이고 긴 대화는 나눠 읽도록 설계. 답변이 실제 대화와 맞는지 평가",
       "company": "kakao",
       "position": "AI Product Manager"
     }
