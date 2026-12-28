@@ -853,7 +853,6 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 
 /* Keep the overview cards in proportion with the detailed portfolio. */
 #approach:focus { outline: none; }
-#approach .section-heading h2 { font-size: 25px; }
 #approach .approach-card { padding: clamp(17px,1.65vw,22px); }
 #approach .approach-card h3 { font-size: clamp(17px,1.45vw,20px); line-height: 1.35; }
 #approach .approach-card dl { line-height: 1.55; }
@@ -882,4 +881,88 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  .case-gallery-row--single .case-media:not([data-media-type="screen"]) {
   --preview-height: min(380px,80vw);
  }
+}
+
+/* Intro, working principles, career and featured cases. */
+.hero.wrap {
+ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+ gap: clamp(22px, 5vw, 76px);
+ padding-block: clamp(26px, 4vw, 56px);
+}
+.hero h1 { margin-bottom: 9px; }
+.hero-copy { margin-bottom: 0; }
+.hero-metrics { gap: 0; border-top: 1px solid var(--line); }
+.hero-metrics a {
+ padding: 10px 2px;
+ gap: 2px 12px;
+ border: 0;
+ border-bottom: 1px solid var(--line);
+ border-radius: 0;
+ background: transparent;
+}
+.hero-metrics span { font-size: 15px; }
+.hero-metrics span b { font-size: 13px; }
+.hero-metrics strong { font-size: clamp(22px, 2.1vw, 30px); white-space: nowrap; }
+
+:where(#approach, #career, #projects).section { padding-block: 27px; }
+:where(#approach, #career, #projects) > .section-heading { margin-bottom: 14px; }
+:where(#approach, #career, #projects) > .section-heading h2 { font-size: 26px; }
+#approach { border-top: 1px solid var(--line); }
+.approach-statement {
+ margin: 0 0 20px;
+ color: var(--navy);
+ font-size: clamp(18px, 2.15vw, 23px);
+ font-weight: 650;
+ line-height: 1.5;
+ word-break: keep-all;
+}
+.approach-principles {
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+ gap: 12px 28px;
+ margin: 0;
+}
+.approach-principles > div { border-top: 1px solid var(--line); padding-top: 10px; }
+.approach-principles dt { color: var(--navy); font-size: 16px; font-weight: 700; }
+.approach-principles dd { margin: 4px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+#career-list { border-top: 1px solid var(--line); }
+#career-list .career-row { padding-block: 13px; }
+#career-list .role, #career-list .role small { font-size: 14px; }
+#career-list .career-row strong { font-size: 17px; }
+
+.featured-projects {
+ grid-template-columns: minmax(0, 1fr);
+ gap: 0;
+ margin-bottom: 20px;
+ border-top: 1px solid var(--line);
+}
+.featured-projects a {
+ display: grid;
+ grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+ align-items: center;
+ height: auto;
+ padding: 13px 2px;
+ gap: 7px 22px;
+ border: 0;
+ border-bottom: 1px solid var(--line);
+ border-radius: 0;
+ background: transparent;
+}
+.featured-summary, .featured-outcomes { display: grid; gap: 3px; }
+.featured-summary small, .featured-projects .featured-result { font-size: 14px; }
+.featured-projects .featured-result { margin: 0; }
+.featured-projects a .featured-detail { margin: 0; padding: 0; white-space: nowrap; }
+
+@media (max-width: 760px) {
+ .hero.wrap { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+ .hero-metrics { grid-template-columns: minmax(0, 1fr); }
+ .hero-metrics a { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+ .hero-metrics strong { align-self: center; }
+ .hero-metrics small { font-size: 13px; }
+ .topbar nav { display: flex; gap: 12px; margin-left: auto; }
+ .topbar nav a { font-size: 13px; white-space: nowrap; }
+ .approach-principles { grid-template-columns: minmax(0, 1fr); }
+ .featured-projects a { grid-template-columns: minmax(0, 1fr); }
+ .featured-projects a .featured-detail { justify-self: start; }
 }

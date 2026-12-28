@@ -62,8 +62,15 @@ function totalTenureText(today){
 const careerToday=todayInKorea();
 companies.forEach(c=>{const span=tenureOf(c,careerToday);c.periodText=periodText(c);c.tenureText=span?tenureText(span):(c.duration||'');});
 document.querySelectorAll('[data-career-total]').forEach(node=>{node.textContent=totalTenureText(careerToday);});
+const careerSummaries = {
+ kakao: '대화분석 에이전트 기획·고도화 및 개인화 메모리 기획·출시',
+ samsung: '모니모 증권 대출 서비스 이관 및 대출 상태 안내·연장·상환 동선 설계',
+ toss: '대출 플랫폼 성장 전략·서비스 고도화 및 주택담보대출 중개 규제 특례 기획',
+ nhn: '광고 플랫폼 수익성·운영 효율 개선, 국내외 광고 플랫폼 연동 및 상품 출시',
+ socialup: '광고주 인터뷰 기반 시장 검증, SNS 광고 거래 서비스 출시 및 투자 유치'
+};
 const career=document.querySelector('#career-list');
-career.innerHTML=companies.map(c=>`<a class="career-row" href="#${esc(c.entryId||`case-${c.start}`)}"><span class="date">${esc(c.periodText)}<small>${esc(c.tenureText)}</small></span><strong>${esc(c.name)}</strong><span class="role"><span class="role-heading">${esc(c.role)}${c.rank?`<span class="rank-tag">${esc(c.rank)}</span>`:""}</span><small>${esc(c.intro)}</small></span><span class="arrow">→</span></a>`).join('');
+career.innerHTML=companies.map(c=>`<a class="career-row" href="#${esc(c.entryId||`case-${c.start}`)}"><span class="date">${esc(c.periodText)}<small>${esc(c.tenureText)}</small></span><strong>${esc(c.name)}</strong><span class="role"><span class="role-heading">${esc(c.role)}${c.rank?`<span class="rank-tag">${esc(c.rank)}</span>`:""}</span><small>${esc(careerSummaries[c.key] ?? c.intro)}</small></span><span class="arrow">→</span></a>`).join('');
 const filters=document.querySelector('#filters');
 filters.innerHTML=[{key:'all',name:'전체'},...companies].map(c=>`<button type="button" data-company="${c.key}" aria-pressed="${c.key==='all'}">${esc(c.name)}</button>`).join('');
 function evaluationGuideHTML(guide){
