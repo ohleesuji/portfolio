@@ -141,9 +141,10 @@ function sectionCopyHTML(c,heading,meta){
   const entries=s.paragraphs||s.items;
   const isOutcome=s.title==='핵심 성과'||s.title==='결과/성과';
   const render=text=>isOutcome?resultHTML(text,c):esc(text);
+  const pairs=(s.outcomePairs||[]).map(pair=>`<li><strong>${esc(pair.work)}</strong><br>${render(pair.result)}</li>`).join('');
   const content=s.paragraphs?.length===1
    ? `<p class="case-paragraph">${render(entries[0])}</p>`
-   : `<ul>${entries.map(t=>`<li>${render(t)}</li>`).join('')}</ul>`;
+   : `<ul>${pairs}${entries.map(t=>`<li>${render(t)}</li>`).join('')}</ul>`;
   const notes=s.notes?.length?`<ul class="outcome-notes">${s.notes.map(note=>`<li${note.includes('P90 210.3')?' class="volume-basis"':''}>${esc(note)}</li>`).join('')}</ul>`:'';
   const cls=isOutcome?'results':s.title==='프로젝트 개요'?'case-overview':'';
   const role=hasOverview&&meta&&s.title==='문제 정의 및 목표'
