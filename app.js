@@ -66,10 +66,6 @@ const career=document.querySelector('#career-list');
 career.innerHTML=companies.map(c=>`<a class="career-row" href="#${esc(c.entryId||`case-${c.start}`)}"><span class="date">${esc(c.periodText)}<small>${esc(c.tenureText)}</small></span><strong>${esc(c.name)}</strong><span class="role"><span class="role-heading">${esc(c.role)}${c.rank?`<span class="rank-tag">${esc(c.rank)}</span>`:""}</span><small>${esc(c.intro)}</small></span><span class="arrow">→</span></a>`).join('');
 const filters=document.querySelector('#filters');
 filters.innerHTML=[{key:'all',name:'전체'},...companies].map(c=>`<button type="button" data-company="${c.key}" aria-pressed="${c.key==='all'}">${esc(c.name)}</button>`).join('');
-function previewWidth(p,count){
- const limit=p.wide||count===1?760:420;
- return Math.min(limit,p.width||limit);
-}
 function evaluationGuideHTML(guide){
  if(!guide)return '';
  return `<aside class="evaluation-guide" aria-label="${esc(guide.title)}"><p class="evaluation-guide-title">${esc(guide.title)}</p><dl>${guide.rows.map(row=>`<div><dt>${esc(row.label)}</dt><dd>${esc(row.text)}</dd></div>`).join('')}</dl>${guide.note?`<p class="evaluation-guide-note">${esc(guide.note)}</p>`:''}</aside>`;
@@ -116,12 +112,45 @@ function planningEvidenceHTML(planning){
   </div>
  </div>`;
 }
-function evidenceHTML(c,special){
-const originals=c.originals;
-const pictures=originals||[{src:c.image,label:c.title}];
-const reference=c.evidenceLink;
-const steps=c.evaluationSteps?`<ol class="evaluation-steps">${c.evaluationSteps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:'';
-return `<figure class="evidence ${special?'full':''} ${originals?'original-evidence':''} ${c.responseExamples?'response-examples':''}">${c.evidenceTitle?`<figcaption class="evidence-title">${esc(c.evidenceTitle)}</figcaption>`:""}${planningEvidenceHTML(c.planningEvidence)}${evaluationGuideHTML(c.evaluationGuide)}${steps}${growthResultsHTML(c)}<div style="--image-count:${c.galleryColumns||pictures.length}" class="evidence-gallery ${originals&&originals.length>1?'phone-gallery':''}">${pictures.map(p=>`<div class="${p.wide?'evidence-wide':''}" style="--item-width:${previewWidth(p,pictures.length)}px">${p.heading?`<p class="evidence-subheading">${esc(p.heading)}</p>`:""}${p.prompt?`<p class="response-prompt">${esc(p.prompt)}</p>${p.ctr?`<p class="response-stats"><span>클릭률 <b>${esc(p.ctr)}</b></span><span>${esc(c.shareLabel||"추정 공유율")} <b>${esc(p.share)}</b></span></p>`:""}`:""}<button type="button" class="evidence-button" style="--preview-width:${previewWidth(p,pictures.length)}px" data-image="${esc(p.src)}" data-title="${esc(p.label)}" aria-label="${esc(p.label)} 자료 확대"><img src="${esc(p.src)}" alt="${esc(p.label)}" ${p.width?`width="${p.width}" height="${p.height}"`:""} loading="lazy" decoding="async"><span class="zoom">자료 확대</span></button>${p.caption?`<p class="image-caption">${esc(p.caption)}</p>`:""}</div>`).join('')}</div>${c.evidenceNote?`<p class="evidence-note breakdown">${esc(c.evidenceNote)}</p>`:''}${reference?`<p class="evidence-note evidence-link"><a href="${esc(reference.href)}">${esc(reference.label)} →</a></p>`:''}${supportingDetailsHTML(c.supportingDetails)}${c.disclaimer?`<p class="image-disclaimer">${esc(c.disclaimer)}</p>`:""}</figure>`;
+function galleryType(image){
+ if(image.wide||!image.width||image.width>image.height*.85)return 'document';
+ return image.height>=image.width*1.3?'screen':'page';
+}
+function imageGalleryHTML(pictures,c){
+ if(!pictures.length)return '';
+ // Adjacent screens are kept together. Documents and charts each get a full row.
+ const groups=[];
+ for(const picture of pictures){
+  const type=galleryType(picture);
+  const previous=groups.at(-1);
+  if(type==='screen'&&previous?.type==='screen'&&previous.pictures.length<3)previous.pictures.push(picture);
+  else groups.push({type,pictures:[picture]});
+ }
+ return `<div class="case-gallery">${groups.map(g=>`<div class="case-gallery-row case-gallery-row--${g.type}" style="--media-count:${g.pictures.length}">${g.pictures.map(p=>{
+  const dimensions=p.width&&p.height?`width="${p.width}" height="${p.height}"`:'';
+  const limit=p.width&&!/\.svg(?:\?|$)/i.test(p.src)?`${p.width}px`:'100%';
+  return `<div class="case-media" style="--media-native-width:${limit}">
+   ${p.heading?`<p class="case-media-heading">${esc(p.heading)}</p>`:''}
+   ${p.prompt?`<p class="case-media-prompt">${esc(p.prompt)}</p>`:''}
+   ${p.ctr?`<p class="response-stats"><span>클릭률 <b>${esc(p.ctr)}</b></span><span>${esc(c.shareLabel||'추정 공유율')} <b>${esc(p.share)}</b></span></p>`:''}
+   <button type="button" class="case-image-button" data-image="${esc(p.src)}" data-title="${esc(p.label)}" aria-label="${esc(p.label)} 자료 확대"><img src="${esc(p.src)}" alt="${esc(p.label)}" ${dimensions} loading="lazy" decoding="async"><span class="zoom">자료 확대</span></button>
+   ${p.caption?`<p class="case-media-caption">${esc(p.caption)}</p>`:''}
+  </div>`;
+ }).join('')}</div>`).join('')}</div>`;
+}
+function caseEvidenceHTML(c){
+ const pictures=c.originals||(c.image?[{src:c.image,label:c.title}]:[]);
+ const reference=c.evidenceLink;
+ const steps=c.evaluationSteps?.length?`<ol class="evaluation-steps">${c.evaluationSteps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:'';
+ return `<figure class="case-evidence">
+ ${c.evidenceTitle?`<figcaption class="case-evidence-title">${esc(c.evidenceTitle)}</figcaption>`:''}
+ ${planningEvidenceHTML(c.planningEvidence)}${evaluationGuideHTML(c.evaluationGuide)}${steps}${growthResultsHTML(c)}
+ ${imageGalleryHTML(pictures,c)}
+ ${c.evidenceNote?`<p class="case-evidence-note breakdown">${esc(c.evidenceNote)}</p>`:''}
+ ${reference?`<p class="case-evidence-note case-related-link"><a href="${esc(reference.href)}">${esc(reference.label)} →</a></p>`:''}
+ ${supportingDetailsHTML(c.supportingDetails)}
+ ${c.disclaimer?`<p class="case-evidence-note">${esc(c.disclaimer)}</p>`:''}
+ </figure>`;
 }
 function metaHTML(c){
  return c.role?`<dl class="project-meta"><dt>담당 역할</dt><dd>${esc(c.role)}</dd>${c.team?`<dt>${esc(c.teamLabel||'협업 구성')}</dt><dd>${esc(c.team)}</dd>`:''}</dl>`:'';
@@ -132,48 +161,80 @@ function contextHTML(options,c){
  return options.product?`<div class="case-kicker"><a class="product-badge" href="#${esc(options.product.id)}">${esc(options.product.title)}</a><span class="detail-label">${esc(options.label||'')}</span></div>`:`<p class="eyebrow">${esc(company.name)}${c.position?`: ${esc(c.position)}`:''}</p>`;
 }
 function caseMetricsHTML(metrics){
- if(!metrics?.length)return '';
- return `<dl class="case-metric-grid">${metrics.map(metric=>`<div class="case-metric"><dt><span>${esc(metric.source)}</span>${esc(metric.label)}</dt><dd><strong>${esc(metric.value)}</strong><small>${esc(metric.basis)}</small></dd></div>`).join('')}</dl>`;
+ if(!metrics.length)return '';
+ return `<dl class="case-metric-grid" style="--metric-count:${metrics.length}">${metrics.map(m=>`<div class="case-metric">
+  <dt>${esc(m.label)}</dt>
+  <dd><strong>${esc(m.value)}</strong>${m.work?`<p>${esc(m.work)}</p>`:''}${m.basis?`<small>${esc(m.basis)}</small>`:''}</dd>
+ </div>`).join('')}</dl>`;
 }
-function sectionCopyHTML(c,heading,meta){
- const hasOverview=c.sections[0]?.title==='프로젝트 개요';
- return (hasOverview?'':meta)+c.sections.map(s=>{
-  const entries=s.paragraphs||s.items;
-  const isOutcome=s.title==='핵심 성과'||s.title==='결과/성과';
-  const render=text=>isOutcome?resultHTML(text,c):esc(text);
-  const pairs=(s.outcomePairs||[]).map(pair=>`<li><strong>${esc(pair.work)}</strong><br>${render(pair.result)}${caseMetricsHTML(pair.metrics)}</li>`).join('');
-  const content=s.paragraphs?.length===1
-   ? `<p class="case-paragraph">${render(entries[0])}</p>`
-   : `<ul>${pairs}${entries.map(t=>`<li>${render(t)}</li>`).join('')}</ul>`;
-  const notes=s.notes?.length?`<ul class="outcome-notes">${s.notes.map(note=>`<li${note.includes('P90 210.3')?' class="volume-basis"':''}>${esc(note)}</li>`).join('')}</ul>`:'';
-  const cls=isOutcome?'results':s.title==='프로젝트 개요'?'case-overview':'';
-  const role=hasOverview&&meta&&s.title==='문제 정의 및 목표'
-   ? `<section class="project-responsibility">${meta}</section>`
-   : '';
-  const related=s.relatedLink?`<p class="case-related-link"><a href="${esc(s.relatedLink.href)}">${esc(s.relatedLink.label)} →</a></p>`:'';
-  return `<section class="${cls}"><${heading} class="copy-label">${esc(s.title)}</${heading}>${content}${notes}${related}</section>${role}`;
- }).join('');
+function isOutcome(section){
+ return section.title==='핵심 성과'||section.title==='결과/성과';
+}
+function sectionText(section,c,showHighlights=false){
+ const entries=section.paragraphs||section.items||[];
+ const render=showHighlights?text=>resultHTML(text,c):esc;
+ if(section.paragraphs?.length===1)return `<p>${render(entries[0])}</p>`;
+ return entries.length?`<ul>${entries.map(text=>`<li>${render(text)}</li>`).join('')}</ul>`:'';
+}
+function resultSectionHTML(section,c,heading){
+ const pairs=section.outcomePairs||[];
+ const metrics=pairs.flatMap(pair=>pair.metrics||[]);
+ const detailNotes=section.notes||[];
+ const related=section.relatedLink;
+ return `<section class="case-results">
+  <${heading} class="detail-label-heading">${esc(section.title)}</${heading}>
+  ${caseMetricsHTML(metrics)}
+  ${sectionText(section,c,true)}
+  ${section.observation?`<p class="case-measurement-note">${esc(section.observation)}</p>`:''}
+  ${detailNotes.length?`<details class="case-measurement"><summary>측정 기준</summary><ul>${detailNotes.map(note=>`<li>${esc(note)}</li>`).join('')}</ul></details>`:''}
+  ${related?`<p class="case-related-link"><a href="${esc(related.href)}">${esc(related.label)} →</a></p>`:''}
+ </section>`;
+}
+function sectionCopyHTML(sections,c,heading,meta){
+ const [first,...later]=sections;
+ const firstHeading=first?`<${heading} class="detail-label-heading">${esc(first.title)}</${heading}>`:'';
+ return `<div class="case-copy">
+  <div class="case-context">${first?`<section>${firstHeading}${sectionText(first,c)}</section>`:''}${meta}</div>
+  ${later.length?`<div class="case-work">${later.map(s=>`<section><${heading} class="detail-label-heading">${esc(s.title)}</${heading}>${sectionText(s,c)}</section>`).join('')}</div>`:''}
+ </div>`;
 }
 function pairedCaseHTML(c,options={}){
  const heading=options.scenario?'h6':options.detail?'h5':'h4';
- return `<section class="${options.scenario?'scenario-case':options.detail?'project-detail':'project'} paired-project" id="${esc(options.id||c.id)}"><header class="project-header">${contextHTML(options,c)}<${heading} class="case-title">${esc(c.title)}</${heading}></header><div class="project-body paired-body"><div class="paired-grid">${c.sections.map((s,i)=>`<section class="paired-item"><div class="project-copy"><p class="copy-label">${esc(s.title)}</p><ul>${s.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>${evidenceHTML({...c,originals:[c.originals[i]],evaluationGuide:null,evidenceTitle:null,disclaimer:null,galleryColumns:1},false)}</section>`).join('')}</div>${c.disclaimer?`<p class="image-disclaimer">${esc(c.disclaimer)}</p>`:''}${options.hideMeta?'':metaHTML(c)}</div></section>`;
+ return `<section class="${options.scenario?'scenario-case':options.detail?'project-detail':'project'} paired-project" id="${esc(options.id||c.id)}">
+ <header class="project-header">${contextHTML(options,c)}<${heading} class="case-title">${esc(c.title)}</${heading}></header>
+ <div class="case-layout">
+  <div class="case-paired-grid">${c.sections.map((s,i)=>`<section class="case-paired-item"><p class="detail-label-heading">${esc(s.title)}</p>${sectionText(s,c)}${caseEvidenceHTML({...c,originals:[c.originals[i]],evaluationGuide:null,evidenceTitle:null,disclaimer:null})}</section>`).join('')}</div>
+  ${c.disclaimer?`<p class="case-evidence-note">${esc(c.disclaimer)}</p>`:''}${options.hideMeta?'':metaHTML(c)}
+ </div></section>`;
 }
 function moreEvidenceHTML(c){
  const extra=c.additionalEvidence;
- return extra?`<details class="additional-evidence"><summary>${esc(extra.title)}</summary><div class="additional-evidence-body">${evidenceHTML({...extra,evidenceTitle:null},false)}</div></details>`:'';
+ return extra?`<details class="additional-evidence" open><summary>${esc(extra.title)}</summary><div class="additional-evidence-body">${caseEvidenceHTML({...extra,evidenceTitle:null})}</div></details>`:'';
 }
 function additionalWorkHTML(c){
  const extra=c.additionalWork;
- return extra?`<details class="additional-work" id="${esc(extra.id)}"><summary>${esc(extra.title)}<span>대출·보험 공통 실행 관리</span></summary>${caseHTML(extra,{scenario:true,id:extra.id+'-content'})}</details>`:'';
+ return extra?`<details class="additional-work" id="${esc(extra.id)}" open><summary>${esc(extra.title)}<span>대출·보험 공통 실행 관리</span></summary>${caseHTML(extra,{scenario:true,id:extra.id+'-content'})}</details>`:'';
 }
 function caseHTML(c,options={}){
  if(c.id==='case-22')return pairedCaseHTML(c,options);
- const detail=options.detail,scenario=options.scenario,tag=detail||scenario?'section':'article',heading=scenario?'h6':detail?'h5':'h4',sectionHeading=scenario?'p':detail?'h6':'h5';
+ const detail=options.detail,scenario=options.scenario,tag=detail||scenario?'section':'article';
+ const heading=scenario?'h6':detail?'h5':'h4', sectionHeading=scenario?'p':detail?'h6':'h5';
  const cls=scenario?'scenario-case':detail?'project-detail':'project';
  const aliases=(c.anchorAliases||[]).map(id=>`<span class="case-anchor" id="${esc(id)}"></span>`).join('');
- const meta=options.hideMeta?'':metaHTML(c);
- const body=c.parts?`<div class="project-overview"><div class="project-copy">${sectionCopyHTML(c,sectionHeading,meta)}</div></div><div class="grouped-examples">${c.parts.map(part=>caseHTML(part,{scenario:true,hideMeta:true})).join('')}</div>`:`<div class="project-body"><div class="project-copy">${sectionCopyHTML(c,sectionHeading,meta)}</div>${c.textOnly?'':evidenceHTML(c,false)}</div>`;
- return `<${tag} class="${cls} ${c.parts?'grouped-project':''} ${c.textOnly?'text-only':''}" id="${esc(options.id||c.id)}">${aliases}<header class="project-header">${contextHTML(options,c)}<${heading} class="case-title">${esc(c.title)}</${heading}></header>${body}${moreEvidenceHTML(c)}${additionalWorkHTML(c)}</${tag}>`;
+ const overview=c.sections[0]?.title==='프로젝트 개요'?c.sections[0]:null;
+ const sections=c.sections.filter(s=>s!==overview&&!isOutcome(s));
+ const results=c.sections.filter(isOutcome).map(s=>resultSectionHTML(s,c,sectionHeading)).join('');
+ const copy=sectionCopyHTML(sections,c,sectionHeading,options.hideMeta?'':metaHTML(c));
+ const evidence=c.textOnly||c.parts?'':caseEvidenceHTML(c);
+ const layout=c.layout==='comparison'?' case-layout--comparison':'';
+ return `<${tag} class="${cls} ${c.parts?'grouped-project':''}" id="${esc(options.id||c.id)}">${aliases}
+  <header class="project-header">${contextHTML(options,c)}<${heading} class="case-title">${esc(c.title)}</${heading}>
+  ${overview?`<div class="case-intro">${sectionText(overview,c)}</div>`:''}</header>
+  ${results}
+  <div class="case-layout${layout}">${copy}${evidence}</div>
+  ${c.parts?`<div class="grouped-examples">${c.parts.map(part=>caseHTML(part,{scenario:true,hideMeta:true})).join('')}</div>`:''}
+  ${moreEvidenceHTML(c)}${additionalWorkHTML(c)}
+ </${tag}>`;
 }
 const projectsByCompany={kakao:PORTFOLIO.kakaoProjects||[],toss:PORTFOLIO.tossProjects||[]};
 const directProjectLabels={
@@ -191,13 +252,7 @@ const coreProjects=Object.values(projectsByCompany).flat();
 function detailId(p,id){return id===p.id?`${id}-detail`:id;}
 function coreProjectHTML(p){
  const company=companies.find(c=>c.key===p.company);
- const availableMetrics=cases.filter(c=>p.detailIds.includes(c.id))
-  .flatMap(c=>c.sections)
-  .flatMap(section=>section.outcomePairs||[])
-  .flatMap(pair=>pair.metrics||[]);
- const summaryMetrics=(p.summaryMetricLabels||[]).map(label=>availableMetrics.find(metric=>metric.label===label)).filter(Boolean);
- const summary=summaryMetrics.length
-  ? `<div class="core-result-summary"><strong>주요 성과</strong>${caseMetricsHTML(summaryMetrics)}</div>`
+ const summary=p.id==='case-5'?''
   : `<p class="product-status"><strong>${esc(p.outcomes[0].value)}</strong><span>${esc(p.outcomes[0].label)}</span></p>`;
  const role=p.roleItems?.length
   ? `<div class="product-role"><b>담당 역할</b><ul class="product-role-list">${p.roleItems.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></div>`
@@ -212,7 +267,11 @@ function companyProjectsHTML(company){
 document.querySelector('#case-list').innerHTML=companies.map(c=>`<div class="company-group" data-group="${esc(c.key)}" id="company-${esc(c.key)}" tabindex="-1"><header class="company-heading"><div><div class="company-title"><h3>${esc(c.name)}</h3><span>${esc(c.role)}${c.rank?` (${esc(c.rank)})`:''}</span></div><p class="company-period">${esc(c.periodText)} (${esc(c.tenureText)})</p><p>${esc(c.intro)}</p></div></header>${companyProjectsHTML(c)}</div>`).join('');
 const productNav=document.querySelector('#product-links');
 let locationKey='';
-function updateScrollOffset(){document.documentElement.style.setProperty('--portfolio-scroll-offset',`${document.querySelector('.topbar').offsetHeight+document.querySelector('.project-nav').offsetHeight+20}px`);}
+function updateScrollOffset(){
+ const topbar=document.querySelector('.topbar');
+ const nav=document.querySelector('.project-nav');
+ document.documentElement.style.setProperty('--portfolio-scroll-offset',`${topbar.offsetHeight+nav.offsetHeight+20}px`);
+}
 function selectCompany(key,productId){
  filters.querySelectorAll('[data-company]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.company===key)));
  const groups=navigationProjects(key),nextKey=`${key}:${productId||''}`;
