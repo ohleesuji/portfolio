@@ -9,7 +9,7 @@ const PORTFOLIO = {
       "endDate": null,
       "start": 9,
       "end": 10,
-      "intro": "대화분석 에이전트와 개인화 메모리 출시. 대화 선택 경험, 긴 대화 처리 기준, AI 답변 검증 방식 설계",
+      "intro": "AI 대화분석 에이전트 기획 및 고도화. AI 개인화 메모리 서비스 기획 및 출시",
       "entryId": "case-9"
     },
     {
@@ -20,7 +20,7 @@ const PORTFOLIO = {
       "endDate": "2025-11-14",
       "start": 11,
       "end": 11,
-      "intro": "흩어진 대출 메뉴 9개를 개편해 대출 가능 금액과 담보 비율을 한눈에 보여주고, 만기와 담보 상태에 따라 연장·상환으로 연결",
+      "intro": "모니모 증권 대출 서비스 이관 및 UX 개선. 대출 가능 금액과 담보 비율을 한눈에 보여주고 상황에 맞춰 연장·상환으로 연결",
       "rank": "수석"
     },
     {
@@ -31,7 +31,7 @@ const PORTFOLIO = {
       "endDate": "2024-11-26",
       "start": 12,
       "end": 22,
-      "intro": "대출 서비스 매출 약 1년간 28배 성장. 대출·상담 신청 완료율 8배, 금융사 연동과 대출 모집인 견적 비교 특례 추진",
+      "intro": "대출 플랫폼 성장 전략 및 서비스 고도화. 1년간 매출 28배 성장, 서비스 진입 대비 대출·상담 신청 완료율 8배. 주택담보대출 중개 규제 특례 기획",
       "entryId": "toss-loans"
     },
     {
@@ -42,7 +42,7 @@ const PORTFOLIO = {
       "endDate": "2021-03-31",
       "start": 23,
       "end": 28,
-      "intro": "국내외 광고 플랫폼 연동, 광고 상품 출시와 매체 비용 절감",
+      "intro": "광고 플랫폼 수익성 및 운영 효율 개선. 국내외 광고 플랫폼 31곳 연동, 광고 상품 출시",
       "rank": "대리"
     },
     {
@@ -53,7 +53,7 @@ const PORTFOLIO = {
       "endDate": "2017-09-19",
       "start": 29,
       "end": 29,
-      "intro": "광고주 인터뷰로 시장 검증, SNS 광고 오픈마켓 출시와 투자 유치",
+      "intro": "인플루언서 마케팅 플랫폼 신규 사업 기획. 광고주 인터뷰로 시장을 검증하고 SNS 광고 거래 서비스 출시 및 투자 유치",
       "rank": "대표 (창업)"
     }
   ],
@@ -62,7 +62,7 @@ const PORTFOLIO = {
       "id": "case-5",
       "page": 5,
       "company": "kakao",
-      "title": "채팅방과 기간을 일일이 고르지 않아도 분석 시작",
+      "title": "AI 대화분석 에이전트 기획 및 고도화",
       "sections": [
         {
           "title": "문제 의식 및 목표",
@@ -189,7 +189,7 @@ const PORTFOLIO = {
       "id": "case-6",
       "page": 6,
       "company": "kakao",
-      "title": "같은 AI 모델로 더 많은 대화를 분석하도록 설계",
+      "title": "LLM 입력 최적화 및 장문 대화 분석 설계",
       "sections": [
         {
           "title": "문제 의식 및 목표",
@@ -268,7 +268,7 @@ const PORTFOLIO = {
       "id": "case-8",
       "page": 8,
       "company": "kakao",
-      "title": "실제 대화에서 근거를 찾아 정확히 답하도록 개선",
+      "title": "AI 답변 품질 평가 및 정확성 개선",
       "sections": [
         {
           "title": "문제 의식 및 목표",
@@ -341,7 +341,7 @@ const PORTFOLIO = {
       "id": "case-agent-quality",
       "company": "kakao",
       "position": "AI Product Manager",
-      "title": "잘못 저장하는 사례를 찾아 메모리의 저장·수정 방식 개선",
+      "title": "AI 메모리 저장·수정 정책 및 품질 개선",
       "sections": [
         {
           "title": "문제 의식 및 목표",
@@ -473,7 +473,7 @@ const PORTFOLIO = {
       "id": "case-9",
       "page": 9,
       "company": "kakao",
-      "title": "알려준 취향과 계획을 다음 답변에 활용하는 메모리 출시",
+      "title": "AI 개인화 메모리 서비스 기획 및 출시",
       "image": "assets/evidence-hd-09.png?v=20260922-results",
       "sections": [
         {
@@ -572,7 +572,7 @@ const PORTFOLIO = {
     {
       "id": "case-memory-verticals",
       "company": "kakao",
-      "title": "장소 추천에서 쇼핑으로 바꿔도 취향을 다시 설명하지 않도록 설계",
+      "title": "AI 에이전트 간 개인화 정보 연동 설계",
       "sections": [
         {
           "title": "문제 의식 및 목표",
@@ -621,7 +621,7 @@ const PORTFOLIO = {
       "id": "case-10",
       "page": 10,
       "company": "kakao",
-      "title": "대화 기반 공유 콘텐츠 7종 구현, 최고 공유율 25.52%",
+      "title": "AI 대화 기반 공유 콘텐츠 기획",
       "image": "assets/evidence-hd-10.png?v=20260922-results",
       "sections": [
         {
@@ -704,7 +704,7 @@ const PORTFOLIO = {
       "id": "case-11",
       "page": 11,
       "company": "samsung",
-      "title": "내 대출과 담보 상태를 먼저 보여주고 연장·상환으로 연결",
+      "title": "모니모 증권 대출 서비스 이관 및 UX 개선",
       "image": "assets/evidence-hd-11.png?v=20260922-results",
       "sections": [
         {
@@ -765,7 +765,7 @@ const PORTFOLIO = {
       "id": "case-12",
       "page": 12,
       "company": "toss",
-      "title": "보험 상담 신청 경로 개선으로 매출 121% 증가",
+      "title": "보험 상담 서비스 전환 및 매출 개선",
       "image": "assets/evidence-hd-12.png?v=20260922-results",
       "sections": [
         {
@@ -818,7 +818,7 @@ const PORTFOLIO = {
       "id": "case-13",
       "page": 13,
       "company": "toss",
-      "title": "내 보험을 먼저 보여줘 홈 이탈 사용자 수 22% 감소",
+      "title": "보험 홈 개인화 및 UX 개편",
       "image": "assets/evidence-hd-13.png?v=20260922-results",
       "sections": [
         {
@@ -893,7 +893,7 @@ const PORTFOLIO = {
       "id": "case-14",
       "page": 14,
       "company": "toss",
-      "title": "약 1년간 대출 서비스 매출 28배 성장",
+      "title": "대출 플랫폼 성장 전략 및 서비스 고도화",
       "image": "assets/evidence-hd-14.png?v=20260922-results",
       "sections": [
         {
@@ -915,7 +915,7 @@ const PORTFOLIO = {
         {
           "title": "결과/성과",
           "items": [
-            "약 1년간 대출 서비스 매출이 개선 전의 28배로 증가",
+            "1년간 대출 서비스 매출이 개선 전의 28배로 증가",
             "서비스 진입 사용자 대비 대출 또는 상담 신청을 마친 비율이 개선 전의 8배"
           ]
         }
@@ -1034,7 +1034,7 @@ const PORTFOLIO = {
         "title": "개선 전 대비 서비스 성과",
         "items": [
           "진입 대비 대출·상담 신청 완료율 8배",
-          "약 1년간 대출 서비스 매출 28배"
+          "1년간 대출 서비스 매출 28배"
         ]
       },
       "emphasis": [
@@ -1047,7 +1047,7 @@ const PORTFOLIO = {
       "id": "case-15",
       "page": 15,
       "company": "toss",
-      "title": "금융사 22곳 연결로 대출 선택지 확대, 신청 대비 실행률 6배",
+      "title": "금융사 제휴 확대 및 대출 전환 개선",
       "image": "assets/evidence-hd-15.png?v=20260922-results",
       "sections": [
         {
@@ -1117,7 +1117,7 @@ const PORTFOLIO = {
       "id": "case-17",
       "page": 17,
       "company": "toss",
-      "title": "기존 주택담보대출을 온라인에서 갈아타는 기능 출시",
+      "title": "주택담보대출 대환 서비스 기획 및 출시",
       "image": "assets/evidence-hd-17.png?v=20260922-results",
       "sections": [
         {
@@ -1177,7 +1177,7 @@ const PORTFOLIO = {
       "id": "case-18",
       "page": 18,
       "company": "toss",
-      "title": "모집인이 온라인으로 대출 조건을 제안하는 규제 특례 확보",
+      "title": "주택담보대출 중개 서비스 및 규제 특례 기획",
       "image": "assets/toss-recruiter-bidding.png",
       "sections": [
         {
@@ -1259,7 +1259,7 @@ const PORTFOLIO = {
       "id": "case-19",
       "page": 19,
       "company": "toss",
-      "title": "검색에서 찾지 못하던 주택도 대출을 알아보도록 상품 확대",
+      "title": "주택담보대출 상품 및 조회 범위 확대",
       "image": "assets/evidence-hd-19.png?v=20260922-results",
       "sections": [
         {
@@ -1432,7 +1432,7 @@ const PORTFOLIO = {
       "id": "case-21",
       "page": 21,
       "company": "toss",
-      "title": "제안받은 금리를 시중 금리와 비교, 신청 완료율 22% 증가",
+      "title": "대출 금리 비교 서비스 및 신청 전환 개선",
       "image": "assets/evidence-hd-21.png?v=20260922-results",
       "sections": [
         {
@@ -1603,7 +1603,7 @@ const PORTFOLIO = {
       "id": "case-23",
       "page": 23,
       "company": "nhn",
-      "title": "국내외 광고 플랫폼 31곳을 연결해 거래처 확대",
+      "title": "글로벌 광고 플랫폼 제휴 및 사업 확대",
       "image": "assets/claude-fig_nhn_adx.png",
       "sections": [
         {
@@ -1625,6 +1625,7 @@ const PORTFOLIO = {
         {
           "title": "결과/성과",
           "items": [
+            "국내외 광고 플랫폼 총 31곳 연동",
             "매체 측 플랫폼(SSP) 16곳 연동",
             "광고주 측 플랫폼(DSP) 15곳과 파트너십을 맺고 연동"
           ]
@@ -1664,7 +1665,7 @@ const PORTFOLIO = {
       "id": "case-24",
       "page": 24,
       "company": "nhn",
-      "title": "부정 광고 매체를 찾아 연간 비용 1.2억 원 절감",
+      "title": "광고 플랫폼 수익성 및 운영 효율 개선",
       "image": "assets/evidence-hd-24.png?v=20260922-results",
       "sections": [
         {
@@ -1738,7 +1739,7 @@ const PORTFOLIO = {
       "id": "case-25",
       "page": 25,
       "company": "nhn",
-      "title": "광고 성과와 예산을 한 화면에서 확인하는 운영 도구 구축",
+      "title": "광고 운영 관리 플랫폼 구축",
       "image": "assets/evidence-hd-25.png?v=20260922-results",
       "sections": [
         {
@@ -1797,7 +1798,7 @@ const PORTFOLIO = {
       "id": "case-26",
       "page": 26,
       "company": "nhn",
-      "title": "최근 검색에서 관심사를 파악해 관련 광고를 보여주는 상품 출시",
+      "title": "사용자 관심사 기반 타기팅 광고 상품 기획",
       "image": "assets/evidence-hd-26.png?v=20260922-results",
       "sections": [
         {
@@ -1851,7 +1852,7 @@ const PORTFOLIO = {
       "id": "case-27",
       "page": 27,
       "company": "nhn",
-      "title": "외부 광고 플랫폼에도 입찰을 열어 해당 매출 78% 증가",
+      "title": "광고 입찰 구조 개선 및 매출 성장",
       "image": "assets/evidence-hd-27.png?v=20260922-results",
       "sections": [
         {
@@ -1914,7 +1915,7 @@ const PORTFOLIO = {
       "id": "case-28",
       "page": 28,
       "company": "nhn",
-      "title": "광고 유입 후 고객이 어디서 멈추는지 분석",
+      "title": "광고 유입 및 사용자 전환 분석",
       "image": "assets/evidence-hd-28.png?v=20260922-results",
       "sections": [
         {
@@ -1962,7 +1963,7 @@ const PORTFOLIO = {
       "id": "case-29",
       "page": 29,
       "company": "socialup",
-      "title": "인플루언서 광고의 견적부터 결제까지 한곳에서, 초기 투자 2억 원",
+      "title": "인플루언서 마케팅 플랫폼 신규 사업 기획",
       "image": "assets/evidence-hd-29.png?v=20260922-results",
       "sections": [
         {
@@ -2050,7 +2051,7 @@ const PORTFOLIO = {
   "kakaoProjects": [
     {
       "id": "case-9",
-      "title": "개인화 메모리: 한 번 알려준 취향을 다음 답변에도 활용",
+      "title": "AI 개인화 메모리",
       "intro": "사용자가 알려준 취향과 계획을 다음 답변에 활용하고, 저장된 내용을 확인하거나 직접 변경할 수 있는 기능 기획·출시",
       "role": "저장 정책과 사용자 관리 기능 설계, 오류 분류와 프롬프트 개선·검증",
       "outcomes": [
@@ -2076,7 +2077,7 @@ const PORTFOLIO = {
     },
     {
       "id": "case-5",
-      "title": "대화분석 에이전트: 어느 채팅방인지 몰라도 필요한 대화 찾기",
+      "title": "AI 대화분석 에이전트",
       "intro": "“지난주 친구들과 어떤 이야기를 했어?”라고 물으면 관련 기간과 채팅방의 대화를 찾아 답하는 에이전트 기획·출시",
       "role": "대화 선택과 동의부터 분석 시작까지 이용 흐름, 최근 조회 기간과 최대 업로드 기준, 긴 대화 처리와 답변 평가를 설계",
       "outcomes": [
@@ -2113,7 +2114,7 @@ const PORTFOLIO = {
       "role": "대출 제품 전략·개발 우선순위·핵심 지표 관리, 신청 과정 개선과 금융사 제휴·연동·제도 대응 총괄",
       "outcomes": [
         {
-          "value": "약 1년간 매출 28배",
+          "value": "1년간 매출 28배",
           "label": "대출 서비스 매출의 개선 전 대비 변화. 서비스 진입 대비 대출·상담 신청 완료율은 개선 전의 8배"
         }
       ],
