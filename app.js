@@ -126,16 +126,24 @@ function mediaGroups(pictures){
  }
  return groups;
 }
+function imagePreviews(pictures){
+ return pictures.flatMap(p=>p.views?.length
+  ? p.views.map(view=>({...p,...view,views:undefined,label:view.heading}))
+  : [p]);
+}
 function mediaHTML(p,c){
  const type=p.mediaType||'document';
  const dimensions=p.width&&p.height?`width="${p.width}" height="${p.height}"`:'';
- const nativeWidth=p.width&&!/\.svg(?:\?|$)/i.test(p.src)?`${p.width}px`:'100%';
- return `<div class="case-media" data-media-type="${esc(type)}" style="--media-native-width:${nativeWidth}">
+ const nativeWidth=p.viewport?`${p.viewport[2]}px`:p.width&&!/\.svg(?:\?|$)/i.test(p.src)?`${p.width}px`:'100%';
+ const previewWidth=p.previewWidth?`;--evidence-width:${p.previewWidth}px`:'';
+ const crop=p.viewport;
+ const frameStyle=crop?` style="--crop-aspect:${crop[2]}/${crop[3]};--crop-image-width:${100*p.width/crop[2]}%;--crop-left:${-100*crop[0]/crop[2]}%;--crop-top:${-100*crop[1]/crop[3]}%"`:'';
+ return `<div class="case-media" data-media-type="${esc(type)}" style="--media-native-width:${nativeWidth}${previewWidth}">
   ${p.heading?`<p class="case-media-heading">${esc(p.heading)}</p>`:''}
   ${p.prompt?`<p class="case-media-prompt">${esc(p.prompt)}</p>`:''}
   ${p.ctr?`<p class="response-stats"><span>클릭률 <b>${esc(p.ctr)}</b></span><span>${esc(c.shareLabel||'추정 공유율')} <b>${esc(p.share)}</b></span></p>`:''}
   <button type="button" class="case-image-button" data-image="${esc(p.src)}" data-title="${esc(p.label)}" aria-label="${esc(p.label)} 자료 확대">
-   <span class="case-image-frame" data-state="loading">
+   <span class="case-image-frame${crop?' case-image-frame--crop':''}" data-state="loading"${frameStyle}>
     <img src="${esc(p.src)}" alt="${esc(p.label)}" ${dimensions} loading="lazy" decoding="async">
     <span class="case-image-status" aria-hidden="true">자료 불러오는 중</span>
    </span>
@@ -146,7 +154,7 @@ function mediaHTML(p,c){
 }
 function imageGalleryHTML(pictures,c){
  if(!pictures.length)return '';
- return `<div class="case-gallery">${mediaGroups(pictures).map(group=>{
+ return `<div class="case-gallery">${mediaGroups(imagePreviews(pictures)).map(group=>{
   const layout=group.pictures.length===1?'single':group.layout;
   return `<div class="case-gallery-group" data-gallery-layout="${esc(layout)}">
    ${group.title?`<p class="case-gallery-title">${esc(group.title)}</p>`:''}
@@ -293,6 +301,16 @@ function syncMediaStatus(img){
 portfolioCases.addEventListener('load',e=>syncMediaStatus(e.target),true);
 portfolioCases.addEventListener('error',e=>syncMediaStatus(e.target),true);
 portfolioCases.querySelectorAll('.case-image-frame img').forEach(syncMediaStatus);
+if('IntersectionObserver' in window){
+ const nearbyMedia=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   entry.target.loading='eager';
+   nearbyMedia.unobserve(entry.target);
+  }
+ },{rootMargin:'420px 0px'});
+ portfolioCases.querySelectorAll('.case-gallery-group .case-media:first-child img').forEach(img=>nearbyMedia.observe(img));
+}
 function loadLeadingEvidence(target){
  const images=target.querySelectorAll('.case-image-frame img');
  Array.from(images).slice(0,3).forEach((img,index)=>{

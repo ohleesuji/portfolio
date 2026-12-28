@@ -876,7 +876,7 @@ const PORTFOLIO = {
         {
           "src": "assets/sep23-viral_age.png",
           "label": "실제 카나나 응답: 내 톡 나이 봐줘",
-          "caption": "",
+          "caption": "대화에서 찾은 말투 특징과 판단 근거 제시",
           "wide": false,
           "width": 521,
           "height": 1291,
@@ -891,7 +891,7 @@ const PORTFOLIO = {
         {
           "src": "assets/sep23-viral_tbti.png",
           "label": "실제 카나나 응답: 톡 대화로 내 성향 분석해줘",
-          "caption": "",
+          "caption": "대화 습관과 행동 패턴으로 응답 유형 도출",
           "wide": false,
           "width": 557,
           "height": 1291,
@@ -906,7 +906,7 @@ const PORTFOLIO = {
         {
           "src": "assets/sep23-viral_award.png",
           "label": "실제 카나나 응답: 톡방 시상식 해줘",
-          "caption": "",
+          "caption": "채팅방 대화를 근거로 부문별 수상자와 선정 이유 제시",
           "wide": false,
           "width": 435,
           "height": 1291,
@@ -1155,7 +1155,7 @@ const PORTFOLIO = {
         {
           "src": "assets/claude-image2.png",
           "label": "개편 전 화면의 영역별 클릭률",
-          "caption": "기존 보험 홈의 영역별 클릭률. 광고보다 내 보험 영역에서 이용 수요 확인",
+          "caption": "광고와 가입 정보를 함께 표시하던 상단 화면. 전체 화면과 영역별 클릭률은 확대에서 확인",
           "wide": false,
           "width": 811,
           "height": 1085,
@@ -1163,12 +1163,18 @@ const PORTFOLIO = {
           "galleryGroup": "g0",
           "groupTitle": "보험 홈의 정보 순서 변경",
           "groupLayout": "comparison",
-          "heading": "개선 전"
+          "heading": "개선 전 · 보험 홈",
+          "viewport": [
+            12,
+            2,
+            484,
+            770
+          ]
         },
         {
           "src": "assets/claude-image4.png",
           "label": "개편 후 내 보험을 먼저 보여주는 화면",
-          "caption": "가입 내역을 먼저 표시하고, 보험 찾기와 혜택·상담으로 이어지는 개편 화면",
+          "caption": "가입 내역 우선 표시와 보험 찾기 탭 분리",
           "wide": true,
           "width": 2189,
           "height": 1713,
@@ -1176,7 +1182,29 @@ const PORTFOLIO = {
           "galleryGroup": "g0",
           "groupTitle": "보험 홈의 정보 순서 변경",
           "groupLayout": "comparison",
-          "heading": "개선 후"
+          "heading": "개선 후",
+          "views": [
+            {
+              "viewport": [
+                13,
+                12,
+                1060,
+                1688
+              ],
+              "heading": "개선 후 · 내 보험",
+              "caption": "가입 보험과 보험료를 먼저 보여주는 화면"
+            },
+            {
+              "viewport": [
+                1121,
+                12,
+                1059,
+                1688
+              ],
+              "heading": "개선 후 · 보험 찾기",
+              "caption": "보험 찾기 목록과 탐색 경로"
+            }
+          ]
         },
         {
           "src": "assets/claude-image3.png",
@@ -1188,7 +1216,8 @@ const PORTFOLIO = {
           "mediaType": "analysis",
           "galleryGroup": "g2",
           "groupTitle": "개편 방향을 정한 근거",
-          "groupLayout": "single"
+          "groupLayout": "single",
+          "previewWidth": 530
         }
       ],
       "galleryColumns": 2,
@@ -1326,26 +1355,30 @@ const PORTFOLIO = {
           {
             "src": "assets/restored-toss-priority.png",
             "label": "개발 과제의 우선순위와 담당 배정",
-            "caption": "개발 과제의 우선순위·일정·담당 배정",
+            "caption": "개발 과제 우선순위와 담당자 배정",
             "wide": true,
             "width": 886,
             "height": 877,
             "mediaType": "document",
             "galleryGroup": "g0",
             "groupTitle": "우선순위 결정과 진행 관리",
-            "groupLayout": "collection"
+            "groupLayout": "single",
+            "previewWidth": 740,
+            "heading": "개발 우선순위"
           },
           {
             "src": "assets/restored-toss-progress.png",
             "label": "프로젝트 진행 상황 공유",
-            "caption": "진행·검토·완료 상태와 지연 요인 공유",
+            "caption": "담당 과제의 상태와 진행 상황 공유",
             "wide": true,
             "width": 1309,
             "height": 568,
             "mediaType": "document",
             "galleryGroup": "g0",
             "groupTitle": "우선순위 결정과 진행 관리",
-            "groupLayout": "collection"
+            "groupLayout": "single",
+            "previewWidth": 850,
+            "heading": "프로젝트 진행 현황"
           }
         ],
         "galleryColumns": 1,
@@ -1463,26 +1496,30 @@ const PORTFOLIO = {
         {
           "src": "assets/claude-s10_orig0.png",
           "label": "금융사 연동 정책·개발 일정 협의 자료",
-          "caption": "연동 정책과 개발 일정의 금융사 협의 자료",
+          "caption": "금융사와 개발 일정 및 연동 정책을 조율한 협의 자료",
           "wide": false,
           "width": 1747,
           "height": 837,
           "mediaType": "document",
           "galleryGroup": "g1",
           "groupTitle": "실제 연동 정책과 관리 자료",
-          "groupLayout": "collection"
+          "groupLayout": "single",
+          "previewWidth": 840,
+          "heading": "정책·일정 협의"
         },
         {
           "src": "assets/claude-s10_orig1.jpg",
           "label": "금융사별 API 항목 정의 자료",
-          "caption": "금융사별 API 요청·응답 항목 정의 자료",
+          "caption": "금융사별 API 요청·응답 항목 정의와 연동 검토 자료",
           "wide": false,
           "width": 789,
           "height": 671,
           "mediaType": "document",
           "galleryGroup": "g1",
           "groupTitle": "실제 연동 정책과 관리 자료",
-          "groupLayout": "collection"
+          "groupLayout": "single",
+          "previewWidth": 760,
+          "heading": "API 항목 정의"
         }
       ],
       "galleryColumns": 2,
@@ -2039,11 +2076,12 @@ const PORTFOLIO = {
             {
               "src": "assets/sep23-image21.png",
               "label": "대출 목적 안내 개선 전·후",
-              "caption": "대출 목적 안내 개선 전·후",
+              "caption": "대출 목적 선택 화면 두 개의 변경 전후. 갈아타기와 생활 안정 자금 선택 안내 비교",
               "wide": false,
               "width": 1606,
               "height": 1416,
-              "mediaType": "analysis"
+              "mediaType": "analysis",
+              "previewWidth": 720
             },
             {
               "src": "assets/financial-term-image19.png",
@@ -2052,7 +2090,8 @@ const PORTFOLIO = {
               "wide": false,
               "width": 1080,
               "height": 2116,
-              "mediaType": "screen"
+              "mediaType": "screen",
+              "previewWidth": 300
             },
             {
               "src": "assets/financial-term-image20.png",
@@ -2061,7 +2100,8 @@ const PORTFOLIO = {
               "wide": false,
               "width": 1080,
               "height": 2116,
-              "mediaType": "screen"
+              "mediaType": "screen",
+              "previewWidth": 300
             }
           ],
           "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
@@ -2299,28 +2339,30 @@ const PORTFOLIO = {
         {
           "src": "assets/final-ppt-24-fig_nhn_admin.png",
           "label": "엑셀 수기 관리에서 통합 모니터링 화면으로 전환",
-          "caption": "광고 운영과 예산 모니터링 흐름",
+          "caption": "수기 관리에서 통합 모니터링으로 전환한 운영 구조",
           "width": 2257,
           "height": 800,
           "wide": true,
           "mediaType": "diagram",
           "galleryGroup": "g0",
           "groupTitle": "모니터링 구조와 운영 화면",
-          "groupLayout": "collection",
-          "heading": "운영 구조"
+          "groupLayout": "single",
+          "heading": "운영 구조",
+          "previewWidth": 875
         },
         {
           "src": "assets/final-ppt-24-nhn_admin.jpg",
           "label": "운영 어드민 설계 자료",
-          "caption": "",
+          "caption": "캠페인 지표와 예산 소진을 확인하는 어드민 설계 자료",
           "width": 933,
           "height": 703,
           "wide": false,
-          "heading": "실제 업무 자료",
+          "heading": "실제 운영 자료",
           "mediaType": "document",
           "galleryGroup": "g0",
           "groupTitle": "모니터링 구조와 운영 화면",
-          "groupLayout": "collection"
+          "groupLayout": "single",
+          "previewWidth": 820
         }
       ],
       "galleryColumns": 1,
@@ -2376,7 +2418,8 @@ const PORTFOLIO = {
           "height": 1020,
           "label": "한 사용자의 검색 기록으로 관심사 키워드 1개를 선정하는 과정",
           "wide": true,
-          "mediaType": "diagram"
+          "mediaType": "diagram",
+          "previewWidth": 820
         }
       ],
       "galleryColumns": 1,
@@ -2387,8 +2430,7 @@ const PORTFOLIO = {
         "30일",
         "7일",
         "1개"
-      ],
-      "layout": "comparison"
+      ]
     },
     {
       "id": "case-27",
@@ -2449,28 +2491,30 @@ const PORTFOLIO = {
         {
           "src": "assets/final-ppt-26-fig_nhn_dsp.png",
           "label": "외부 DSP까지 참여하는 2차 입찰 구조로 전환",
-          "caption": "외부 DSP 참여 전후 입찰 구조",
+          "caption": "외부 DSP가 참여하는 2차 입찰 구조",
           "width": 2257,
           "height": 900,
           "wide": true,
           "mediaType": "diagram",
           "galleryGroup": "g0",
           "groupTitle": "입찰 구조와 실제 요청·응답 흐름",
-          "groupLayout": "collection",
-          "heading": "2차 입찰 구조"
+          "groupLayout": "single",
+          "heading": "입찰 구조",
+          "previewWidth": 875
         },
         {
           "src": "assets/final-ppt-26-exchange_flow.jpeg",
           "label": "입찰 요청과 응답 흐름 설계 자료",
-          "caption": "",
+          "caption": "거래 플랫폼 사이의 입찰 요청·응답 설계 자료",
           "width": 1014,
           "height": 510,
           "wide": false,
-          "heading": "실제 업무 자료",
+          "heading": "요청·응답 설계",
           "mediaType": "document",
           "galleryGroup": "g0",
           "groupTitle": "입찰 구조와 실제 요청·응답 흐름",
-          "groupLayout": "collection"
+          "groupLayout": "single",
+          "previewWidth": 760
         }
       ],
       "galleryColumns": 1,
@@ -2603,63 +2647,73 @@ const PORTFOLIO = {
       "originals": [
         {
           "src": "assets/sep23-image33.png",
-          "label": "광고 오픈마켓 메인 화면",
+          "label": "메인",
           "caption": "광고 오픈마켓 메인 화면",
           "wide": false,
           "width": 1419,
           "height": 793,
           "mediaType": "desktop",
-          "galleryGroup": "g0",
-          "groupTitle": "광고 오픈마켓 메인",
-          "groupLayout": "single"
+          "galleryGroup": "overview",
+          "groupTitle": "광고 오픈마켓",
+          "groupLayout": "single",
+          "previewWidth": 730,
+          "heading": "메인"
         },
         {
           "src": "assets/sep23-image35.png",
-          "label": "광고 거래 화면",
-          "caption": "광고 거래 화면",
+          "label": "광고 상품 탐색",
+          "caption": "광고 상품을 카테고리와 가격 기준으로 탐색하는 화면",
           "wide": false,
           "width": 3180,
           "height": 2051,
           "mediaType": "desktop",
-          "galleryGroup": "g1",
-          "groupTitle": "거래와 캠페인 관리",
-          "groupLayout": "collection"
-        },
-        {
-          "src": "assets/sep23-image37.png",
-          "label": "캠페인 관리 화면",
-          "caption": "캠페인 관리 화면",
-          "wide": false,
-          "width": 1056,
-          "height": 1553,
-          "mediaType": "desktop",
-          "galleryGroup": "g1",
-          "groupTitle": "거래와 캠페인 관리",
-          "groupLayout": "collection"
-        },
-        {
-          "src": "assets/sep23-image39.png",
-          "label": "성과 리포트 화면",
-          "caption": "성과 리포트 화면",
-          "wide": false,
-          "width": 1314,
-          "height": 1292,
-          "mediaType": "report",
-          "galleryGroup": "g3",
-          "groupTitle": "성과 확인과 운영",
-          "groupLayout": "collection"
+          "galleryGroup": "transaction",
+          "groupTitle": "광고 탐색과 구매",
+          "groupLayout": "single",
+          "previewWidth": 870,
+          "heading": "광고 상품 탐색"
         },
         {
           "src": "assets/sep23-image40.png",
-          "label": "광고 운영 화면",
-          "caption": "광고 운영 화면",
+          "label": "상품 상세와 구매",
+          "caption": "판매자 상세 정보와 광고 견적·구매 옵션",
           "wide": false,
           "width": 1300,
           "height": 1433,
           "mediaType": "desktop",
-          "galleryGroup": "g3",
-          "groupTitle": "성과 확인과 운영",
-          "groupLayout": "collection"
+          "galleryGroup": "transaction",
+          "groupTitle": "광고 탐색과 구매",
+          "groupLayout": "single",
+          "previewWidth": 780,
+          "heading": "상품 상세와 구매"
+        },
+        {
+          "src": "assets/sep23-image39.png",
+          "label": "주문·작업 관리",
+          "caption": "주문과 작업 상태를 확인하고 거래를 관리하는 화면",
+          "wide": false,
+          "width": 1314,
+          "height": 1292,
+          "mediaType": "report",
+          "galleryGroup": "operation",
+          "groupTitle": "주문과 정산 운영",
+          "groupLayout": "single",
+          "previewWidth": 780,
+          "heading": "주문·작업 관리"
+        },
+        {
+          "src": "assets/sep23-image37.png",
+          "label": "정산·수익 관리",
+          "caption": "정산·수익 현황, 출금 신청 및 출금 내역 확인 화면",
+          "wide": false,
+          "width": 1056,
+          "height": 1553,
+          "mediaType": "desktop",
+          "galleryGroup": "operation",
+          "groupTitle": "주문과 정산 운영",
+          "groupLayout": "single",
+          "previewWidth": 690,
+          "heading": "정산·수익 관리"
         }
       ],
       "galleryColumns": 2,

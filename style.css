@@ -644,7 +644,7 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 .case-gallery-row--collection { max-width: 740px; }
 .case-media {
  --media-max: 660px;
- width: min(100%, var(--media-native-width), var(--media-max));
+ width: min(100%, var(--media-native-width), var(--evidence-width, var(--media-max)));
  min-width: 0;
  justify-self: center;
 }
@@ -832,3 +832,29 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 
 #case-13 .case-media[data-media-type="analysis"] { --media-max: 530px; }
 #case-23 .case-media[data-media-type="document"] { --media-max: 500px; }
+
+/* Scale the visible app pane, keeping the original file for every zoom. */
+.case-image-frame--crop { aspect-ratio: var(--crop-aspect); }
+.case-image-frame--crop img {
+ position: absolute;
+ width: var(--crop-image-width);
+ max-width: none;
+ left: var(--crop-left);
+ top: var(--crop-top);
+}
+#case-13 .case-gallery-row--comparison,
+#case-10 .case-gallery-row--comparison { max-width: 858px; }
+#case-10 .case-gallery-row--comparison .case-image-frame { height: clamp(310px, 46vw, 410px); }
+#case-10 .case-gallery-row--comparison .case-media-prompt { min-height: 2.3em; }
+#case-10 .case-gallery-row--comparison .response-stats { min-height: 3em; }
+#case-22 .case-paired-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#case-22 .case-paired-item:first-child { grid-column: 1/-1; }
+#case-22 .case-paired-item:first-child .case-evidence { margin-inline: auto; }
+.case-gallery-title { max-width: none; margin: 0 0 8px; }
+.case-gallery-group:has(> .case-gallery-row--single):has(> .case-gallery-title) { width: min(100%, 890px); margin-inline: auto; }
+@media (max-width: 580px) {
+ #case-10 .case-gallery-row--comparison .case-media-prompt,
+ #case-10 .case-gallery-row--comparison .response-stats { min-height: 0; }
+ #case-22 .case-paired-grid { grid-template-columns: minmax(0,1fr); }
+}
+.case-gallery-group:has(> .case-gallery-row--single):has(> .case-gallery-title) .case-media { justify-self: start; }
