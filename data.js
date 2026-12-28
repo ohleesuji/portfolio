@@ -732,7 +732,8 @@ const PORTFOLIO = {
           "width": 1200,
           "height": 1160,
           "wide": true,
-          "mediaType": "diagram"
+          "mediaType": "diagram",
+          "previewWidth": 500
         }
       ],
       "galleryColumns": 3,
@@ -804,7 +805,8 @@ const PORTFOLIO = {
           "wide": true,
           "width": 1200,
           "height": 1060,
-          "mediaType": "diagram"
+          "mediaType": "diagram",
+          "previewWidth": 535
         }
       ],
       "galleryColumns": 1,
@@ -992,7 +994,8 @@ const PORTFOLIO = {
           "galleryGroup": "comparison",
           "groupTitle": "",
           "groupLayout": "comparison",
-          "heading": "개선 전"
+          "heading": "개선 전",
+          "previewWidth": 245
         },
         {
           "src": "assets/sep23-integrated-9-image14.png",
@@ -1005,7 +1008,8 @@ const PORTFOLIO = {
           "galleryGroup": "comparison",
           "groupTitle": "",
           "groupLayout": "comparison",
-          "heading": "개선 후"
+          "heading": "개선 후",
+          "previewWidth": 245
         }
       ],
       "galleryColumns": 2,
@@ -1363,7 +1367,7 @@ const PORTFOLIO = {
             "galleryGroup": "g0",
             "groupTitle": "우선순위 결정과 진행 관리",
             "groupLayout": "single",
-            "previewWidth": 740,
+            "previewWidth": 520,
             "heading": "개발 우선순위"
           },
           {
@@ -1377,7 +1381,7 @@ const PORTFOLIO = {
             "galleryGroup": "g0",
             "groupTitle": "우선순위 결정과 진행 관리",
             "groupLayout": "single",
-            "previewWidth": 850,
+            "previewWidth": 700,
             "heading": "프로젝트 진행 현황"
           }
         ],
@@ -1504,7 +1508,7 @@ const PORTFOLIO = {
           "galleryGroup": "g1",
           "groupTitle": "실제 연동 정책과 관리 자료",
           "groupLayout": "single",
-          "previewWidth": 840,
+          "previewWidth": 740,
           "heading": "정책·일정 협의"
         },
         {
@@ -1518,7 +1522,7 @@ const PORTFOLIO = {
           "galleryGroup": "g1",
           "groupTitle": "실제 연동 정책과 관리 자료",
           "groupLayout": "single",
-          "previewWidth": 760,
+          "previewWidth": 630,
           "heading": "API 항목 정의"
         }
       ],
@@ -1583,7 +1587,8 @@ const PORTFOLIO = {
           "galleryGroup": "g0",
           "groupTitle": "조회 시작부터 비교 결과까지",
           "groupLayout": "comparison",
-          "heading": "대환 신청 시작"
+          "heading": "대환 신청 시작",
+          "previewWidth": 260
         },
         {
           "src": "assets/sep23-image12.png",
@@ -1596,7 +1601,8 @@ const PORTFOLIO = {
           "galleryGroup": "g0",
           "groupTitle": "조회 시작부터 비교 결과까지",
           "groupLayout": "comparison",
-          "heading": "심사 결과"
+          "heading": "심사 결과",
+          "previewWidth": 260
         }
       ],
       "galleryColumns": 2,
@@ -1823,7 +1829,8 @@ const PORTFOLIO = {
               "wide": true,
               "width": 1889,
               "height": 1914,
-              "mediaType": "analysis"
+              "mediaType": "analysis",
+              "previewWidth": 520
             }
           ],
           "galleryColumns": 1,
@@ -1890,7 +1897,8 @@ const PORTFOLIO = {
               "wide": true,
               "width": 782,
               "height": 1601,
-              "mediaType": "screen"
+              "mediaType": "screen",
+              "previewWidth": 255
             }
           ],
           "galleryColumns": 1,
@@ -2023,7 +2031,8 @@ const PORTFOLIO = {
               "wide": true,
               "width": 1734,
               "height": 1648,
-              "mediaType": "analysis"
+              "mediaType": "analysis",
+              "previewWidth": 535
             }
           ],
           "galleryColumns": 1,
@@ -2081,7 +2090,7 @@ const PORTFOLIO = {
               "width": 1606,
               "height": 1416,
               "mediaType": "analysis",
-              "previewWidth": 720
+              "previewWidth": 610
             },
             {
               "src": "assets/financial-term-image19.png",
@@ -2091,7 +2100,7 @@ const PORTFOLIO = {
               "width": 1080,
               "height": 2116,
               "mediaType": "screen",
-              "previewWidth": 300
+              "previewWidth": 250
             },
             {
               "src": "assets/financial-term-image20.png",
@@ -2101,7 +2110,7 @@ const PORTFOLIO = {
               "width": 1080,
               "height": 2116,
               "mediaType": "screen",
-              "previewWidth": 300
+              "previewWidth": 250
             }
           ],
           "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
@@ -2348,7 +2357,7 @@ const PORTFOLIO = {
           "groupTitle": "모니터링 구조와 운영 화면",
           "groupLayout": "single",
           "heading": "운영 구조",
-          "previewWidth": 875
+          "previewWidth": 720
         },
         {
           "src": "assets/final-ppt-24-nhn_admin.jpg",
@@ -2362,7 +2371,7 @@ const PORTFOLIO = {
           "galleryGroup": "g0",
           "groupTitle": "모니터링 구조와 운영 화면",
           "groupLayout": "single",
-          "previewWidth": 820
+          "previewWidth": 680
         }
       ],
       "galleryColumns": 1,
@@ -2419,7 +2428,7 @@ const PORTFOLIO = {
           "label": "한 사용자의 검색 기록으로 관심사 키워드 1개를 선정하는 과정",
           "wide": true,
           "mediaType": "diagram",
-          "previewWidth": 820
+          "previewWidth": 480
         }
       ],
       "galleryColumns": 1,
@@ -2430,7 +2439,8 @@ const PORTFOLIO = {
         "30일",
         "7일",
         "1개"
-      ]
+      ],
+      "layout": "comparison"
     },
     {
       "id": "case-27",
@@ -2500,7 +2510,7 @@ const PORTFOLIO = {
           "groupTitle": "입찰 구조와 실제 요청·응답 흐름",
           "groupLayout": "single",
           "heading": "입찰 구조",
-          "previewWidth": 875
+          "previewWidth": 740
         },
         {
           "src": "assets/final-ppt-26-exchange_flow.jpeg",
@@ -2514,7 +2524,7 @@ const PORTFOLIO = {
           "galleryGroup": "g0",
           "groupTitle": "입찰 구조와 실제 요청·응답 흐름",
           "groupLayout": "single",
-          "previewWidth": 760
+          "previewWidth": 675
         }
       ],
       "galleryColumns": 1,
@@ -2656,7 +2666,7 @@ const PORTFOLIO = {
           "galleryGroup": "overview",
           "groupTitle": "광고 오픈마켓",
           "groupLayout": "single",
-          "previewWidth": 730,
+          "previewWidth": 650,
           "heading": "메인"
         },
         {
@@ -2670,7 +2680,7 @@ const PORTFOLIO = {
           "galleryGroup": "transaction",
           "groupTitle": "광고 탐색과 구매",
           "groupLayout": "single",
-          "previewWidth": 870,
+          "previewWidth": 640,
           "heading": "광고 상품 탐색"
         },
         {
@@ -2684,7 +2694,7 @@ const PORTFOLIO = {
           "galleryGroup": "transaction",
           "groupTitle": "광고 탐색과 구매",
           "groupLayout": "single",
-          "previewWidth": 780,
+          "previewWidth": 465,
           "heading": "상품 상세와 구매"
         },
         {
@@ -2697,8 +2707,8 @@ const PORTFOLIO = {
           "mediaType": "report",
           "galleryGroup": "operation",
           "groupTitle": "주문과 정산 운영",
-          "groupLayout": "single",
-          "previewWidth": 780,
+          "groupLayout": "collection",
+          "previewWidth": 360,
           "heading": "주문·작업 관리"
         },
         {
@@ -2711,8 +2721,8 @@ const PORTFOLIO = {
           "mediaType": "desktop",
           "galleryGroup": "operation",
           "groupTitle": "주문과 정산 운영",
-          "groupLayout": "single",
-          "previewWidth": 690,
+          "groupLayout": "collection",
+          "previewWidth": 360,
           "heading": "정산·수익 관리"
         }
       ],

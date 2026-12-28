@@ -858,3 +858,13 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  #case-22 .case-paired-grid { grid-template-columns: minmax(0,1fr); }
 }
 .case-gallery-group:has(> .case-gallery-row--single):has(> .case-gallery-title) .case-media { justify-self: start; }
+
+/* Match the two columns to the scale of the related service screens. */
+#case-11 .case-gallery-row--comparison { max-width: 506px; }
+#case-17 .case-gallery-row--comparison { max-width: 536px; }
+
+@media (min-width: 980px) {
+ #case-list #case-26 .case-layout--comparison {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+ }
+}
