@@ -210,7 +210,7 @@ function resultSectionHTML(section,c,heading){
  const detailNotes=section.notes||[];
  const related=section.relatedLink;
  return `<section class="case-results">
-  <${heading} class="detail-label-heading">${esc(section.title)}</${heading}>
+  <${heading} class="detail-label-heading">핵심 성과</${heading}>
   ${caseMetricsHTML(metrics)}
   ${sectionText(section,c,true)}
   ${section.observation?`<p class="case-measurement-note">${esc(section.observation)}</p>`:''}
@@ -253,14 +253,18 @@ function caseHTML(c,options={}){
  const sections=c.sections.filter(s=>s!==overview&&!isOutcome(s));
  const results=c.sections.filter(isOutcome).map(s=>resultSectionHTML(s,c,sectionHeading)).join('');
  const copy=sectionCopyHTML(sections,c,sectionHeading,options.hideMeta?'':metaHTML(c));
- const evidence=c.textOnly||c.parts?'':caseEvidenceHTML(c);
- const layout=c.layout==='comparison'?' case-layout--comparison':'';
+ const canShowEvidence=!c.textOnly&&!c.parts;
+ const pictures=c.originals||[];
+ const splitEvidence=c.leadEvidenceCount>0;
+ const evidence=canShowEvidence?caseEvidenceHTML(splitEvidence?{...c,originals:pictures.slice(0,c.leadEvidenceCount),evidenceNote:null,disclaimer:null,supportingDetails:null}:c):'';
+ const extraEvidence=splitEvidence?caseEvidenceHTML({originals:pictures.slice(c.leadEvidenceCount),evidenceNote:c.evidenceNote,supportingDetails:c.supportingDetails,disclaimer:c.disclaimer}):'';
+ const layout=canShowEvidence&&(pictures.length||c.layout==='comparison')?' case-layout--comparison':'';
  return `<${tag} class="${cls} ${c.parts?'grouped-project':''}" id="${esc(options.id||c.id)}">${aliases}
   <header class="project-header">${contextHTML(options,c)}<${heading} class="case-title">${esc(c.title)}</${heading}>
   ${overview?`<div class="case-intro">${sectionText(overview,c)}</div>`:''}</header>
-  ${c.resultAfterEvidence?'':results}
+  ${results}
   <div class="case-layout${layout}">${copy}${evidence}</div>
-  ${c.resultAfterEvidence?results:''}
+  ${extraEvidence?`<div class="case-evidence-row">${extraEvidence}</div>`:''}
   ${c.parts?`<div class="grouped-examples">${c.parts.map(part=>caseHTML(part,{scenario:true,hideMeta:true})).join('')}</div>`:''}
   ${moreEvidenceHTML(c)}${additionalWorkHTML(c)}
  </${tag}>`;
@@ -286,7 +290,7 @@ function coreProjectHTML(p){
  const role=p.roleItems?.length
   ? `<div class="product-role"><b>담당 역할</b><ul class="product-role-list">${p.roleItems.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></div>`
   : `<p class="product-role"><b>담당 역할</b>${esc(p.role)}</p>`;
- return `<article class="project core-project" id="${esc(p.id)}" data-product-company="${esc(p.company)}"><header class="project-header core-header"><p class="eyebrow">${esc(company.name)}: ${esc(p.position)}</p><h4 class="product-title">${esc(p.title)}</h4><p class="core-intro">${esc(p.intro)}</p>${p.roleItems?.length?role+summary:summary+role}<nav class="case-index" aria-label="${esc(p.title)} 하위 사례">${p.detailIds.map((id,i)=>`<a href="#${esc(detailId(p,id))}">${esc(p.labels[i])}</a>`).join('')}</nav></header><div class="core-details">${p.detailIds.map((id,i)=>caseHTML(cases.find(c=>c.id===id),{detail:true,label:p.labels[i],product:p,id:detailId(p,id)})).join('')}</div></article>`;
+ return `<article class="project core-project" id="${esc(p.id)}" data-product-company="${esc(p.company)}"><header class="project-header core-header"><p class="eyebrow">${esc(company.name)}: ${esc(p.position)}</p><h4 class="product-title">${esc(p.title)}</h4><p class="core-intro">${esc(p.intro)}</p>${summary}${role}<nav class="case-index" aria-label="${esc(p.title)} 하위 사례">${p.detailIds.map((id,i)=>`<a href="#${esc(detailId(p,id))}">${esc(p.labels[i])}</a>`).join('')}</nav></header><div class="core-details">${p.detailIds.map((id,i)=>caseHTML(cases.find(c=>c.id===id),{detail:true,label:p.labels[i],product:p,id:detailId(p,id)})).join('')}</div></article>`;
 }
 function companyProjectsHTML(company){
  const groups=projectsByCompany[company.key]||[];

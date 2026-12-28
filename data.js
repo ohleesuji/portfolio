@@ -635,8 +635,7 @@ const PORTFOLIO = {
       "emphasis": [
         "94.6%",
         "222개"
-      ],
-      "resultAfterEvidence": true
+      ]
     },
     {
       "id": "case-9",
@@ -759,7 +758,8 @@ const PORTFOLIO = {
           }
         ]
       },
-      "emphasis": []
+      "emphasis": [],
+      "leadEvidenceCount": 1
     },
     {
       "id": "case-memory-verticals",
@@ -879,7 +879,12 @@ const PORTFOLIO = {
         {
           "src": "assets/sep23-viral_age.png",
           "focusLabel": "응답 요약 확대",
-          "focusRegion": [0, 0, 521, 232],
+          "focusRegion": [
+            0,
+            0,
+            521,
+            232
+          ],
           "label": "실제 카나나 응답: 내 톡 나이 봐줘",
           "caption": "대화에서 찾은 말투 특징과 판단 근거 제시",
           "wide": false,
@@ -896,7 +901,12 @@ const PORTFOLIO = {
         {
           "src": "assets/sep23-viral_tbti.png",
           "focusLabel": "응답 요약 확대",
-          "focusRegion": [0, 0, 557, 300],
+          "focusRegion": [
+            0,
+            0,
+            557,
+            300
+          ],
           "label": "실제 카나나 응답: 톡 대화로 내 성향 분석해줘",
           "caption": "대화 습관과 행동 패턴으로 응답 유형 도출",
           "wide": false,
@@ -913,7 +923,12 @@ const PORTFOLIO = {
         {
           "src": "assets/sep23-viral_award.png",
           "focusLabel": "응답 요약 확대",
-          "focusRegion": [0, 0, 435, 365],
+          "focusRegion": [
+            0,
+            0,
+            435,
+            365
+          ],
           "label": "실제 카나나 응답: 톡방 시상식 해줘",
           "caption": "채팅방 대화를 근거로 부문별 수상자와 선정 이유 제시",
           "wide": false,
@@ -1166,7 +1181,12 @@ const PORTFOLIO = {
         {
           "src": "assets/claude-image2.png",
           "focusLabel": "상단 클릭률 비교",
-          "focusRegion": [4, 3, 802, 386],
+          "focusRegion": [
+            4,
+            3,
+            802,
+            386
+          ],
           "label": "개편 전 화면의 영역별 클릭률",
           "caption": "광고와 가입 정보를 함께 표시하던 상단 화면. 전체 화면과 영역별 클릭률은 확대에서 확인",
           "wide": false,
@@ -1242,7 +1262,8 @@ const PORTFOLIO = {
         "22%",
         "38%",
         "15%"
-      ]
+      ],
+      "leadEvidenceCount": 2
     },
     {
       "id": "case-14",
@@ -1543,7 +1564,8 @@ const PORTFOLIO = {
       "emphasis": [
         "22곳",
         "6배"
-      ]
+      ],
+      "leadEvidenceCount": 2
     },
     {
       "id": "case-17",
@@ -2371,7 +2393,12 @@ const PORTFOLIO = {
         {
           "src": "assets/final-ppt-24-nhn_admin.jpg",
           "focusLabel": "캠페인 조회 영역",
-          "focusRegion": [242, 247, 691, 456],
+          "focusRegion": [
+            242,
+            247,
+            691,
+            456
+          ],
           "label": "운영 어드민 설계 자료",
           "caption": "캠페인별 성과 지표와 예산 소진 현황을 조회하는 화면 설계",
           "width": 933,
@@ -2675,10 +2702,9 @@ const PORTFOLIO = {
           "height": 793,
           "mediaType": "desktop",
           "galleryGroup": "overview",
-          "groupTitle": "광고 오픈마켓",
+          "groupTitle": "서비스 메인",
           "groupLayout": "single",
-          "previewWidth": 650,
-          "heading": "메인"
+          "previewWidth": 540
         },
         {
           "src": "assets/sep23-image35.png",
@@ -2689,8 +2715,8 @@ const PORTFOLIO = {
           "height": 2051,
           "mediaType": "desktop",
           "galleryGroup": "transaction",
-          "groupTitle": "광고 탐색과 구매",
-          "groupLayout": "single",
+          "groupTitle": "광고 상품 탐색과 구매",
+          "groupLayout": "collection",
           "previewWidth": 640,
           "heading": "광고 상품 탐색"
         },
@@ -2703,8 +2729,8 @@ const PORTFOLIO = {
           "height": 1433,
           "mediaType": "desktop",
           "galleryGroup": "transaction",
-          "groupTitle": "광고 탐색과 구매",
-          "groupLayout": "single",
+          "groupTitle": "광고 상품 탐색과 구매",
+          "groupLayout": "collection",
           "previewWidth": 465,
           "heading": "상품 상세와 구매"
         },
