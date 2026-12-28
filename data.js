@@ -67,7 +67,7 @@ const PORTFOLIO = {
         {
           "title": "프로젝트 개요",
           "paragraphs": [
-            "카카오톡 대화 속 일정·기록을 찾아 답하는 에이전트 기획·출시와 조회 범위·AI 분석 품질·처리 안정성 개선"
+            "카카오톡 대화 속 일정·기록을 찾아 답하는 에이전트 기획 및 고도화"
           ]
         },
         {
@@ -161,18 +161,28 @@ const PORTFOLIO = {
         {
           "src": "assets/sep23-scope_screen_a.png",
           "label": "추천 기간과 바로 확인하기",
-          "caption": "추천 분석 기간과 직접 선택 경로",
+          "caption": "질문에 맞는 조회 기간 추천과 채팅방 직접 선택 경로",
           "wide": false,
           "width": 681,
-          "height": 1190
+          "height": 1190,
+          "mediaType": "screen",
+          "galleryGroup": "g0",
+          "groupTitle": "조회 조건 제안과 대화 원문 기반 답변",
+          "groupLayout": "comparison",
+          "heading": "조회 조건 제안"
         },
         {
           "src": "assets/scope-response-corrected.png",
           "label": "대화에 근거한 응답",
-          "caption": "카카오톡 대화 원문 기반 답변",
+          "caption": "카카오톡 대화에서 찾은 일정으로 답변",
           "wide": false,
           "width": 388,
-          "height": 696
+          "height": 696,
+          "mediaType": "screen",
+          "galleryGroup": "g0",
+          "groupTitle": "조회 조건 제안과 대화 원문 기반 답변",
+          "groupLayout": "comparison",
+          "heading": "분석 결과"
         }
       ],
       "galleryColumns": 2,
@@ -193,7 +203,11 @@ const PORTFOLIO = {
             "caption": "분석할 대화 요청",
             "wide": false,
             "width": 786,
-            "height": 1704
+            "height": 1704,
+            "mediaType": "screen",
+            "galleryGroup": "g0",
+            "groupTitle": "",
+            "groupLayout": "comparison"
           },
           {
             "src": "assets/sep23-v4-image2.png",
@@ -201,7 +215,11 @@ const PORTFOLIO = {
             "caption": "대상 채팅방 선택",
             "wide": false,
             "width": 667,
-            "height": 1323
+            "height": 1323,
+            "mediaType": "screen",
+            "galleryGroup": "g0",
+            "groupTitle": "",
+            "groupLayout": "comparison"
           },
           {
             "src": "assets/sep23-v4-image3.png",
@@ -209,7 +227,11 @@ const PORTFOLIO = {
             "caption": "기간 확인·분석 시작",
             "wide": false,
             "width": 693,
-            "height": 1362
+            "height": 1362,
+            "mediaType": "screen",
+            "galleryGroup": "g0",
+            "groupTitle": "",
+            "groupLayout": "comparison"
           }
         ],
         "galleryColumns": 3,
@@ -330,7 +352,8 @@ const PORTFOLIO = {
           "width": 1200,
           "height": 408,
           "wide": true,
-          "caption": "가상 대화 기준 입력 형식 비교: 날짜·화자·내용 유지 및 반복 항목 이름 축소"
+          "caption": "가상 대화 기준 입력 형식 비교: 날짜·화자·내용 유지 및 반복 항목 이름 축소",
+          "mediaType": "diagram"
         },
         {
           "src": "assets/hierarchy-chunk-flow.svg?v=20261124-agent-design",
@@ -338,7 +361,8 @@ const PORTFOLIO = {
           "wide": true,
           "width": 1200,
           "height": 278,
-          "caption": "장문 대화 분할 → 최대 3개 구간 병렬 분석 → 시간순 결과 통합 → 답변"
+          "caption": "장문 대화 분할 → 최대 3개 구간 병렬 분석 → 시간순 결과 통합 → 답변",
+          "mediaType": "diagram"
         }
       ],
       "galleryColumns": 1,
@@ -381,8 +405,7 @@ const PORTFOLIO = {
         {
           "title": "문제 정의 및 목표",
           "items": [
-            "처음 정한 장소를 최종 약속으로 답하거나 전달자를 실제 행동 주체로 잘못 판단하는 오류 확인",
-            "날짜·장소·사람·변경 사항을 실제 대화에 맞게 전달하도록 답변 정확성 개선"
+            "처음 정한 장소를 최종 약속으로 답하거나 전달자를 실제 행동 주체로 잘못 판단하는 오류 확인"
           ]
         },
         {
@@ -445,7 +468,7 @@ const PORTFOLIO = {
           },
           {
             "label": "사실 점수",
-            "text": "채점 범위: 답변이 생성된 사실 확인 문항. 실제 대화와 날짜·사람·약속의 일치 여부를 0~1점으로 채점한 평균을 백분율로 표시"
+            "text": "생성된 사실 확인 답변을 대화 원문과 대조해 0~1점으로 채점한 평균"
           },
           {
             "label": "통과율",
@@ -459,10 +482,9 @@ const PORTFOLIO = {
         "92%"
       ],
       "evaluationSteps": [
-        "동일 질문으로 모델·프롬프트 조합 반복 실행",
-        "답변과 대화 원문 대조",
-        "내용 오류와 답변 생성 실패를 각각 집계",
-        "점수와 응답 시간 비교 후 적용 조합 선정"
+        "같은 질문으로 모델·프롬프트 조합 반복 실행",
+        "원문과 답변을 대조해 내용 오류와 생성 실패를 구분",
+        "점수와 응답 시간을 함께 비교해 적용 조합 선정"
       ]
     },
     {
@@ -549,7 +571,7 @@ const PORTFOLIO = {
       },
       "planningEvidence": {
         "distributionTitle": "평가에서 자주 발견한 저장 오류",
-        "distributionNote": "시나리오 평가에서 확인한 저장 오류",
+        "distributionNote": "개선 전 저장·수정 평가의 감점 유형별 비중",
         "distributionHeaders": [
           "번호",
           "오류 유형",
@@ -612,7 +634,8 @@ const PORTFOLIO = {
       "emphasis": [
         "94.6%",
         "222개"
-      ]
+      ],
+      "resultAfterEvidence": true
     },
     {
       "id": "case-9",
@@ -630,8 +653,7 @@ const PORTFOLIO = {
         {
           "title": "문제 정의 및 목표",
           "items": [
-            "새 대화마다 동일한 취향과 계획을 다시 설명해야 하는 부담",
-            "이전 정보의 답변 활용 및 사용자의 직접 관리 지원"
+            "새 대화마다 동일한 취향과 계획을 다시 설명해야 하는 부담"
           ]
         },
         {
@@ -661,31 +683,47 @@ const PORTFOLIO = {
           "label": "취향과 여행 조건을 구분해 메모리로 저장하고 다음 추천에 반영하는 예시",
           "wide": true,
           "width": 1200,
-          "height": 345
+          "height": 345,
+          "mediaType": "diagram",
+          "galleryGroup": "g0",
+          "groupTitle": "취향·계획 저장과 답변 활용",
+          "groupLayout": "single"
         },
         {
           "src": "assets/final-ppt-9-mem_consent.png",
           "label": "첫 사용 안내",
-          "caption": "첫 사용 안내",
+          "caption": "첫 사용 때 저장 기능과 동작 안내",
           "wide": false,
           "width": 512,
-          "height": 1054
+          "height": 1054,
+          "mediaType": "screen",
+          "galleryGroup": "g1",
+          "groupTitle": "첫 사용부터 저장 내용 확인까지",
+          "groupLayout": "comparison"
         },
         {
           "src": "assets/final-ppt-9-mem_setting.png",
           "label": "켜기·끄기·삭제",
-          "caption": "켜기·끄기·삭제",
+          "caption": "설정에서 메모리 저장 여부와 삭제 경로 제공",
           "wide": false,
           "width": 516,
-          "height": 1044
+          "height": 1044,
+          "mediaType": "screen",
+          "galleryGroup": "g1",
+          "groupTitle": "첫 사용부터 저장 내용 확인까지",
+          "groupLayout": "comparison"
         },
         {
           "src": "assets/final-ppt-9-mem_summary.png",
           "label": "저장된 메모리 요약",
-          "caption": "저장된 메모리 요약",
+          "caption": "저장된 항목 확인과 직접 관리",
           "wide": false,
           "width": 508,
-          "height": 954
+          "height": 954,
+          "mediaType": "screen",
+          "galleryGroup": "g1",
+          "groupTitle": "첫 사용부터 저장 내용 확인까지",
+          "groupLayout": "comparison"
         },
         {
           "src": "assets/memory-planning-flow.svg?v=20261107-readable-originals",
@@ -693,7 +731,8 @@ const PORTFOLIO = {
           "caption": "새 정보 선별부터 사용자 요청에 따른 수정·삭제까지의 처리 기준",
           "width": 1200,
           "height": 1160,
-          "wide": true
+          "wide": true,
+          "mediaType": "diagram"
         }
       ],
       "galleryColumns": 3,
@@ -764,7 +803,8 @@ const PORTFOLIO = {
           "caption": "장소·쇼핑·선톡·사주에서 메모리를 활용할 수 있는 정보와 답변 예시",
           "wide": true,
           "width": 1200,
-          "height": 1060
+          "height": 1060,
+          "mediaType": "diagram"
         }
       ],
       "galleryColumns": 1,
@@ -772,7 +812,8 @@ const PORTFOLIO = {
       "teamLabel": "협업 구성",
       "emphasis": [
         "4개 영역"
-      ]
+      ],
+      "layout": "comparison"
     },
     {
       "id": "case-10",
@@ -784,14 +825,13 @@ const PORTFOLIO = {
         {
           "title": "프로젝트 개요",
           "paragraphs": [
-            "카카오톡 대화를 바탕으로 결과를 만들어 채팅방에 공유할 수 있는 콘텐츠 기획"
+            "카카오톡 대화를 분석해 채팅방에 공유할 수 있는 콘텐츠 7종 기획"
           ]
         },
         {
           "title": "문제 정의 및 목표",
           "items": [
-            "과거 기록 조회 중심의 기능 구성으로 공유용 콘텐츠 부족",
-            "출시 후 대화 기반 콘텐츠의 클릭률·공유율 비교"
+            "과거 기록 조회 중심의 기능 구성으로 공유용 콘텐츠 부족"
           ]
         },
         {
@@ -805,10 +845,27 @@ const PORTFOLIO = {
         },
         {
           "title": "핵심 성과",
-          "items": [
-            "콘텐츠 7종 중 최고 공유율 25.52%: 톡방 시상식의 응답 수 대비 공유 수",
-            "다른 에이전트 평균 공유율 3.4% 대비 약 7.5배",
-            "성향 분석 추천 문구의 노출 대비 클릭률 14.7%"
+          "items": [],
+          "outcomePairs": [
+            {
+              "metrics": [
+                {
+                  "label": "콘텐츠 7종 중 최고 공유율",
+                  "value": "25.52%",
+                  "basis": "톡방 시상식 응답 수 대비 공유 수"
+                },
+                {
+                  "label": "다른 에이전트 평균 대비",
+                  "value": "약 7.5배",
+                  "basis": "비교 대상 평균 공유율 3.4%"
+                },
+                {
+                  "label": "성향 분석 추천 클릭률",
+                  "value": "14.7%",
+                  "basis": "추천 문구 노출 수 대비 클릭 수"
+                }
+              ]
+            }
           ]
         }
       ],
@@ -825,7 +882,11 @@ const PORTFOLIO = {
           "height": 1291,
           "prompt": "내 톡 나이 봐줘",
           "ctr": "11.6%",
-          "share": "15.44%"
+          "share": "15.44%",
+          "mediaType": "screen",
+          "galleryGroup": "sharing",
+          "groupTitle": "",
+          "groupLayout": "comparison"
         },
         {
           "src": "assets/sep23-viral_tbti.png",
@@ -836,7 +897,11 @@ const PORTFOLIO = {
           "height": 1291,
           "prompt": "톡 대화로 내 성향 분석해줘",
           "ctr": "14.7%",
-          "share": "11.25%"
+          "share": "11.25%",
+          "mediaType": "screen",
+          "galleryGroup": "sharing",
+          "groupTitle": "",
+          "groupLayout": "comparison"
         },
         {
           "src": "assets/sep23-viral_award.png",
@@ -847,7 +912,11 @@ const PORTFOLIO = {
           "height": 1291,
           "prompt": "톡방 시상식 해줘",
           "ctr": "2.8%",
-          "share": "25.52%"
+          "share": "25.52%",
+          "mediaType": "screen",
+          "galleryGroup": "sharing",
+          "groupTitle": "",
+          "groupLayout": "comparison"
         }
       ],
       "galleryColumns": 3,
@@ -894,9 +963,17 @@ const PORTFOLIO = {
         },
         {
           "title": "핵심 성과",
-          "items": [
-            "대출 상태와 주요 업무 중심으로 9개 메뉴 개편",
-            "대출 가능 금액과 담보 비율의 통합 안내 및 상태별 연장·상환 경로 제공"
+          "items": [],
+          "outcomePairs": [
+            {
+              "metrics": [
+                {
+                  "label": "대출 상태 중심 메뉴 개편",
+                  "value": "9개",
+                  "basis": "대출 가능 금액·담보 비율 안내와 상태별 연장·상환 경로 제공"
+                }
+              ]
+            }
           ]
         }
       ],
@@ -907,18 +984,28 @@ const PORTFOLIO = {
         {
           "src": "assets/sep23-integrated-9-image13.png",
           "label": "개선 전",
-          "caption": "개선 전: 대출가능금액, 대출담보비율, 대출만기연장 등이 개별 메뉴에 분산",
+          "caption": "대출 가능 금액·담보 비율·만기 연장이 개별 메뉴에 분산",
           "wide": false,
           "width": 739,
-          "height": 1608
+          "height": 1608,
+          "mediaType": "screen",
+          "galleryGroup": "comparison",
+          "groupTitle": "",
+          "groupLayout": "comparison",
+          "heading": "개선 전"
         },
         {
           "src": "assets/sep23-integrated-9-image14.png",
           "label": "개선 후",
-          "caption": "개선 후: 대출 담보 충족 현황을 요약하고 대출 추가 신청과 대출 내역·상환으로 연결",
+          "caption": "대출 상태와 담보 충족 현황을 먼저 확인하고 연장·상환으로 이동",
           "wide": false,
           "width": 715,
-          "height": 1608
+          "height": 1608,
+          "mediaType": "screen",
+          "galleryGroup": "comparison",
+          "groupTitle": "",
+          "groupLayout": "comparison",
+          "heading": "개선 후"
         }
       ],
       "galleryColumns": 2,
@@ -961,9 +1048,22 @@ const PORTFOLIO = {
         },
         {
           "title": "핵심 성과",
-          "items": [
-            "상담 신청 경로 개선 전 대비 매출 121% 증가(2024.08 기준)",
-            "보험 상담 신청 실적 목표 대비 최대 152% 달성"
+          "items": [],
+          "outcomePairs": [
+            {
+              "metrics": [
+                {
+                  "label": "보험 상담 매출",
+                  "value": "121% 증가",
+                  "basis": "상담 신청 경로 개선 전 대비 · 2024년 8월 기준"
+                },
+                {
+                  "label": "보험 상담 신청 실적",
+                  "value": "최대 152%",
+                  "basis": "목표 대비 달성률"
+                }
+              ]
+            }
           ]
         }
       ],
@@ -977,7 +1077,8 @@ const PORTFOLIO = {
           "caption": "보험 상담 신청 경로 개선 전 대비 매출 121% 증가",
           "wide": true,
           "width": 2012,
-          "height": 882
+          "height": 882,
+          "mediaType": "analysis"
         }
       ],
       "galleryColumns": 1,
@@ -1000,14 +1101,13 @@ const PORTFOLIO = {
         {
           "title": "프로젝트 개요",
           "paragraphs": [
-            "가입 내역과 보장 확인을 먼저 제공하고 혜택·상담 신청으로 연결하는 보험 홈 개편"
+            "보험 홈 첫 화면의 정보 우선순위와 후속 이동 경로 재설계"
           ]
         },
         {
           "title": "문제 정의 및 목표",
           "items": [
-            "첫 화면의 광고 노출 비중 대비 낮은 클릭률 확인",
-            "가입 내역·보장 확인 중심의 홈과 후속 혜택·상담 경로 마련"
+            "첫 화면의 광고 노출 비중 대비 낮은 클릭률 확인"
           ]
         },
         {
@@ -1021,13 +1121,30 @@ const PORTFOLIO = {
         },
         {
           "title": "핵심 성과",
-          "items": [
-            "홈 이탈 사용자 수 22% 감소",
-            "혜택 이용 전환율 38% 증가",
-            "상담 신청 전환율 15% 증가"
-          ],
+          "items": [],
           "notes": [
             "비교 기준: 홈 개편 전 대비"
+          ],
+          "outcomePairs": [
+            {
+              "metrics": [
+                {
+                  "label": "보험 홈 이탈 사용자 수",
+                  "value": "22% 감소",
+                  "basis": "홈 개편 전 대비"
+                },
+                {
+                  "label": "혜택 이용 전환율",
+                  "value": "38% 증가",
+                  "basis": "홈 개편 전 대비"
+                },
+                {
+                  "label": "상담 신청 전환율",
+                  "value": "15% 증가",
+                  "basis": "홈 개편 전 대비"
+                }
+              ]
+            }
           ]
         }
       ],
@@ -1038,26 +1155,40 @@ const PORTFOLIO = {
         {
           "src": "assets/claude-image2.png",
           "label": "개편 전 화면의 영역별 클릭률",
-          "caption": "개편 전: 보험 홈 영역별 클릭률",
+          "caption": "기존 보험 홈의 영역별 클릭률. 광고보다 내 보험 영역에서 이용 수요 확인",
           "wide": false,
           "width": 811,
-          "height": 1085
-        },
-        {
-          "src": "assets/claude-image3.png",
-          "label": "가입한 보험을 먼저 찾는 사용자 반응",
-          "caption": "개편 근거: 보험 홈 방문 목적과 확인 정보",
-          "wide": false,
-          "width": 1237,
-          "height": 1035
+          "height": 1085,
+          "mediaType": "screen",
+          "galleryGroup": "g0",
+          "groupTitle": "보험 홈의 정보 순서 변경",
+          "groupLayout": "comparison",
+          "heading": "개선 전"
         },
         {
           "src": "assets/claude-image4.png",
           "label": "개편 후 내 보험을 먼저 보여주는 화면",
-          "caption": "개편 후: 가입 내역·보장 우선 배치",
+          "caption": "가입 내역을 먼저 표시하고, 보험 찾기와 혜택·상담으로 이어지는 개편 화면",
           "wide": true,
           "width": 2189,
-          "height": 1713
+          "height": 1713,
+          "mediaType": "screen",
+          "galleryGroup": "g0",
+          "groupTitle": "보험 홈의 정보 순서 변경",
+          "groupLayout": "comparison",
+          "heading": "개선 후"
+        },
+        {
+          "src": "assets/claude-image3.png",
+          "label": "가입한 보험을 먼저 찾는 사용자 반응",
+          "caption": "인터뷰에서 첫 화면에서 찾으려는 가입 내역과 보장 정보 확인",
+          "wide": false,
+          "width": 1237,
+          "height": 1035,
+          "mediaType": "analysis",
+          "galleryGroup": "g2",
+          "groupTitle": "개편 방향을 정한 근거",
+          "groupLayout": "single"
         }
       ],
       "galleryColumns": 2,
@@ -1102,12 +1233,25 @@ const PORTFOLIO = {
         },
         {
           "title": "핵심 성과",
-          "items": [
-            "대출 서비스 매출 1년간 개선 전 대비 28배 성장",
-            "서비스 진입 대비 대출·상담 신청 완료율 개선 전의 8배"
-          ],
+          "items": [],
           "notes": [
             "1년은 매출 성장의 비교 기간. 신청 완료율 8배는 서비스 진입을 분모로 한 별도 지표"
+          ],
+          "outcomePairs": [
+            {
+              "metrics": [
+                {
+                  "label": "대출 서비스 매출",
+                  "value": "28배",
+                  "basis": "개선 전 대비 1년간 성장"
+                },
+                {
+                  "label": "대출·상담 신청 완료율",
+                  "value": "8배",
+                  "basis": "서비스 진입 기준 · 개선 전 대비"
+                }
+              ]
+            }
           ]
         }
       ],
@@ -1118,18 +1262,26 @@ const PORTFOLIO = {
         {
           "src": "assets/sep23-s9_orig1.jpeg",
           "label": "대출 서비스 이용 흐름 분석",
-          "caption": "분석 단계별 이탈을 확인한 퍼널 차트. 세부 수치 비식별 처리",
+          "caption": "신청 퍼널의 단계별 이탈 비교. 세부 수치 비식별 처리",
           "wide": true,
           "width": 1265,
-          "height": 547
+          "height": 547,
+          "mediaType": "analysis",
+          "galleryGroup": "g0",
+          "groupTitle": "신청 퍼널과 화면 실험",
+          "groupLayout": "collection"
         },
         {
           "src": "assets/claude-s9_orig0.jpg",
           "label": "A/B 테스트 운영 화면",
-          "caption": "A/B 테스트 운영 화면",
+          "caption": "A/B 테스트 운영 화면. 신청 흐름의 화면 변경과 결과 확인",
           "wide": false,
           "width": 1023,
-          "height": 586
+          "height": 586,
+          "mediaType": "document",
+          "galleryGroup": "g0",
+          "groupTitle": "신청 퍼널과 화면 실험",
+          "groupLayout": "collection"
         }
       ],
       "galleryColumns": 2,
@@ -1177,7 +1329,11 @@ const PORTFOLIO = {
             "caption": "개발 과제의 우선순위·일정·담당 배정",
             "wide": true,
             "width": 886,
-            "height": 877
+            "height": 877,
+            "mediaType": "document",
+            "galleryGroup": "g0",
+            "groupTitle": "우선순위 결정과 진행 관리",
+            "groupLayout": "collection"
           },
           {
             "src": "assets/restored-toss-progress.png",
@@ -1185,7 +1341,11 @@ const PORTFOLIO = {
             "caption": "진행·검토·완료 상태와 지연 요인 공유",
             "wide": true,
             "width": 1309,
-            "height": 568
+            "height": 568,
+            "mediaType": "document",
+            "galleryGroup": "g0",
+            "groupTitle": "우선순위 결정과 진행 관리",
+            "groupLayout": "collection"
           }
         ],
         "galleryColumns": 1,
@@ -1265,9 +1425,22 @@ const PORTFOLIO = {
         },
         {
           "title": "핵심 성과",
-          "items": [
-            "대출 신청 대비 실행률 개선 전의 6배",
-            "금융사 약 22곳의 상품·신청 절차 연동"
+          "items": [],
+          "outcomePairs": [
+            {
+              "metrics": [
+                {
+                  "label": "금융사 상품·신청 연동",
+                  "value": "약 22곳",
+                  "basis": "금융사별 상품과 신청 절차 연동"
+                },
+                {
+                  "label": "대출 신청 대비 실행률",
+                  "value": "6배",
+                  "basis": "개선 전 대비"
+                }
+              ]
+            }
           ]
         }
       ],
@@ -1281,23 +1454,35 @@ const PORTFOLIO = {
           "caption": "표준 API 기반 금융사 연동 구조",
           "wide": true,
           "width": 2000,
-          "height": 980
+          "height": 980,
+          "mediaType": "diagram",
+          "galleryGroup": "g0",
+          "groupTitle": "금융사 표준 API 구조",
+          "groupLayout": "single"
         },
         {
           "src": "assets/claude-s10_orig0.png",
           "label": "금융사 연동 정책·개발 일정 협의 자료",
-          "caption": "금융사 연동 정책·개발 일정 협의 자료",
+          "caption": "연동 정책과 개발 일정의 금융사 협의 자료",
           "wide": false,
           "width": 1747,
-          "height": 837
+          "height": 837,
+          "mediaType": "document",
+          "galleryGroup": "g1",
+          "groupTitle": "실제 연동 정책과 관리 자료",
+          "groupLayout": "collection"
         },
         {
           "src": "assets/claude-s10_orig1.jpg",
           "label": "금융사별 API 항목 정의 자료",
-          "caption": "금융사별 API 항목 정의 자료",
+          "caption": "금융사별 API 요청·응답 항목 정의 자료",
           "wide": false,
           "width": 789,
-          "height": 671
+          "height": 671,
+          "mediaType": "document",
+          "galleryGroup": "g1",
+          "groupTitle": "실제 연동 정책과 관리 자료",
+          "groupLayout": "collection"
         }
       ],
       "galleryColumns": 2,
@@ -1320,14 +1505,13 @@ const PORTFOLIO = {
         {
           "title": "프로젝트 개요",
           "paragraphs": [
-            "온라인에서 기존 주택담보대출을 확인하고 새 대출로 갈아타는 서비스 기획·출시"
+            "정부 대환대출 인프라를 활용한 온라인 주택담보대출 갈아타기 서비스 기획·출시"
           ]
         },
         {
           "title": "문제 정의 및 목표",
           "items": [
-            "기존 대출 조회와 신규 조건 비교, 신청을 개별적으로 진행해야 하는 불편",
-            "정부 대환대출 인프라를 활용해 조회부터 신청까지 연결"
+            "기존 대출 조회와 신규 조건 비교, 신청을 개별적으로 진행해야 하는 불편"
           ]
         },
         {
@@ -1354,18 +1538,28 @@ const PORTFOLIO = {
         {
           "src": "assets/claude-image11.png",
           "label": "주택담보대출 온라인 대환 서비스 출시 화면",
-          "caption": "주택담보대출 온라인 대환 서비스 출시 화면",
+          "caption": "기존 주택담보대출을 조회하고 갈아타기를 시작하는 경로",
           "wide": false,
           "width": 1080,
-          "height": 2116
+          "height": 2116,
+          "mediaType": "screen",
+          "galleryGroup": "g0",
+          "groupTitle": "조회 시작부터 비교 결과까지",
+          "groupLayout": "comparison",
+          "heading": "대환 신청 시작"
         },
         {
           "src": "assets/sep23-image12.png",
           "label": "주택담보대출 온라인 대환 서비스 출시 화면",
-          "caption": "주택담보대출 온라인 대환 서비스 출시 화면",
+          "caption": "기존 조건과 새로 제안된 금리를 비교한 뒤 결과 상세로 이동",
           "wide": false,
           "width": 888,
-          "height": 1664
+          "height": 1664,
+          "mediaType": "screen",
+          "galleryGroup": "g0",
+          "groupTitle": "조회 시작부터 비교 결과까지",
+          "groupLayout": "comparison",
+          "heading": "심사 결과"
         }
       ],
       "galleryColumns": 2,
@@ -1410,8 +1604,18 @@ const PORTFOLIO = {
         {
           "title": "핵심 성과",
           "items": [
-            "특례 신청 후 6개월 만에 금융위원회 혁신금융서비스 지정",
             "여러 대출 모집인의 온라인 조건 제안이 가능한 규제 특례 확보"
+          ],
+          "outcomePairs": [
+            {
+              "metrics": [
+                {
+                  "label": "혁신금융서비스 지정",
+                  "value": "6개월",
+                  "basis": "특례 신청부터 금융위원회 지정까지 걸린 기간"
+                }
+              ]
+            }
           ]
         }
       ],
@@ -1425,7 +1629,11 @@ const PORTFOLIO = {
           "caption": "모집인 온라인 견적 제안과 사용자 비교·상담 흐름",
           "wide": true,
           "width": 2000,
-          "height": 890
+          "height": 890,
+          "mediaType": "diagram",
+          "galleryGroup": "g0",
+          "groupTitle": "서비스 구조와 특례 신청",
+          "groupLayout": "collection"
         },
         {
           "src": "assets/sep23-s13_orig0.png",
@@ -1433,7 +1641,11 @@ const PORTFOLIO = {
           "caption": "혁신금융서비스 특례 신청서 발췌",
           "wide": false,
           "width": 990,
-          "height": 450
+          "height": 450,
+          "mediaType": "document",
+          "galleryGroup": "g0",
+          "groupTitle": "서비스 구조와 특례 신청",
+          "groupLayout": "collection"
         },
         {
           "src": "assets/claude-s13_orig1.jpeg",
@@ -1441,7 +1653,11 @@ const PORTFOLIO = {
           "caption": "주택담보대출 시장·사업자 분석",
           "wide": false,
           "width": 611,
-          "height": 470
+          "height": 470,
+          "mediaType": "analysis",
+          "galleryGroup": "g2",
+          "groupTitle": "시장과 사업자 분석",
+          "groupLayout": "collection"
         },
         {
           "src": "assets/claude-s13_orig2.jpeg",
@@ -1449,7 +1665,11 @@ const PORTFOLIO = {
           "caption": "주택담보대출 온라인 이용 비중 분석",
           "wide": false,
           "width": 599,
-          "height": 465
+          "height": 465,
+          "mediaType": "analysis",
+          "galleryGroup": "g2",
+          "groupTitle": "시장과 사업자 분석",
+          "groupLayout": "collection"
         }
       ],
       "galleryColumns": 3,
@@ -1497,9 +1717,22 @@ const PORTFOLIO = {
         },
         {
           "title": "핵심 성과",
-          "items": [
-            "KB시세 미등록 주택 취급 상품 연동 후 주택 검색 단계 전환율 11%p 상승",
-            "후순위 대출 취급 금융사 3곳 연동, 담당 서비스 매출 중 후순위 제휴사 비중 최대 28%"
+          "items": [],
+          "outcomePairs": [
+            {
+              "metrics": [
+                {
+                  "label": "주택 검색 단계 전환율",
+                  "value": "11%p 상승",
+                  "basis": "KB시세 미등록 주택 취급 상품 연동 후"
+                },
+                {
+                  "label": "후순위 제휴사 매출 비중",
+                  "value": "최대 28%",
+                  "basis": "후순위 대출 취급 금융사 3곳 연동 · 담당 서비스 매출 기준"
+                }
+              ]
+            }
           ]
         }
       ],
@@ -1552,7 +1785,8 @@ const PORTFOLIO = {
               "caption": "주택 검색 이탈 분석 및 전환율 11%p 상승",
               "wide": true,
               "width": 1889,
-              "height": 1914
+              "height": 1914,
+              "mediaType": "analysis"
             }
           ],
           "galleryColumns": 1,
@@ -1576,7 +1810,8 @@ const PORTFOLIO = {
           "emphasis": [
             "11%p",
             "28%"
-          ]
+          ],
+          "layout": "comparison"
         },
         {
           "id": "case-20",
@@ -1617,7 +1852,8 @@ const PORTFOLIO = {
               "caption": "후순위 제휴사 매출 비중 최대 28%",
               "wide": true,
               "width": 782,
-              "height": 1601
+              "height": 1601,
+              "mediaType": "screen"
             }
           ],
           "galleryColumns": 1,
@@ -1637,7 +1873,8 @@ const PORTFOLIO = {
           "emphasis": [
             "11%p",
             "28%"
-          ]
+          ],
+          "layout": "comparison"
         }
       ],
       "emphasis": [
@@ -1676,10 +1913,27 @@ const PORTFOLIO = {
         },
         {
           "title": "핵심 성과",
-          "items": [
-            "시중 평균 금리 비교 정보를 추가한 A/B 테스트에서 대출·상담 신청 완료율 22% 증가",
-            "1금융권 배지 표시 후 상담 신청 비중 9% 증가",
-            "대출 용도 안내 개선 후 이해 사용자 비율 62% → 87%"
+          "items": [],
+          "outcomePairs": [
+            {
+              "metrics": [
+                {
+                  "label": "대출·상담 신청 완료율",
+                  "value": "22% 증가",
+                  "basis": "시중 평균 금리 비교 화면 A/B 테스트"
+                },
+                {
+                  "label": "상담 신청 비중",
+                  "value": "9% 증가",
+                  "basis": "1금융권 배지 표시 후"
+                },
+                {
+                  "label": "대출 용도 이해 비율",
+                  "value": "62% → 87%",
+                  "basis": "신청 시작 화면의 용도 안내 개선 후"
+                }
+              ]
+            }
           ]
         }
       ],
@@ -1728,10 +1982,11 @@ const PORTFOLIO = {
             {
               "src": "assets/sep23-image18.png",
               "label": "시중 평균 금리 비교 정보를 추가한 A/B 테스트 화면",
-              "caption": "시중 평균 금리 비교 정보를 추가한 A/B 테스트 화면",
+              "caption": "시중 평균 금리 비교 정보를 추가한 화면 실험. 기존 화면 대비 대출·상담 신청 완료율 22% 증가",
               "wide": true,
               "width": 1734,
-              "height": 1648
+              "height": 1648,
+              "mediaType": "analysis"
             }
           ],
           "galleryColumns": 1,
@@ -1744,7 +1999,8 @@ const PORTFOLIO = {
             "5%",
             "9%",
             "62%→87%"
-          ]
+          ],
+          "layout": "comparison"
         },
         {
           "id": "case-22",
@@ -1786,7 +2042,8 @@ const PORTFOLIO = {
               "caption": "대출 목적 안내 개선 전·후",
               "wide": false,
               "width": 1606,
-              "height": 1416
+              "height": 1416,
+              "mediaType": "analysis"
             },
             {
               "src": "assets/financial-term-image19.png",
@@ -1794,7 +2051,8 @@ const PORTFOLIO = {
               "caption": "금융사 정보의 신뢰도 보완",
               "wide": false,
               "width": 1080,
-              "height": 2116
+              "height": 2116,
+              "mediaType": "screen"
             },
             {
               "src": "assets/financial-term-image20.png",
@@ -1802,7 +2060,8 @@ const PORTFOLIO = {
               "caption": "이용 가능한 대출 목적 안내",
               "wide": false,
               "width": 1080,
-              "height": 2116
+              "height": 2116,
+              "mediaType": "screen"
             }
           ],
           "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
@@ -1854,10 +2113,17 @@ const PORTFOLIO = {
         },
         {
           "title": "핵심 성과",
-          "items": [
-            "국내외 광고 플랫폼 총 31곳 연동",
-            "매체 측 플랫폼(SSP) 16곳 연동",
-            "광고주 측 플랫폼(DSP) 15곳 제휴·연동"
+          "items": [],
+          "outcomePairs": [
+            {
+              "metrics": [
+                {
+                  "label": "국내외 광고 플랫폼 연동",
+                  "value": "31곳",
+                  "basis": "매체 측 플랫폼(SSP) 16곳 · 광고주 측 플랫폼(DSP) 15곳"
+                }
+              ]
+            }
           ]
         }
       ],
@@ -1871,7 +2137,8 @@ const PORTFOLIO = {
           "caption": "매체와 광고주를 연결하는 광고 거래 네트워크",
           "wide": true,
           "width": 2000,
-          "height": 820
+          "height": 820,
+          "mediaType": "diagram"
         },
         {
           "src": "assets/sep23-s19_orig0.jpg",
@@ -1879,7 +2146,8 @@ const PORTFOLIO = {
           "caption": "매체와 광고주를 연결하는 광고 거래 네트워크",
           "wide": false,
           "width": 976,
-          "height": 677
+          "height": 677,
+          "mediaType": "document"
         }
       ],
       "galleryColumns": 2,
@@ -1922,9 +2190,22 @@ const PORTFOLIO = {
         },
         {
           "title": "핵심 성과",
-          "items": [
-            "부정 매체비 환수로 연간 비용 1.2억 원 절감",
-            "수익 기준 조정 전 대비 앱 매체 월 매출 최대 30% 증가"
+          "items": [],
+          "outcomePairs": [
+            {
+              "metrics": [
+                {
+                  "label": "연간 비용 절감",
+                  "value": "1.2억 원",
+                  "basis": "부정 매체비 환수"
+                },
+                {
+                  "label": "앱 매체 월 매출",
+                  "value": "최대 30% 증가",
+                  "basis": "수익 기준 조정 전 대비"
+                }
+              ]
+            }
           ]
         }
       ],
@@ -1938,7 +2219,8 @@ const PORTFOLIO = {
           "caption": "부정 트래픽 대응 및 매체별 수익 기준 조정",
           "wide": true,
           "width": 2257,
-          "height": 846
+          "height": 846,
+          "mediaType": "diagram"
         },
         {
           "src": "assets/claude-s20_orig0.png",
@@ -1946,7 +2228,8 @@ const PORTFOLIO = {
           "caption": "부정 트래픽 대응 및 매체별 수익 기준 조정",
           "wide": false,
           "width": 1530,
-          "height": 849
+          "height": 849,
+          "mediaType": "analysis"
         }
       ],
       "galleryColumns": 2,
@@ -2019,7 +2302,11 @@ const PORTFOLIO = {
           "caption": "",
           "width": 2257,
           "height": 800,
-          "wide": true
+          "wide": true,
+          "mediaType": "diagram",
+          "galleryGroup": "g0",
+          "groupTitle": "모니터링 구조와 운영 화면",
+          "groupLayout": "collection"
         },
         {
           "src": "assets/final-ppt-24-nhn_admin.jpg",
@@ -2028,7 +2315,11 @@ const PORTFOLIO = {
           "width": 933,
           "height": 703,
           "wide": false,
-          "heading": "실제 업무 자료"
+          "heading": "실제 업무 자료",
+          "mediaType": "document",
+          "galleryGroup": "g0",
+          "groupTitle": "모니터링 구조와 운영 화면",
+          "groupLayout": "collection"
         }
       ],
       "galleryColumns": 1,
@@ -2083,7 +2374,8 @@ const PORTFOLIO = {
           "width": 960,
           "height": 1020,
           "label": "한 사용자의 검색 기록으로 관심사 키워드 1개를 선정하는 과정",
-          "wide": true
+          "wide": true,
+          "mediaType": "diagram"
         }
       ],
       "galleryColumns": 1,
@@ -2094,7 +2386,8 @@ const PORTFOLIO = {
         "30일",
         "7일",
         "1개"
-      ]
+      ],
+      "layout": "comparison"
     },
     {
       "id": "case-27",
@@ -2128,9 +2421,23 @@ const PORTFOLIO = {
         {
           "title": "핵심 성과",
           "items": [
-            "외부 DSP 매출 전년 동월 대비 78% 증가",
-            "외부 DSP 입찰률 3% 미만 → 10% 내외",
             "해외 트래픽 거래가 가능한 입찰 구조 마련"
+          ],
+          "outcomePairs": [
+            {
+              "metrics": [
+                {
+                  "label": "외부 DSP 매출",
+                  "value": "78% 증가",
+                  "basis": "전년 동월 대비"
+                },
+                {
+                  "label": "외부 DSP 입찰률",
+                  "value": "10% 내외",
+                  "basis": "기존 3% 미만에서 개선"
+                }
+              ]
+            }
           ]
         }
       ],
@@ -2144,7 +2451,11 @@ const PORTFOLIO = {
           "caption": "",
           "width": 2257,
           "height": 900,
-          "wide": true
+          "wide": true,
+          "mediaType": "diagram",
+          "galleryGroup": "g0",
+          "groupTitle": "입찰 구조와 실제 요청·응답 흐름",
+          "groupLayout": "collection"
         },
         {
           "src": "assets/final-ppt-26-exchange_flow.jpeg",
@@ -2153,7 +2464,11 @@ const PORTFOLIO = {
           "width": 1014,
           "height": 510,
           "wide": false,
-          "heading": "실제 업무 자료"
+          "heading": "실제 업무 자료",
+          "mediaType": "document",
+          "galleryGroup": "g0",
+          "groupTitle": "입찰 구조와 실제 요청·응답 흐름",
+          "groupLayout": "collection"
         }
       ],
       "galleryColumns": 1,
@@ -2175,14 +2490,13 @@ const PORTFOLIO = {
         {
           "title": "프로젝트 개요",
           "paragraphs": [
-            "광고 유입 이후의 사용자 행동을 분석해 캠페인 운영 개선안과 맞춤 리포트 제공"
+            "SQL 기반 광고 유입 이후 행동 분석과 광고주별 캠페인 개선안 도출"
           ]
         },
         {
           "title": "문제 정의 및 목표",
           "items": [
-            "유입 수치만으로 방문 후 행동과 이탈 지점의 확인에 한계",
-            "유입 이후 행동과 광고 반응을 캠페인 개선 근거로 활용"
+            "유입 수치만으로 방문 후 행동과 이탈 지점의 확인에 한계"
           ]
         },
         {
@@ -2211,13 +2525,15 @@ const PORTFOLIO = {
           "width": 1273,
           "height": 1054,
           "label": "광고 유입 후 행동과 단계별 이탈 분석",
-          "caption": "광고 유입 후 행동과 단계별 이탈 분석",
-          "wide": true
+          "caption": "SQL로 분석한 광고 유입 이후 행동과 이탈 지점. 광고주별 캠페인 개선안과 리포트에 활용",
+          "wide": true,
+          "mediaType": "analysis"
         }
       ],
       "galleryColumns": 1,
       "emphasis": [],
-      "teamLabel": "협업 구성"
+      "teamLabel": "협업 구성",
+      "layout": "comparison"
     },
     {
       "id": "case-29",
@@ -2229,20 +2545,19 @@ const PORTFOLIO = {
         {
           "title": "프로젝트 개요",
           "paragraphs": [
-            "인플루언서 탐색부터 견적·결제·성과 확인까지 연결하는 SNS 광고 거래 서비스 출시"
+            "시장 검증부터 출시·운영·투자 유치까지 경험한 SNS 광고 거래 서비스 창업"
           ]
         },
         {
           "title": "문제 정의 및 목표",
           "items": [
-            "광고주가 인플루언서별 견적 문의·선입금·결과 확인을 개별 진행해야 하는 부담",
-            "탐색·견적·안전결제·성과 관리를 한곳에서 지원"
+            "광고주가 인플루언서별 견적 문의·선입금·결과 확인을 개별 진행해야 하는 부담"
           ]
         },
         {
           "title": "주요 업무",
           "items": [
-            "광고주 약 100명 인터뷰를 통해 거래 과정·요구사항·시장성 검증",
+            "광고주 인터뷰를 통해 거래 과정·요구사항·시장성 검증",
             "거래·안전결제(에스크로)·캠페인 관리·성과 리포트 기능 설계",
             "디자인·개발과 서비스 출시 협업 및 광고주·인플루언서 모집",
             "출시 후 이용 데이터를 토대로 거래·운영 정책 개선 및 투자 유치 추진"
@@ -2251,9 +2566,29 @@ const PORTFOLIO = {
         {
           "title": "핵심 성과",
           "items": [
-            "광고주 약 100명 대상 수요 검증 및 SNS 광고 오픈마켓 출시",
-            "시드 투자 2억 원 유치, 인플루언서 약 1,300명의 데이터 확보",
+            "SNS 광고 오픈마켓 출시",
             "세션당 페이지 수와 이용 시간 3배 이상 개선"
+          ],
+          "outcomePairs": [
+            {
+              "metrics": [
+                {
+                  "label": "시드 투자 유치",
+                  "value": "2억 원",
+                  "basis": "SNS 광고 오픈마켓 사업 운영 및 투자 유치"
+                },
+                {
+                  "label": "광고주 수요 검증",
+                  "value": "약 100명",
+                  "basis": "광고 거래 방식과 요구사항 인터뷰"
+                },
+                {
+                  "label": "인플루언서 데이터 확보",
+                  "value": "약 1,300명",
+                  "basis": "제품 출시 후 인플루언서 모집 및 데이터 확보"
+                }
+              ]
+            }
           ]
         }
       ],
@@ -2270,7 +2605,11 @@ const PORTFOLIO = {
           "caption": "광고 오픈마켓 메인 화면",
           "wide": false,
           "width": 1419,
-          "height": 793
+          "height": 793,
+          "mediaType": "desktop",
+          "galleryGroup": "g0",
+          "groupTitle": "광고 오픈마켓 메인",
+          "groupLayout": "single"
         },
         {
           "src": "assets/sep23-image35.png",
@@ -2278,7 +2617,11 @@ const PORTFOLIO = {
           "caption": "광고 거래 화면",
           "wide": false,
           "width": 3180,
-          "height": 2051
+          "height": 2051,
+          "mediaType": "desktop",
+          "galleryGroup": "g1",
+          "groupTitle": "거래와 캠페인 관리",
+          "groupLayout": "collection"
         },
         {
           "src": "assets/sep23-image37.png",
@@ -2286,7 +2629,11 @@ const PORTFOLIO = {
           "caption": "캠페인 관리 화면",
           "wide": false,
           "width": 1056,
-          "height": 1553
+          "height": 1553,
+          "mediaType": "desktop",
+          "galleryGroup": "g1",
+          "groupTitle": "거래와 캠페인 관리",
+          "groupLayout": "collection"
         },
         {
           "src": "assets/sep23-image39.png",
@@ -2294,7 +2641,11 @@ const PORTFOLIO = {
           "caption": "성과 리포트 화면",
           "wide": false,
           "width": 1314,
-          "height": 1292
+          "height": 1292,
+          "mediaType": "report",
+          "galleryGroup": "g3",
+          "groupTitle": "성과 확인과 운영",
+          "groupLayout": "collection"
         },
         {
           "src": "assets/sep23-image40.png",
@@ -2302,7 +2653,11 @@ const PORTFOLIO = {
           "caption": "광고 운영 화면",
           "wide": false,
           "width": 1300,
-          "height": 1433
+          "height": 1433,
+          "mediaType": "desktop",
+          "galleryGroup": "g3",
+          "groupTitle": "성과 확인과 운영",
+          "groupLayout": "collection"
         }
       ],
       "galleryColumns": 2,

@@ -112,32 +112,47 @@ function planningEvidenceHTML(planning){
   </div>
  </div>`;
 }
-function galleryType(image){
- if(image.wide||!image.width||image.width>image.height*.85)return 'document';
- return image.height>=image.width*1.3?'screen':'page';
+function mediaGroups(pictures){
+ const groups=[];
+ for(const picture of pictures){
+  const previous=groups.at(-1);
+  if(picture.galleryGroup&&picture.galleryGroup===previous?.key)previous.pictures.push(picture);
+  else groups.push({
+   key:picture.galleryGroup,
+   title:picture.groupTitle,
+   layout:picture.groupLayout||'single',
+   pictures:[picture]
+  });
+ }
+ return groups;
+}
+function mediaHTML(p,c){
+ const type=p.mediaType||'document';
+ const dimensions=p.width&&p.height?`width="${p.width}" height="${p.height}"`:'';
+ const nativeWidth=p.width&&!/\.svg(?:\?|$)/i.test(p.src)?`${p.width}px`:'100%';
+ return `<div class="case-media" data-media-type="${esc(type)}" style="--media-native-width:${nativeWidth}">
+  ${p.heading?`<p class="case-media-heading">${esc(p.heading)}</p>`:''}
+  ${p.prompt?`<p class="case-media-prompt">${esc(p.prompt)}</p>`:''}
+  ${p.ctr?`<p class="response-stats"><span>클릭률 <b>${esc(p.ctr)}</b></span><span>${esc(c.shareLabel||'추정 공유율')} <b>${esc(p.share)}</b></span></p>`:''}
+  <button type="button" class="case-image-button" data-image="${esc(p.src)}" data-title="${esc(p.label)}" aria-label="${esc(p.label)} 자료 확대">
+   <span class="case-image-frame" data-state="loading">
+    <img src="${esc(p.src)}" alt="${esc(p.label)}" ${dimensions} loading="lazy" decoding="async">
+    <span class="case-image-status" aria-hidden="true">자료 불러오는 중</span>
+   </span>
+   <span class="zoom" aria-hidden="true">자료 확대 <span>↗</span></span>
+  </button>
+  ${p.caption?`<p class="case-media-caption">${esc(p.caption)}</p>`:''}
+ </div>`;
 }
 function imageGalleryHTML(pictures,c){
  if(!pictures.length)return '';
- // Adjacent screens are kept together. Documents and charts each get a full row.
- const groups=[];
- for(const picture of pictures){
-  const type=galleryType(picture);
-  const previous=groups.at(-1);
-  if(type==='screen'&&previous?.type==='screen'&&previous.pictures.length<3)previous.pictures.push(picture);
-  else groups.push({type,pictures:[picture]});
- }
- return `<div class="case-gallery">${groups.map(g=>`<div class="case-gallery-row case-gallery-row--${g.type}" style="--media-count:${g.pictures.length}">${g.pictures.map(p=>{
-  const dimensions=p.width&&p.height?`width="${p.width}" height="${p.height}"`:'';
-  const limit=p.width&&!/\.svg(?:\?|$)/i.test(p.src)?`${p.width}px`:'100%';
-  const ratio=p.width&&p.height?p.width/p.height:1;
-  return `<div class="case-media" style="--media-native-width:${limit};--media-ratio:${ratio}">
-   ${p.heading?`<p class="case-media-heading">${esc(p.heading)}</p>`:''}
-   ${p.prompt?`<p class="case-media-prompt">${esc(p.prompt)}</p>`:''}
-   ${p.ctr?`<p class="response-stats"><span>클릭률 <b>${esc(p.ctr)}</b></span><span>${esc(c.shareLabel||'추정 공유율')} <b>${esc(p.share)}</b></span></p>`:''}
-   <button type="button" class="case-image-button" data-image="${esc(p.src)}" data-title="${esc(p.label)}" aria-label="${esc(p.label)} 자료 확대"><img src="${esc(p.src)}" alt="${esc(p.label)}" ${dimensions} loading="lazy" decoding="async"><span class="zoom">자료 확대</span></button>
-   ${p.caption?`<p class="case-media-caption">${esc(p.caption)}</p>`:''}
+ return `<div class="case-gallery">${mediaGroups(pictures).map(group=>{
+  const layout=group.pictures.length===1?'single':group.layout;
+  return `<div class="case-gallery-group" data-gallery-layout="${esc(layout)}">
+   ${group.title?`<p class="case-gallery-title">${esc(group.title)}</p>`:''}
+   <div class="case-gallery-row case-gallery-row--${esc(layout)}" style="--media-count:${group.pictures.length}">${group.pictures.map(p=>mediaHTML(p,c)).join('')}</div>
   </div>`;
- }).join('')}</div>`).join('')}</div>`;
+ }).join('')}</div>`;
 }
 function caseEvidenceHTML(c){
  const pictures=c.originals||(c.image?[{src:c.image,label:c.title}]:[]);
@@ -231,8 +246,9 @@ function caseHTML(c,options={}){
  return `<${tag} class="${cls} ${c.parts?'grouped-project':''}" id="${esc(options.id||c.id)}">${aliases}
   <header class="project-header">${contextHTML(options,c)}<${heading} class="case-title">${esc(c.title)}</${heading}>
   ${overview?`<div class="case-intro">${sectionText(overview,c)}</div>`:''}</header>
-  ${results}
+  ${c.resultAfterEvidence?'':results}
   <div class="case-layout${layout}">${copy}${evidence}</div>
+  ${c.resultAfterEvidence?results:''}
   ${c.parts?`<div class="grouped-examples">${c.parts.map(part=>caseHTML(part,{scenario:true,hideMeta:true})).join('')}</div>`:''}
   ${moreEvidenceHTML(c)}${additionalWorkHTML(c)}
  </${tag}>`;
@@ -266,12 +282,33 @@ function companyProjectsHTML(company){
  return groups.map(coreProjectHTML).join('');
 }
 document.querySelector('#case-list').innerHTML=companies.map(c=>`<div class="company-group" data-group="${esc(c.key)}" id="company-${esc(c.key)}" tabindex="-1"><header class="company-heading"><div><div class="company-title"><h3>${esc(c.name)}</h3><span>${esc(c.role)}${c.rank?` (${esc(c.rank)})`:''}</span></div><p class="company-period">${esc(c.periodText)} (${esc(c.tenureText)})</p><p>${esc(c.intro)}</p></div></header>${companyProjectsHTML(c)}</div>`).join('');
+const portfolioCases=document.getElementById('case-list');
+function syncMediaStatus(img){
+ const frame=img.closest('.case-image-frame');
+ if(!frame||!img.complete)return;
+ const failed=img.naturalWidth===0;
+ frame.dataset.state=failed?'error':'ready';
+ if(failed)frame.querySelector('.case-image-status').textContent='자료를 불러오지 못함';
+}
+portfolioCases.addEventListener('load',e=>syncMediaStatus(e.target),true);
+portfolioCases.addEventListener('error',e=>syncMediaStatus(e.target),true);
+portfolioCases.querySelectorAll('.case-image-frame img').forEach(syncMediaStatus);
+function loadLeadingEvidence(target){
+ const images=target.querySelectorAll('.case-image-frame img');
+ Array.from(images).slice(0,3).forEach((img,index)=>{
+  if(!img.complete){
+   if(index===0)img.fetchPriority='high';
+   img.loading='eager';
+  }
+ });
+}
 const productNav=document.querySelector('#product-links');
 let locationKey='';
 function updateScrollOffset(){
  const topbar=document.querySelector('.topbar');
  const nav=document.querySelector('.project-nav');
- document.documentElement.style.setProperty('--portfolio-scroll-offset',`${topbar.offsetHeight+nav.offsetHeight+20}px`);
+ document.documentElement.style.setProperty('--topbar-height',`${topbar.offsetHeight}px`);
+ document.documentElement.style.setProperty('--portfolio-scroll-offset',`${topbar.offsetHeight+nav.offsetHeight+14}px`);
 }
 function selectCompany(key,productId){
  filters.querySelectorAll('[data-company]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.company===key)));
@@ -289,7 +326,7 @@ function revealContainers(target){
 }
 function focusSection(id,behavior='instant'){
  const target=document.getElementById(id);if(!target)return;
- revealContainers(target);target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
+ revealContainers(target);loadLeadingEvidence(target);target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
  target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':behavior,block:'start'});
 }
 function revealHash(options={}){
@@ -312,7 +349,9 @@ function trackLocation(){
  selectCompany(company.dataset.group,product?.id);
 }
 window.addEventListener('scroll',()=>{if(!trackingFrame)trackingFrame=requestAnimationFrame(trackLocation);},{passive:true});
-new ResizeObserver(updateScrollOffset).observe(document.querySelector('.project-nav'));
+const navResize=new ResizeObserver(updateScrollOffset);
+navResize.observe(document.querySelector('.project-nav'));
+navResize.observe(document.querySelector('.topbar'));
 selectCompany('all');if(location.hash)requestAnimationFrame(()=>revealHash({behavior:'instant'}));
 const dialog=document.querySelector('#viewer');
 const viewerImg=document.querySelector('#viewer-image');
