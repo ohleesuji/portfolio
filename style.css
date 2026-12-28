@@ -743,11 +743,6 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 #case-list .additional-evidence-body { padding-inline: var(--case-gutter); }
 #case-list .additional-evidence-body .case-evidence { padding-top: 0; border: 0; }
 
-@media (min-width: 980px) {
- .case-layout--comparison { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
- .case-layout--comparison .case-copy { grid-template-columns: minmax(0, 1fr); gap: 17px; }
- .case-layout--comparison .case-evidence { padding-top: 0; border: 0; }
-}
 @media (max-width: 1010px) {
  .case-metric-grid { grid-template-columns: repeat(min(var(--metric-count, 1), 2), minmax(0, 1fr)); }
 }
@@ -826,10 +821,13 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 @media(max-width:580px) {
  #case-list .case-gallery-row--comparison .case-media-prompt { min-height: 0; }
 }
-@media(min-width: 980px) {
- #case-list .case-layout--comparison { grid-template-columns: minmax(0,1fr) minmax(0,1.9fr); align-items: start; }
- #case-list .case-layout--comparison > .case-evidence { padding-top: 0; border-top: 0; }
- #case-list .case-layout--comparison > .case-evidence:has(> .growth-results) { width: 100%; }
+@media (min-width: 761px) {
+ #case-list .case-layout--comparison {
+  grid-template-columns: minmax(0,1fr) minmax(0,1.9fr);
+  align-items: start;
+ }
+ .case-layout--comparison > .case-copy { grid-template-columns: minmax(0,1fr); gap: 17px; }
+ #case-list .case-layout--comparison > .case-evidence { padding-top: 0; border-top: 0; width: 100%; }
 }
 @media(max-width:580px) {
  .case-gallery-row--single .case-media[data-media-type="screen"] { --media-max: 248px; }
@@ -853,41 +851,23 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 #case-10 .case-gallery-row--comparison .case-image-frame { aspect-ratio: 2 / 3; }
 #case-10 .case-gallery-row--comparison .case-media-prompt { min-height: 2.3em; }
 #case-10 .case-gallery-row--comparison .response-stats { min-height: 3em; }
-#case-22 .case-paired-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-#case-22 .case-paired-item:first-child { grid-column: 1/-1; }
-#case-22 .case-paired-item:first-child .case-evidence { margin-inline: auto; }
 .case-gallery-title { max-width: none; margin: 0 0 8px; }
 .case-gallery-group:has(> .case-gallery-row--single):has(> .case-gallery-title) { width: min(100%, 890px); margin-inline: auto; }
 @media (max-width: 580px) {
  #case-10 .case-gallery-row--comparison .case-media-prompt,
  #case-10 .case-gallery-row--comparison .response-stats { min-height: 0; }
- #case-22 .case-paired-grid { grid-template-columns: minmax(0,1fr); }
 }
-.case-gallery-group:has(> .case-gallery-row--single):has(> .case-gallery-title) .case-media { justify-self: start; }
 
 /* Match the two columns to the scale of the related service screens. */
 #case-11 .case-gallery-row--comparison { max-width: 506px; }
 #case-17 .case-gallery-row--comparison { max-width: 536px; }
 
-#case-26 .case-media { max-width: 480px; }
-@media (min-width: 980px) {
- #case-list #case-26 .case-layout--comparison {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
- }
-}
-@media (min-width: 1200px) {
- #case-26 .case-media { max-width: none; }
- #case-list #case-26 .case-layout--comparison {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
- }
-}
-/* Keep comparable product browsing screens on one scale and operational screenshots aligned. */
-#case-29 .case-gallery-row--single .case-media { justify-self: center; }
-
-
-.case-evidence-row { margin: 0 var(--case-gutter) 22px; }
-#case-list .case-evidence-row .case-evidence { margin-inline: auto; }
-#case-list .case-evidence-row .case-gallery-row--single .case-media { justify-self: center; }
+/* Keep the grouped evidence inside the same right-hand column. */
+.case-gallery-row--single .case-media { justify-self: center; }
+#case-list .case-evidence .additional-evidence { margin-top: 12px; background: transparent; }
+#case-list .case-evidence .additional-evidence > summary { padding: 10px 0; }
+#case-list .case-evidence .additional-evidence-body { padding: 0; }
+.case-gallery + .growth-results { margin-top: 15px; }
 
 /* Give related images equal frames while preserving the full content of each file. */
 .case-gallery-row--collection .case-image-frame { aspect-ratio: 6 / 5; }

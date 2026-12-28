@@ -116,11 +116,13 @@ function mediaGroups(pictures){
  const groups=[];
  for(const picture of pictures){
   const previous=groups.at(-1);
-  if(picture.galleryGroup&&picture.galleryGroup===previous?.key)previous.pictures.push(picture);
+  const key=picture.galleryGroup||null;
+  const rowLimit=key?3:2;
+  if(previous?.key===key&&previous.pictures.length<rowLimit)previous.pictures.push(picture);
   else groups.push({
-   key:picture.galleryGroup,
+   key,
    title:picture.groupTitle,
-   layout:picture.groupLayout||'single',
+   layout:picture.groupLayout==='comparison'?'comparison':'collection',
    pictures:[picture]
   });
  }
@@ -172,8 +174,9 @@ function caseEvidenceHTML(c){
  const steps=c.evaluationSteps?.length?`<ol class="evaluation-steps">${c.evaluationSteps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:'';
  return `<figure class="case-evidence">
  ${c.evidenceTitle?`<figcaption class="case-evidence-title">${esc(c.evidenceTitle)}</figcaption>`:''}
- ${planningEvidenceHTML(c.planningEvidence)}${evaluationGuideHTML(c.evaluationGuide)}${steps}${growthResultsHTML(c)}
  ${imageGalleryHTML(pictures,c)}
+ ${moreEvidenceHTML(c)}
+ ${planningEvidenceHTML(c.planningEvidence)}${evaluationGuideHTML(c.evaluationGuide)}${steps}${growthResultsHTML(c)}
  ${c.evidenceNote?`<p class="case-evidence-note breakdown">${esc(c.evidenceNote)}</p>`:''}
  ${reference?`<p class="case-evidence-note case-related-link"><a href="${esc(reference.href)}">${esc(reference.label)} →</a></p>`:''}
  ${supportingDetailsHTML(c.supportingDetails)}
@@ -226,15 +229,6 @@ function sectionCopyHTML(sections,c,heading,meta){
   ${later.length?`<div class="case-work">${later.map(s=>`<section><${heading} class="detail-label-heading">${esc(s.title)}</${heading}>${sectionText(s,c)}</section>`).join('')}</div>`:''}
  </div>`;
 }
-function pairedCaseHTML(c,options={}){
- const heading=options.scenario?'h6':options.detail?'h5':'h4';
- return `<section class="${options.scenario?'scenario-case':options.detail?'project-detail':'project'} paired-project" id="${esc(options.id||c.id)}">
- <header class="project-header">${contextHTML(options,c)}<${heading} class="case-title">${esc(c.title)}</${heading}></header>
- <div class="case-layout">
-  <div class="case-paired-grid">${c.sections.map((s,i)=>`<section class="case-paired-item"><p class="detail-label-heading">${esc(s.title)}</p>${sectionText(s,c)}${caseEvidenceHTML({...c,originals:[c.originals[i]],evaluationGuide:null,evidenceTitle:null,disclaimer:null})}</section>`).join('')}</div>
-  ${c.disclaimer?`<p class="case-evidence-note">${esc(c.disclaimer)}</p>`:''}${options.hideMeta?'':metaHTML(c)}
- </div></section>`;
-}
 function moreEvidenceHTML(c){
  const extra=c.additionalEvidence;
  return extra?`<details class="additional-evidence" open><summary>${esc(extra.title)}</summary><div class="additional-evidence-body">${caseEvidenceHTML({...extra,evidenceTitle:null})}</div></details>`:'';
@@ -244,7 +238,6 @@ function additionalWorkHTML(c){
  return extra?`<details class="additional-work" id="${esc(extra.id)}" open><summary>${esc(extra.title)}<span>대출·보험 공통 실행 관리</span></summary>${caseHTML(extra,{scenario:true,id:extra.id+'-content'})}</details>`:'';
 }
 function caseHTML(c,options={}){
- if(c.id==='case-22')return pairedCaseHTML(c,options);
  const detail=options.detail,scenario=options.scenario,tag=detail||scenario?'section':'article';
  const heading=scenario?'h6':detail?'h5':'h4', sectionHeading=scenario?'p':detail?'h6':'h5';
  const cls=scenario?'scenario-case':detail?'project-detail':'project';
@@ -253,20 +246,16 @@ function caseHTML(c,options={}){
  const sections=c.sections.filter(s=>s!==overview&&!isOutcome(s));
  const results=c.sections.filter(isOutcome).map(s=>resultSectionHTML(s,c,sectionHeading)).join('');
  const copy=sectionCopyHTML(sections,c,sectionHeading,options.hideMeta?'':metaHTML(c));
- const canShowEvidence=!c.textOnly&&!c.parts;
- const pictures=c.originals||[];
- const splitEvidence=c.leadEvidenceCount>0;
- const evidence=canShowEvidence?caseEvidenceHTML(splitEvidence?{...c,originals:pictures.slice(0,c.leadEvidenceCount),evidenceNote:null,disclaimer:null,supportingDetails:null}:c):'';
- const extraEvidence=splitEvidence?caseEvidenceHTML({originals:pictures.slice(c.leadEvidenceCount),evidenceNote:c.evidenceNote,supportingDetails:c.supportingDetails,disclaimer:c.disclaimer}):'';
- const layout=canShowEvidence&&(pictures.length||c.layout==='comparison')?' case-layout--comparison':'';
+ const hasEvidence=!c.textOnly&&!c.parts;
+ const evidence=hasEvidence?caseEvidenceHTML(c):'';
+ const layout=hasEvidence?' case-layout--comparison':'';
  return `<${tag} class="${cls} ${c.parts?'grouped-project':''}" id="${esc(options.id||c.id)}">${aliases}
   <header class="project-header">${contextHTML(options,c)}<${heading} class="case-title">${esc(c.title)}</${heading}>
   ${overview?`<div class="case-intro">${sectionText(overview,c)}</div>`:''}</header>
   ${results}
   <div class="case-layout${layout}">${copy}${evidence}</div>
-  ${extraEvidence?`<div class="case-evidence-row">${extraEvidence}</div>`:''}
   ${c.parts?`<div class="grouped-examples">${c.parts.map(part=>caseHTML(part,{scenario:true,hideMeta:true})).join('')}</div>`:''}
-  ${moreEvidenceHTML(c)}${additionalWorkHTML(c)}
+  ${additionalWorkHTML(c)}
  </${tag}>`;
 }
 const projectsByCompany={kakao:PORTFOLIO.kakaoProjects||[],toss:PORTFOLIO.tossProjects||[]};

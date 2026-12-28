@@ -758,8 +758,7 @@ const PORTFOLIO = {
           }
         ]
       },
-      "emphasis": [],
-      "leadEvidenceCount": 1
+      "emphasis": []
     },
     {
       "id": "case-memory-verticals",
@@ -1262,8 +1261,7 @@ const PORTFOLIO = {
         "22%",
         "38%",
         "15%"
-      ],
-      "leadEvidenceCount": 2
+      ]
     },
     {
       "id": "case-14",
@@ -1564,8 +1562,7 @@ const PORTFOLIO = {
       "emphasis": [
         "22곳",
         "6배"
-      ],
-      "leadEvidenceCount": 2
+      ]
     },
     {
       "id": "case-17",
@@ -2121,7 +2118,8 @@ const PORTFOLIO = {
               "width": 1606,
               "height": 1416,
               "mediaType": "analysis",
-              "previewWidth": 610
+              "previewWidth": 610,
+              "heading": "‘대환’을 ‘생활자금’으로 변경"
             },
             {
               "src": "assets/financial-term-image19.png",
@@ -2131,7 +2129,10 @@ const PORTFOLIO = {
               "width": 1080,
               "height": 2116,
               "mediaType": "screen",
-              "previewWidth": 250
+              "previewWidth": 250,
+              "heading": "은행 목록에 1금융권 배지 표시",
+              "galleryGroup": "loan-guidance",
+              "groupLayout": "comparison"
             },
             {
               "src": "assets/financial-term-image20.png",
@@ -2141,7 +2142,10 @@ const PORTFOLIO = {
               "width": 1080,
               "height": 2116,
               "mediaType": "screen",
-              "previewWidth": 250
+              "previewWidth": 250,
+              "heading": "시작 화면에 생활자금 용도 안내",
+              "galleryGroup": "loan-guidance",
+              "groupLayout": "comparison"
             }
           ],
           "disclaimer": "일부 내부 자료는 공개 가능한 범위에서 발췌·비식별화 처리",
