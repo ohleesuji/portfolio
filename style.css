@@ -99,7 +99,7 @@
 :is(#case-26,#case-29) .evidence-gallery>div{width:100%;min-width:0}
 #case-26 .evidence-gallery>div{grid-column:auto}
 #case-26 .evidence-gallery>div:first-child{grid-column:1/-1}
-:is(#case-26,#case-29) .original-evidence .evidence-gallery>div>.evidence-button{width:min(100%,var(--fitted-width,260px));max-width:100%}
+:is(#case-26,#case-29) .original-evidence .evidence-gallery>div>.evidence-button{width:min(100%,var(--preview-width,760px));max-width:100%}
 }
 
 /* Updated source diagrams and supporting documents. */
@@ -465,3 +465,37 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 .core-result-summary .case-metric-grid{margin-bottom:0}
 .core-result-summary .case-metric strong{color:var(--navy);font-weight:750}
 @media(max-width:620px){.product-role-list{grid-template-columns:1fr}}
+@media(max-width:360px){.metrics .metric strong{white-space:normal}}
+
+/* Preserve image detail independently of the amount of copy beside it. */
+#case-list .project-copy :is(ul,.case-paragraph){font-size:15px}
+#case-list .project-copy .copy-label{font-size:14px}
+#case-list .project-copy ul.outcome-notes{font-size:11px}
+#case-list .original-evidence .evidence-gallery>div>.evidence-button{
+ width:min(100%,var(--preview-width,760px));max-width:none
+}
+#case-list .additional-evidence .original-evidence .evidence-gallery>div{max-width:none}
+@media(min-width:1060px){
+ #case-list :is(.project,.project-detail,.scenario-case):not(#case-6,#case-10)>.project-body:has(>.project-copy+.evidence){
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)
+ }
+}
+@media(max-width:760px){
+ #case-list .project-copy :is(ul,.case-paragraph){font-size:14px}
+ #case-list .project-copy .copy-label{font-size:13px}
+ #case-list .project-copy ul.outcome-notes{font-size:11px}
+}
+@media(max-width:600px){
+ #case-list .original-evidence .evidence-gallery{display:grid;grid-template-columns:minmax(0,1fr)}
+ #case-list .original-evidence .evidence-gallery>div{width:100%}
+ #case-list .response-examples .response-prompt{min-height:0}
+}
+
+#viewer .viewer-body{display:block;overflow:auto}
+#viewer .viewer-body img{width:auto;height:auto;max-width:100%;max-height:none;margin:0 auto}
+#viewer .viewer-body.is-original-size img{max-width:none;margin:0}
+#viewer-size[aria-pressed="true"]{background:#edf3fc;border-color:#9cb1ce;color:var(--navy)}
+@media(max-width:620px){
+ #viewer .viewer-toolbar{flex-wrap:wrap;gap:8px}
+ #viewer-title{flex:1 0 100%}
+}

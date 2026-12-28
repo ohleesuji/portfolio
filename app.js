@@ -67,12 +67,8 @@ career.innerHTML=companies.map(c=>`<a class="career-row" href="#${esc(c.entryId|
 const filters=document.querySelector('#filters');
 filters.innerHTML=[{key:'all',name:'전체'},...companies].map(c=>`<button type="button" data-company="${c.key}" aria-pressed="${c.key==='all'}">${esc(c.name)}</button>`).join('');
 function previewWidth(p,count){
-  if(!p.width||!p.height)return 560;
-  const ratio=p.width/p.height;
-  const portrait=ratio<.72;
-  const height=portrait?480:(p.wide||count===1?380:250);
-  const width=portrait?270:(p.wide||count===1?560:300);
-  return Math.round(Math.min(width,height*ratio,p.width));
+ const limit=p.wide||count===1?760:420;
+ return Math.min(limit,p.width||limit);
 }
 function evaluationGuideHTML(guide){
  if(!guide)return '';
@@ -258,27 +254,38 @@ function trackLocation(){
 window.addEventListener('scroll',()=>{if(!trackingFrame)trackingFrame=requestAnimationFrame(trackLocation);},{passive:true});
 new ResizeObserver(updateScrollOffset).observe(document.querySelector('.project-nav'));
 selectCompany('all');if(location.hash)requestAnimationFrame(()=>revealHash({behavior:'instant'}));
-const dialog=document.querySelector('#viewer'),viewerImg=document.querySelector('#viewer-image');let lastTrigger;
-document.querySelector('#case-list').addEventListener('click',e=>{const b=e.target.closest('[data-image]');if(!b)return;lastTrigger=b;viewerImg.src=b.dataset.image;viewerImg.alt=b.dataset.title;document.querySelector('#viewer-title').textContent=b.dataset.title;document.querySelector('#original-link').href=b.dataset.image;dialog.showModal();document.body.style.overflow='hidden'});
-function closeViewer(){dialog.close()}
-document.querySelector('#close-viewer').addEventListener('click',closeViewer);dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeViewer()}});dialog.addEventListener('close',()=>{document.body.style.overflow='';lastTrigger?.focus()});
+const dialog=document.querySelector('#viewer');
+const viewerImg=document.querySelector('#viewer-image');
+const viewerBody=dialog.querySelector('.viewer-body');
+const viewerSize=document.querySelector('#viewer-size');
+let lastTrigger;
 
-// Fit complete images and their captions to the neighboring copy height.
-function fitCompactEvidence(project){
- const copy=project.querySelector('.project-copy'),figure=project.querySelector('.evidence'),gallery=figure.querySelector('.evidence-gallery');
- const items=[...gallery.children];
- if(!window.matchMedia('(min-width:761px)').matches){items.forEach(item=>item.style.removeProperty('--fitted-width'));return;}
- const rows=project.id==='case-26'?[items]:[items.slice(0,2),items.slice(2,4),items.slice(4)];
- const captionSpace=rows.reduce((sum,row)=>sum+Math.max(...row.map(item=>{const cap=item.querySelector('.image-caption');if(!cap)return 0;const cs=getComputedStyle(cap);return cap.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)})),0);
- const overhead=figure.getBoundingClientRect().height-gallery.getBoundingClientRect().height;
- const imageHeight=Math.max(60,(copy.getBoundingClientRect().height-overhead-captionSpace-14*(rows.length-1)-4)/rows.length);
- items.forEach(item=>{const img=item.querySelector('img');item.style.setProperty('--fitted-width',`${imageHeight*Number(img.getAttribute('width'))/Number(img.getAttribute('height'))}px`)});
+function setViewerSize(isOriginal){
+ viewerBody.classList.toggle('is-original-size',isOriginal);
+ viewerSize.setAttribute('aria-pressed',String(isOriginal));
+ viewerBody.scrollTop=0;
+ viewerBody.scrollLeft=0;
 }
-const compactProjects=[...document.querySelectorAll('#case-26,#case-29')];
-const compactObserver=new ResizeObserver(()=>compactProjects.forEach(fitCompactEvidence));
-compactProjects.forEach(project=>compactObserver.observe(project.querySelector('.project-copy')));
-document.fonts.ready.then(()=>compactProjects.forEach(fitCompactEvidence));
-window.addEventListener('resize',()=>compactProjects.forEach(fitCompactEvidence));
-
-
-
+document.querySelector('#case-list').addEventListener('click',e=>{
+ const button=e.target.closest('[data-image]');
+ if(!button)return;
+ lastTrigger=button;
+ viewerImg.src=button.dataset.image;
+ viewerImg.alt=button.dataset.title;
+ document.querySelector('#viewer-title').textContent=button.dataset.title;
+ document.querySelector('#original-link').href=button.dataset.image;
+ setViewerSize(false);
+ dialog.showModal();
+ document.body.style.overflow='hidden';
+});
+viewerSize.addEventListener('click',()=>setViewerSize(viewerSize.getAttribute('aria-pressed')!=='true'));
+document.querySelector('#close-viewer').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',e=>{
+ if(e.target!==dialog)return;
+ const rect=dialog.getBoundingClientRect();
+ if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close();
+});
+dialog.addEventListener('close',()=>{
+ document.body.style.overflow='';
+ lastTrigger?.focus();
+});
