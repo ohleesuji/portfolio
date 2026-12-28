@@ -42,13 +42,25 @@ function periodText(company){
  return `${stamp(from)} ~ ${to?stamp(to):'현재'}`;
 }
 function totalTenureText(today){
- let y=0,m=0,d=0;
- companies.forEach(c=>{const span=tenureOf(c,today);if(!span)return;y+=span.y;m+=span.m;d+=span.d;});
- m+=Math.floor(d/30);y+=Math.floor(m/12);m%=12;
- return m?`${y}년 ${m}개월`:`${y}년`;
+ const dayNumber=date=>Date.UTC(date.y,date.m-1,date.d)/DAY_MS;
+ const ranges=companies.flatMap(company=>{
+  const start=parseYMD(company.startDate);
+  const end=company.endDate?parseYMD(company.endDate):today;
+  if(!start||!end)return [];
+  const from=dayNumber(start), through=dayNumber(end);
+  return from<=through?[[from,through+1]]:[];
+ }).sort((a,b)=>a[0]-b[0]);
+ let days=0, countedThrough=-Infinity;
+ for(const [start,end] of ranges){
+  days+=Math.max(0,end-Math.max(start,countedThrough));
+  countedThrough=Math.max(countedThrough,end);
+ }
+ // 서로 떨어진 재직 구간의 합계는 그레고리력의 평균 월 길이로 환산해 표시한다.
+ const months=Math.floor(days/(365.2425/12));
+ return tenureText({y:Math.floor(months/12),m:months%12,d:0});
 }
 const careerToday=todayInKorea();
-companies.forEach(c=>{const span=tenureOf(c,careerToday);c.periodText=periodText(c);c.tenureText=span?(c.key==='kakao'?`${span.y*12+span.m+Math.round(span.d/30)}개월`:tenureText(span)):(c.duration||'');});
+companies.forEach(c=>{const span=tenureOf(c,careerToday);c.periodText=periodText(c);c.tenureText=span?tenureText(span):(c.duration||'');});
 document.querySelectorAll('[data-career-total]').forEach(node=>{node.textContent=totalTenureText(careerToday);});
 const career=document.querySelector('#career-list');
 career.innerHTML=companies.map(c=>`<a class="career-row" href="#${esc(c.entryId||`case-${c.start}`)}"><span class="date">${esc(c.periodText)}<small>${esc(c.tenureText)}</small></span><strong>${esc(c.name)}</strong><span class="role"><span class="role-heading">${esc(c.role)}${c.rank?`<span class="rank-tag">${esc(c.rank)}</span>`:""}</span><small>${esc(c.intro)}</small></span><span class="arrow">→</span></a>`).join('');
@@ -116,7 +128,7 @@ const steps=c.evaluationSteps?`<ol class="evaluation-steps">${c.evaluationSteps.
 return `<figure class="evidence ${special?'full':''} ${originals?'original-evidence':''} ${c.responseExamples?'response-examples':''}">${c.evidenceTitle?`<figcaption class="evidence-title">${esc(c.evidenceTitle)}</figcaption>`:""}${planningEvidenceHTML(c.planningEvidence)}${evaluationGuideHTML(c.evaluationGuide)}${steps}${growthResultsHTML(c)}<div style="--image-count:${c.galleryColumns||pictures.length}" class="evidence-gallery ${originals&&originals.length>1?'phone-gallery':''}">${pictures.map(p=>`<div class="${p.wide?'evidence-wide':''}" style="--item-width:${previewWidth(p,pictures.length)}px">${p.heading?`<p class="evidence-subheading">${esc(p.heading)}</p>`:""}${p.prompt?`<p class="response-prompt">${esc(p.prompt)}</p>${p.ctr?`<p class="response-stats"><span>클릭률 <b>${esc(p.ctr)}</b></span><span>${esc(c.shareLabel||"추정 공유율")} <b>${esc(p.share)}</b></span></p>`:""}`:""}<button type="button" class="evidence-button" style="--preview-width:${previewWidth(p,pictures.length)}px" data-image="${esc(p.src)}" data-title="${esc(p.label)}" aria-label="${esc(p.label)} 자료 확대"><img src="${esc(p.src)}" alt="${esc(p.label)}" ${p.width?`width="${p.width}" height="${p.height}"`:""} loading="lazy" decoding="async"><span class="zoom">자료 확대</span></button>${p.caption?`<p class="image-caption">${esc(p.caption)}</p>`:""}</div>`).join('')}</div>${c.evidenceNote?`<p class="evidence-note breakdown">${esc(c.evidenceNote)}</p>`:''}${reference?`<p class="evidence-note evidence-link"><a href="${esc(reference.href)}">${esc(reference.label)} →</a></p>`:''}${supportingDetailsHTML(c.supportingDetails)}${c.disclaimer?`<p class="image-disclaimer">${esc(c.disclaimer)}</p>`:""}</figure>`;
 }
 function metaHTML(c){
- return c.role?`<dl class="project-meta"><dt>담당 역할</dt><dd>${esc(c.role)}</dd>${c.contribution?`<dt>기여도</dt><dd>${esc(c.contribution)}</dd>`:''}${c.team?`<dt>${esc(c.teamLabel||'협업 구성')}</dt><dd>${esc(c.team)}</dd>`:''}</dl>`:'';
+ return c.role?`<dl class="project-meta"><dt>담당 역할</dt><dd>${esc(c.role)}</dd>${c.team?`<dt>${esc(c.teamLabel||'협업 구성')}</dt><dd>${esc(c.team)}</dd>`:''}</dl>`:'';
 }
 function contextHTML(options,c){
  if(options.scenario)return '';
@@ -152,7 +164,8 @@ function caseHTML(c,options={}){
  const detail=options.detail,scenario=options.scenario,tag=detail||scenario?'section':'article',heading=scenario?'h6':detail?'h5':'h4',sectionHeading=scenario?'p':detail?'h6':'h5';
  const cls=scenario?'scenario-case':detail?'project-detail':'project';
  const aliases=(c.anchorAliases||[]).map(id=>`<span class="case-anchor" id="${esc(id)}"></span>`).join('');
- const body=c.parts?`<div class="project-overview"><div class="project-copy">${sectionCopyHTML(c,sectionHeading)}</div></div><div class="grouped-examples">${c.parts.map(part=>caseHTML(part,{scenario:true,hideMeta:true})).join('')}</div><div class="grouped-meta">${metaHTML(c)}</div>`:`<div class="project-body"><div class="project-copy">${sectionCopyHTML(c,sectionHeading)}${options.hideMeta?'':metaHTML(c)}</div>${c.textOnly?'':evidenceHTML(c,false)}</div>`;
+ const meta=options.hideMeta?'':metaHTML(c);
+ const body=c.parts?`<div class="project-overview"><div class="project-copy">${meta}${sectionCopyHTML(c,sectionHeading)}</div></div><div class="grouped-examples">${c.parts.map(part=>caseHTML(part,{scenario:true,hideMeta:true})).join('')}</div>`:`<div class="project-body"><div class="project-copy">${meta}${sectionCopyHTML(c,sectionHeading)}</div>${c.textOnly?'':evidenceHTML(c,false)}</div>`;
  return `<${tag} class="${cls} ${c.parts?'grouped-project':''} ${c.textOnly?'text-only':''}" id="${esc(options.id||c.id)}">${aliases}<header class="project-header">${contextHTML(options,c)}<${heading} class="case-title">${esc(c.title)}</${heading}></header>${body}${moreEvidenceHTML(c)}${additionalWorkHTML(c)}</${tag}>`;
 }
 const projectsByCompany={kakao:PORTFOLIO.kakaoProjects||[],toss:PORTFOLIO.tossProjects||[]};
@@ -205,6 +218,7 @@ function revealHash(options={}){
  let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
  let target=document.getElementById(id);if(!target)return;
  if(target.classList.contains('case-anchor'))target=target.closest('.project-detail,.scenario-case')||target;
+ revealContainers(target);
  const company=target.closest('.company-group'),product=target.closest('.core-project')||target.closest('.project');
  selectCompany(company?.dataset.group||'all',product?.id);focusSection(target.id,options.behavior||'instant');
 }
@@ -213,6 +227,7 @@ window.addEventListener('hashchange',revealHash);
 let trackingFrame=0;
 function trackLocation(){
  trackingFrame=0;const nav=document.querySelector('.project-nav'),cursor=nav.getBoundingClientRect().bottom+22;
+ if(!document.querySelector('#all-projects').open){selectCompany('all');return;}
  const company=[...document.querySelectorAll('.company-group')].find(el=>{const r=el.getBoundingClientRect();return r.top<=cursor+80&&r.bottom>cursor;});
  if(!company){selectCompany('all');return;}
  const product=[...company.querySelectorAll(projectsByCompany[company.dataset.group]?.length?'.core-project':'.project')].find(el=>{const r=el.getBoundingClientRect();return r.top<=cursor&&r.bottom>cursor;});

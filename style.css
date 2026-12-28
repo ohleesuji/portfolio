@@ -419,3 +419,26 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 .project-copy .results strong,.approach-card .outcome strong,.planning-table strong,.planning-goal strong{color:#173b63;font-weight:750}
 
 .project-copy ul.outcome-notes li.volume-basis{color:#777777;font-size:11px;font-weight:400;line-height:1.55}
+
+.project-copy > .project-meta:first-child{border-top:0;border-bottom:1px solid var(--line);margin:0 0 18px;padding:0 0 14px}
+.hero.wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero-metrics,.featured-projects{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.hero-metrics a,.featured-projects a{display:grid;text-decoration:none;padding:15px 18px;border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);gap:4px}
+.hero-metrics a:hover,.featured-projects a:hover{border-color:var(--blue)}
+.hero-metrics a{grid-template-columns:minmax(0,1fr) auto;align-items:baseline}
+.hero-metrics span,.featured-projects span{font-size:13px;color:var(--muted)}
+.hero-metrics strong{grid-column:2;grid-row:1 / span 2;align-self:center;color:var(--navy);font-size:clamp(22px,2.5vw,34px);line-height:1.15;letter-spacing:-.04em}
+.hero-metrics small,.featured-projects small{color:var(--muted);font-size:13px;line-height:1.5}
+.featured-projects{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:18px}
+.featured-projects a{height:100%;align-content:start}
+.featured-projects strong{color:var(--navy);font-size:17px}
+.all-projects>summary{padding:14px 0;color:var(--navy);font-weight:700;cursor:pointer}
+@media(max-width:900px){.featured-projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .hero.wrap{grid-template-columns:minmax(0,1fr);gap:17px}
+ .hero-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .hero-metrics a{display:flex;flex-direction:column;min-height:100%;padding:10px 8px;gap:5px}
+ .hero-metrics strong{align-self:start;font-size:clamp(13px,3.65vw,22px);white-space:nowrap}
+ .hero-metrics span,.hero-metrics small{font-size:clamp(10px,2.7vw,12px)}
+}
+@media(max-width:510px){.featured-projects{grid-template-columns:minmax(0,1fr)}}
