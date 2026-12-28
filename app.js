@@ -129,7 +129,8 @@ function imageGalleryHTML(pictures,c){
  return `<div class="case-gallery">${groups.map(g=>`<div class="case-gallery-row case-gallery-row--${g.type}" style="--media-count:${g.pictures.length}">${g.pictures.map(p=>{
   const dimensions=p.width&&p.height?`width="${p.width}" height="${p.height}"`:'';
   const limit=p.width&&!/\.svg(?:\?|$)/i.test(p.src)?`${p.width}px`:'100%';
-  return `<div class="case-media" style="--media-native-width:${limit}">
+  const ratio=p.width&&p.height?p.width/p.height:1;
+  return `<div class="case-media" style="--media-native-width:${limit};--media-ratio:${ratio}">
    ${p.heading?`<p class="case-media-heading">${esc(p.heading)}</p>`:''}
    ${p.prompt?`<p class="case-media-prompt">${esc(p.prompt)}</p>`:''}
    ${p.ctr?`<p class="response-stats"><span>클릭률 <b>${esc(p.ctr)}</b></span><span>${esc(c.shareLabel||'추정 공유율')} <b>${esc(p.share)}</b></span></p>`:''}
