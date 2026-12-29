@@ -971,23 +971,22 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 :where(#approach, #career, #projects) > .section-heading { margin-bottom: 14px; }
 :where(#approach, #career, #projects) > .section-heading h2 { font-size: 26px; }
 #approach { border-top: 1px solid var(--line); }
-.approach-statement {
- margin: 0 0 16px;
+#approach .section-heading { margin-bottom: 20px; }
+#approach .section-heading .eyebrow {
+ margin: 0 0 6px;
+ font-size: 13px;
  color: var(--navy);
- font-size: clamp(16px, 1.5vw, 19px);
- font-weight: 600;
- line-height: 1.55;
+}
+#approach .section-heading h2 {
+ font-size: clamp(24px, 2.35vw, 30px);
+ line-height: 1.4;
  word-break: keep-all;
 }
-.approach-principles {
- display: grid;
- grid-template-columns: repeat(3, minmax(0, 1fr));
- gap: 12px 28px;
- margin: 0;
+#approach .approach-card > a {
+ width: fit-content;
+ text-decoration: underline;
+ text-underline-offset: 3px;
 }
-.approach-principles > div { border-top: 1px solid var(--line); padding-top: 10px; }
-.approach-principles dt { color: var(--navy); font-size: 16px; font-weight: 700; }
-.approach-principles dd { margin: 4px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
 
 #career-list { border-top: 1px solid var(--line); }
 #career-list .career-row { padding-block: 13px; }
@@ -1033,7 +1032,6 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  .hero-intro { font-size: 15px; }
  .topbar nav { display: flex; gap: 12px; margin-left: auto; }
  .topbar nav a { font-size: 13px; white-space: nowrap; }
- .approach-principles { grid-template-columns: minmax(0, 1fr); }
  .featured-projects li { grid-template-columns: minmax(0, 1fr); }
 }
 
