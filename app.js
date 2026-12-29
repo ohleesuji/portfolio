@@ -261,7 +261,10 @@ function resultSectionHTML(section,c,heading){
 function caseTextBlocks(sections,c,heading,meta,results,evidence){
  const followUp=sections.filter(section=>section.title==='출시 후 운영 지표 분석');
  const [first,...later]=sections.filter(section=>!followUp.includes(section));
- const sectionHTML=s=>`<section><${heading} class="detail-label-heading">${esc(s.title)}</${heading}>${sectionText(s,c)}</section>`;
+ const sectionHTML=s=>{
+  const title=s.title==='문제 의식 및 목표'?'문제 정의 및 목표':s.title;
+  return `<section><${heading} class="detail-label-heading">${esc(title)}</${heading}>${sectionText(s,c)}</section>`;
+ };
  return {
   context:`${first?sectionHTML(first):''}${meta}`,
   body:`${later.length?`<div class="case-work">${later.map(sectionHTML).join('')}</div>`:''}
@@ -280,15 +283,17 @@ function caseHTML(c,options={}){
  const overview=c.sections[0]?.title==='프로젝트 개요'?c.sections[0]:null;
  const sections=c.sections.filter(s=>s!==overview&&!isOutcome(s));
  const results=c.sections.filter(isOutcome).map(s=>resultSectionHTML(s,c,sectionHeading)).join('');
- const hasEvidence=!c.textOnly&&!c.parts;
+ const grouped=Boolean(c.parts?.length);
+ const hasEvidence=!c.textOnly&&!grouped;
  const hasImages=hasEvidence&&Boolean(casePictures(c).length||c.additionalEvidence?.originals?.length);
  const textEvidence=hasEvidence?caseTextEvidenceHTML(c,hasImages):'';
  const tableBesideCopy=!hasImages&&Boolean(c.planningEvidence);
  const tableBelow=hasImages&&Boolean(c.growthResults||c.evaluationGuide);
- const {context,body}=caseTextBlocks(sections,c,sectionHeading,options.hideMeta?'':metaHTML(c),results,tableBesideCopy||tableBelow?'':textEvidence);
- const layout=hasImages?' case-layout--with-images':tableBesideCopy?' case-layout--comparison':'';
+ const {context,body}=caseTextBlocks(sections,c,sectionHeading,options.hideMeta?'':metaHTML(c),grouped?'':results,tableBesideCopy||tableBelow?'':textEvidence);
+ const layout=hasImages?' case-layout--with-images':tableBesideCopy?' case-layout--comparison':grouped?' case-layout--grouped':'';
+ const side=grouped?`<div class="case-copy case-group-results">${results}</div>`:tableBesideCopy?textEvidence:'';
  const copy=hasImages?`<div class="case-copy case-context">${context}</div>${caseGalleryRailHTML(c)}<div class="case-copy">${body}</div>`
-  :`<div class="case-copy"><div class="case-context">${context}</div>${body}</div>${tableBesideCopy?textEvidence:''}`;
+  :`<div class="case-copy"><div class="case-context">${context}</div>${body}</div>${side}`;
  return `<${tag} class="${cls} ${c.parts?'grouped-project':''}" id="${esc(options.id||c.id)}">${aliases}
   <header class="project-header">${contextHTML(options,c)}<${heading} class="case-title">${esc(c.title)}</${heading}>
   ${overview?`<div class="case-intro">${sectionText(overview,c)}</div>`:''}</header>
