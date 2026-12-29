@@ -232,17 +232,16 @@ function contextHTML(options,c){
 function caseMetricsHTML(pairs){
  return pairs.filter(pair=>pair.metrics?.length).map(pair=>`<div class="case-outcome-group">
   ${pair.work?`<p class="case-outcome-work">${esc(pair.work)}</p>`:''}
-  <ul class="case-metric-list">${pair.metrics.map(metric=>`<li><span>${esc(metric.label)}</span> <strong>${esc(metric.value)}</strong></li>`).join('')}</ul>
+  <ul class="case-outcome-list">${pair.metrics.map(metric=>`<li><span>${esc(metric.label)}</span> <strong>${esc(metric.value)}</strong></li>`).join('')}</ul>
  </div>`).join('');
 }
 function isOutcome(section){
  return section.title==='핵심 성과'||section.title==='결과/성과';
 }
-function sectionText(section,c,showHighlights=false){
+function sectionText(section){
  const entries=section.paragraphs||section.items||[];
- const render=showHighlights?text=>resultHTML(text,c):esc;
- if(section.paragraphs?.length===1)return `<p>${render(entries[0])}</p>`;
- return entries.length?`<ul>${entries.map(text=>`<li>${render(text)}</li>`).join('')}</ul>`:'';
+ if(section.paragraphs?.length===1)return `<p>${esc(entries[0])}</p>`;
+ return entries.length?`<ul>${entries.map(text=>`<li>${esc(text)}</li>`).join('')}</ul>`:'';
 }
 function resultSectionHTML(section,c,heading){
  const pairs=section.outcomePairs||[];
@@ -250,20 +249,21 @@ function resultSectionHTML(section,c,heading){
  const metricNotes=metrics.filter(metric=>metric.basis).map(metric=>`${metric.label}: ${metric.basis}`);
  const detailNotes=[...new Set([...metricNotes,...section.notes||[],...section.observation?[section.observation]:[]])];
  const related=section.relatedLink;
+ const outcomes=section.paragraphs||section.items||[];
  return `<section class="case-results">
   <${heading} class="detail-label-heading">핵심 성과</${heading}>
   ${caseMetricsHTML(pairs)}
-  ${sectionText(section,c,true)}
+  ${outcomes.length?`<ul class="case-outcome-list">${outcomes.map(text=>`<li>${resultHTML(text,c)}</li>`).join('')}</ul>`: ''}
   ${detailNotes.length?`<details class="case-measurement"><summary>측정 기준</summary><ul>${detailNotes.map(note=>`<li>${esc(note)}</li>`).join('')}</ul></details>`:''}
   ${related?`<p class="case-related-link"><a href="${esc(related.href)}">${esc(related.label)} →</a></p>`:''}
  </section>`;
 }
-function caseTextBlocks(sections,c,heading,meta,results,evidence){
+function caseTextBlocks(sections,heading,meta,results,evidence){
  const followUp=sections.filter(section=>section.title==='출시 후 운영 지표 분석');
  const [first,...later]=sections.filter(section=>!followUp.includes(section));
  const sectionHTML=s=>{
   const title=s.title==='문제 의식 및 목표'?'문제 정의 및 목표':s.title;
-  return `<section><${heading} class="detail-label-heading">${esc(title)}</${heading}>${sectionText(s,c)}</section>`;
+  return `<section><${heading} class="detail-label-heading">${esc(title)}</${heading}>${sectionText(s)}</section>`;
  };
  return {
   context:`${first?sectionHTML(first):''}${meta}`,
@@ -283,20 +283,18 @@ function caseHTML(c,options={}){
  const overview=c.sections[0]?.title==='프로젝트 개요'?c.sections[0]:null;
  const sections=c.sections.filter(s=>s!==overview&&!isOutcome(s));
  const results=c.sections.filter(isOutcome).map(s=>resultSectionHTML(s,c,sectionHeading)).join('');
- const grouped=Boolean(c.parts?.length);
- const hasEvidence=!c.textOnly&&!grouped;
+ const hasEvidence=!c.textOnly&&!c.parts;
  const hasImages=hasEvidence&&Boolean(casePictures(c).length||c.additionalEvidence?.originals?.length);
  const textEvidence=hasEvidence?caseTextEvidenceHTML(c,hasImages):'';
  const tableBesideCopy=!hasImages&&Boolean(c.planningEvidence);
  const tableBelow=hasImages&&Boolean(c.growthResults||c.evaluationGuide);
- const {context,body}=caseTextBlocks(sections,c,sectionHeading,options.hideMeta?'':metaHTML(c),grouped?'':results,tableBesideCopy||tableBelow?'':textEvidence);
- const layout=hasImages?' case-layout--with-images':tableBesideCopy?' case-layout--comparison':grouped?' case-layout--grouped':'';
- const side=grouped?`<div class="case-copy case-group-results">${results}</div>`:tableBesideCopy?textEvidence:'';
+ const {context,body}=caseTextBlocks(sections,sectionHeading,options.hideMeta?'':metaHTML(c),results,tableBesideCopy||tableBelow?'':textEvidence);
+ const layout=hasImages?' case-layout--with-images':tableBesideCopy?' case-layout--comparison':'';
  const copy=hasImages?`<div class="case-copy case-context">${context}</div>${caseGalleryRailHTML(c)}<div class="case-copy">${body}</div>`
-  :`<div class="case-copy"><div class="case-context">${context}</div>${body}</div>${side}`;
+  :`<div class="case-copy"><div class="case-context">${context}</div>${body}</div>${tableBesideCopy?textEvidence:''}`;
  return `<${tag} class="${cls} ${c.parts?'grouped-project':''}" id="${esc(options.id||c.id)}">${aliases}
   <header class="project-header">${contextHTML(options,c)}<${heading} class="case-title">${esc(c.title)}</${heading}>
-  ${overview?`<div class="case-intro">${sectionText(overview,c)}</div>`:''}</header>
+  ${overview?`<div class="case-intro">${sectionText(overview)}</div>`:''}</header>
   <div class="case-layout${layout}">${copy}${tableBelow?textEvidence:''}</div>
   ${c.parts?`<div class="grouped-examples">${c.parts.map(part=>caseHTML(part,{scenario:true,hideMeta:true})).join('')}</div>`:''}
   ${additionalWorkHTML(c)}

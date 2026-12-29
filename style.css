@@ -502,14 +502,6 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  padding-bottom: 3px;
 }
 #case-list .additional-work > summary { padding-inline: var(--case-gutter); }
-.case-group-results {
- align-self: start;
- padding: 13px 15px;
- border: 1px solid var(--line);
- border-radius: 8px;
- background: #f6f8fb;
-}
-.case-group-results .case-results { padding-top: 0; border-top: 0; }
 .case-intro {
  max-width: 74ch;
  margin-top: 10px;
@@ -531,6 +523,8 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  margin: 0 0 9px;
 }
 .case-results {
+ display: grid;
+ gap: 10px;
  min-width: 0;
  margin: 0;
  padding: 12px 0 0;
@@ -546,17 +540,15 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
  padding-inline-start: 1.18em;
  line-height: 1.55;
 }
-.case-results > ul { gap: 3px; }
-.case-outcome-group + .case-outcome-group,
-.case-outcome-group + ul { margin-top: 8px; }
+.case-results > .detail-label-heading { margin: 0; }
+.case-outcome-group { display: grid; gap: 3px; }
 .case-outcome-work {
  color: var(--ink);
  font-size: 15px;
  font-weight: 650;
  line-height: 1.4;
 }
-.case-copy .case-metric-list { margin-top: 3px; }
-.case-metric-list li { font-size: 15px; }
+.case-copy .case-outcome-list { margin: 0; gap: 3px; }
 .case-results strong {
  color: var(--navy);
  font-size: 18px;
@@ -568,7 +560,7 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 .case-measurement-note,
 .case-measurement,
 .case-results .case-related-link {
- margin: 10px 0 0;
+ margin: 0;
  font-size: 13px;
  line-height: 1.55;
 }
@@ -802,7 +794,7 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 }
 #case-list .case-layout--comparison > .case-text-evidence { width: 100%; }
 @media (min-width: 900px) {
- #case-list :is(.case-layout--comparison,.case-layout--grouped) {
+ #case-list .case-layout--comparison {
   grid-template-columns: minmax(0,1fr) var(--case-evidence-column);
   align-items: start;
  }
@@ -829,7 +821,6 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
 
 
 .case-copy > .case-evidence { width: min(100%, 800px); padding-top: 0; border-top: 0; }
-.case-copy .case-results :is(.case-measurement-note, .case-related-link) { margin-top: 8px; }
 .case-copy .case-results .case-measurement ul { margin-top: 6px; }
 .case-media-caption { font-size: 13px; }
 @media (min-width: 1024px) {
