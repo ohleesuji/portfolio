@@ -1170,3 +1170,60 @@ html{scroll-padding-top:0}.section{scroll-margin-top:96px}
   grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr);
  }
 }
+
+/* Give document text usable width while retaining grouped screen comparisons. */
+.case-image-evidence .case-gallery-row[data-reading-layout="rows"][data-gallery-columns] {
+ grid-template-columns: minmax(0, 1fr);
+ row-gap: 12px;
+}
+#case-list .case-image-evidence [data-reading-layout="rows"] .case-media {
+ display: block;
+ grid-row: auto;
+ --gallery-preview-height: 295px;
+}
+#case-list .case-image-evidence [data-reading-layout="rows"] .case-media-context {
+ margin-bottom: 4px;
+}
+#case-list .case-image-evidence [data-reading-layout="rows"] .case-media-context:empty {
+ margin-bottom: 0;
+}
+#case-list .case-image-evidence [data-reading-layout="rows"] .case-image-button,
+#case-list .case-image-evidence .case-gallery-row--single .case-media:not([data-media-type="screen"],[data-media-type="desktop"]) .case-image-button {
+ width: min(100%, var(--media-native-width), calc(var(--gallery-preview-height) * var(--media-ratio)));
+}
+#case-list .case-image-evidence[data-image-density="single"] .case-media:not([data-media-type="screen"]) {
+ --gallery-preview-height: 330px;
+}
+#case-list .case-image-evidence .case-gallery-group:nth-child(n+2) [data-reading-layout="rows"] .case-media {
+ --gallery-preview-height: 250px;
+}
+#case-list .case-layout--with-images:has(> .case-text-evidence) {
+ grid-template-areas: "context" "gallery" "copy" "support";
+}
+#case-list .case-layout--with-images > .case-text-evidence {
+ grid-area: support;
+ width: min(100%,740px);
+ justify-self: center;
+}
+
+@media (min-width: 900px) {
+ #case-list .case-layout--with-images:has([data-reading-layout]) {
+  grid-template-columns: minmax(0,1fr) minmax(0,min(48%,465px));
+ }
+ #case-list .case-layout--with-images:has(> .case-gallery-rail[data-screen-count="1"]) {
+  grid-template-columns: minmax(0,1fr) minmax(0,min(35%,250px));
+ }
+ #case-list .case-layout--with-images:has(> .case-gallery-rail[data-screen-count="2"]) {
+  grid-template-columns: minmax(0,1fr) minmax(0,min(42%,370px));
+ }
+ #case-list .case-gallery-rail[data-screen-count="2"] .case-media[data-media-type="screen"] {
+  --gallery-preview-height: 260px;
+ }
+ #case-list .case-gallery-rail:has([data-reading-layout])::before {
+  max-height: 26px;
+ }
+ #case-list .case-layout--with-images:has(> .case-text-evidence) {
+  grid-template-areas: "context gallery" "copy gallery" "support support";
+  grid-template-rows: auto 1fr auto;
+ }
+}

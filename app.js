@@ -172,11 +172,14 @@ function mediaHTML(p,c){
 }
 function imageGalleryHTML(pictures,c){
  if(!pictures.length)return '';
- return `<div class="case-gallery">${mediaGroups(imagePreviews(pictures)).map(group=>{
+ const previews=imagePreviews(pictures);
+ return `<div class="case-gallery">${mediaGroups(previews).map(group=>{
   const layout=group.pictures.length===1?'single':group.layout;
+  const documents=layout!=='single'&&group.pictures.every(p=>['diagram','document','analysis','report'].includes(p.mediaType));
+  const readingLayout=documents?(previews.length===2?'rows':'pair'):'';
   return `<div class="case-gallery-group" data-gallery-layout="${esc(layout)}">
    ${group.title?`<p class="case-gallery-title">${esc(group.title)}</p>`:''}
-   <div class="case-gallery-row case-gallery-row--${esc(layout)}" data-gallery-columns="${group.pictures.length}">${group.pictures.map(p=>mediaHTML(p,c)).join('')}</div>
+   <div class="case-gallery-row case-gallery-row--${esc(layout)}" data-gallery-columns="${group.pictures.length}"${readingLayout?` data-reading-layout="${readingLayout}"`:''}>${group.pictures.map(p=>mediaHTML(p,c)).join('')}</div>
   </div>`;
  }).join('')}</div>`;
 }
@@ -197,7 +200,8 @@ function caseGalleryRailHTML(c){
  const pictures=casePictures(c);
  const extraPictures=extra?casePictures(extra):[];
  const previewCount=imagePreviews(pictures).length+imagePreviews(extraPictures).length;
- return `<div class="case-gallery-rail">
+ const screensOnly=previewCount<=2&&pictures.length>0&&pictures.every(p=>p.mediaType==='screen')&&!extraPictures.length;
+ return `<div class="case-gallery-rail"${screensOnly?` data-screen-count="${previewCount}"`:''}>
   <figure class="case-evidence case-image-evidence" data-image-density="${previewCount>=5?'dense':previewCount===1?'single':'standard'}">
    ${c.evidenceTitle?`<figcaption class="case-evidence-title">${esc(c.evidenceTitle)}</figcaption>`:''}
    ${imageGalleryHTML(pictures,c)}
@@ -280,14 +284,15 @@ function caseHTML(c,options={}){
  const hasImages=hasEvidence&&Boolean(casePictures(c).length||c.additionalEvidence?.originals?.length);
  const textEvidence=hasEvidence?caseTextEvidenceHTML(c,hasImages):'';
  const tableBesideCopy=!hasImages&&Boolean(c.planningEvidence);
- const {context,body}=caseTextBlocks(sections,c,sectionHeading,options.hideMeta?'':metaHTML(c),results,tableBesideCopy?'':textEvidence);
+ const tableBelow=hasImages&&Boolean(c.growthResults||c.evaluationGuide);
+ const {context,body}=caseTextBlocks(sections,c,sectionHeading,options.hideMeta?'':metaHTML(c),results,tableBesideCopy||tableBelow?'':textEvidence);
  const layout=hasImages?' case-layout--with-images':tableBesideCopy?' case-layout--comparison':'';
  const copy=hasImages?`<div class="case-copy case-context">${context}</div>${caseGalleryRailHTML(c)}<div class="case-copy">${body}</div>`
   :`<div class="case-copy"><div class="case-context">${context}</div>${body}</div>${tableBesideCopy?textEvidence:''}`;
  return `<${tag} class="${cls} ${c.parts?'grouped-project':''}" id="${esc(options.id||c.id)}">${aliases}
   <header class="project-header">${contextHTML(options,c)}<${heading} class="case-title">${esc(c.title)}</${heading}>
   ${overview?`<div class="case-intro">${sectionText(overview,c)}</div>`:''}</header>
-  <div class="case-layout${layout}">${copy}</div>
+  <div class="case-layout${layout}">${copy}${tableBelow?textEvidence:''}</div>
   ${c.parts?`<div class="grouped-examples">${c.parts.map(part=>caseHTML(part,{scenario:true,hideMeta:true})).join('')}</div>`:''}
   ${additionalWorkHTML(c)}
  </${tag}>`;
